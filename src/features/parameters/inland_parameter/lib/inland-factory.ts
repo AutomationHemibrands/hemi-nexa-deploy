@@ -1,5 +1,7 @@
 import { NewInlandParameter } from '@/db/schema';
-import { AddInlandParameterSchema } from '../actions/add-inland_parameter-schema';
+import { AddInlandParameterSchema } from '../actions/add-inland-parameter-schema';
+
+/* No esta de mas este componente me parece? */
 
 export function createInlandParameterData(
   input: AddInlandParameterSchema,

@@ -22,13 +22,14 @@ export default async function InlandParameterListPage({}: InlandParameterListPag
         }; */
 
   const data = await getInlandParameters(/* filters */);
-  const totalProducts = data.totalCount;
+  const totalInlandParameters = data.totalCount;
   const inland_parameters = data.inland_parameters;
 
   return (
     <InlandParameterTable
       data={inland_parameters}
-      totalItems={totalProducts}
+      /* Modificar nombre de esta var */
+      totalItems={totalInlandParameters}
       columns={columns}
     />
   );

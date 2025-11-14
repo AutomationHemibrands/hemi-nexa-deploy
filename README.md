@@ -11,6 +11,12 @@
 5. `npx drizzle-kit generate` y luego `npx drizzle-kit migrate`
 6. pnpm dev y debería estar todo corriendo y la db guardando data
 
+7. CADA VEZ QUE SE AGREGUE UNA NUEVA SECCION CON UNA NUEVA TABLA, se debe migrar la DB asi:
+- Borra la carpeta drizzle de la raiz del proyecto
+- Ejecuta `npx drizzle-kit generate`
+- Ejecuta `npx drizzle-kit migrate`
+- Y si falla, ejecuta `npx drizzle-kit push`
+
 
 ======================================================================================================================================
 ======================================================================================================================================
