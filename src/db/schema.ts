@@ -10,6 +10,7 @@ import {
   boolean
 } from 'drizzle-orm/pg-core';
 
+/* PRODUCTS */
 export const productsTable = pgTable(
   'products_table',
   {
@@ -32,6 +33,7 @@ export const productsTable = pgTable(
   })
 );
 
+/* HTS CODES */
 export const htsCodesTable = pgTable('hts_codes', {
   hts_code: text('hts_code').primaryKey(),
 
@@ -48,23 +50,48 @@ export const htsCodesTable = pgTable('hts_codes', {
   notes: text('notes')
 });
 
+/* INLAND PARAMETERS */
 export const inlandParametersTable = pgTable('inland_parameters', {
   id: serial('id').primaryKey(),
+
+  // Composicion de PK
   inland_type: text('inland_type'),
   port: text('port'),
   country: text('country'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  ),
-
   zip_code: integer('zip_code'),
   value: real('value'),
   cost_group: text('cost_group'),
-  user: text('user')
+  user: text('user'),
+
+  start_date: timestamp('start_date', { mode: 'string' }),
+  end_date: timestamp('end_date', { mode: 'string' }).default(
+    '2100-01-01T00:00:00Z'
+  )
 });
 
+/* OCEAN FREIGHT TABLE */
+export const oceanFreightTable = pgTable('ocean_freight', {
+  id: serial('id').primaryKey(),
+
+  // Composicion de PK
+  origin_port: text('origin_port'),
+  origin_country: text('origin_country'),
+  destination_port: text('destination_port'),
+  destination_country: text('destination_country'),
+  container_type: text('container_type'),
+
+  value: real('value'),
+  cost_group: text('cost_group'),
+  user: text('user'),
+
+  start_date: timestamp('start_date', { mode: 'string' }),
+  end_date: timestamp('end_date', { mode: 'string' }).default(
+    '2100-01-01T00:00:00Z'
+  )
+});
+
+/* VENDOR PORTS */
 export const vendorPortsTable = pgTable('vendor_ports', {
   id: serial('id').primaryKey(),
   user_id: text('user_id'),
@@ -86,3 +113,6 @@ export type NewInlandParameter = typeof inlandParametersTable.$inferInsert;
 
 export type VendorPort = typeof vendorPortsTable.$inferSelect;
 export type NewVendorPort = typeof vendorPortsTable.$inferInsert;
+
+export type OceanFreight = typeof oceanFreightTable.$inferSelect;
+export type NewOceanFreight = typeof oceanFreightTable.$inferInsert;

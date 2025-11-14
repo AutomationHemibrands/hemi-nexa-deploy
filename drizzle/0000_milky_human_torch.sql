@@ -17,12 +17,26 @@ CREATE TABLE "inland_parameters" (
 	"inland_type" text,
 	"port" text,
 	"country" text,
-	"start_date" timestamp,
-	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
 	"zip_code" integer,
 	"value" real,
 	"cost_group" text,
-	"user" text
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
+);
+--> statement-breakpoint
+CREATE TABLE "ocean_freight" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"origin_port" text,
+	"origin_country" text,
+	"destination_port" text,
+	"destination_country" text,
+	"container_type" text,
+	"value" real,
+	"cost_group" text,
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
 );
 --> statement-breakpoint
 CREATE TABLE "products_table" (

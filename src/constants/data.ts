@@ -45,7 +45,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Ocean Freight',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/ocean_freight',
         icon: 'chevronLeft',
         shortcut: ['m', 'm']
       },
