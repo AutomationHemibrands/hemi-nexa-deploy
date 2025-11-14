@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const addInlandParameterSchema = z.object({
+  id: z.number().optional(),
   inland_type: z.string().min(1),
   port: z.string().min(1),
   country: z.string().min(1),

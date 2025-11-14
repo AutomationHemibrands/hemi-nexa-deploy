@@ -14,10 +14,10 @@ import { useState } from 'react';
 import { IconEdit } from '@tabler/icons-react';
 
 import {
-  updateInlandParameterSchema,
-  UpdateInlandParameterSchema
-} from '../actions/update-inland-parameter-schema';
-import { updateInlandParameter } from '../actions/update-inland-parameter';
+  addInlandParameterSchema,
+  AddInlandParameterSchema
+} from '../actions/add-inland-parameter-schema';
+import { addInlandParameter } from '../actions/add-inland-parameter';
 
 export default function InlandParameterViewForm({
   initialData,
@@ -30,7 +30,7 @@ export default function InlandParameterViewForm({
   const router = useRouter();
 
   const form = useZodForm({
-    schema: updateInlandParameterSchema,
+    schema: addInlandParameterSchema,
     mode: 'all',
     defaultValues: {
       id: initialData?.id || 0,
@@ -46,8 +46,8 @@ export default function InlandParameterViewForm({
   const canSubmit = !form.formState.isSubmitting && form.formState.isValid;
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (data: UpdateInlandParameterSchema) => {
-      return resolveActionResult(updateInlandParameter(data));
+    mutationFn: async (data: AddInlandParameterSchema) => {
+      return resolveActionResult(addInlandParameter(data));
     },
     onSuccess: (data) => {
       toast.success(data.message);
@@ -59,7 +59,7 @@ export default function InlandParameterViewForm({
     }
   });
 
-  const onSubmit: SubmitHandler<UpdateInlandParameterSchema> = async (data) => {
+  const onSubmit: SubmitHandler<AddInlandParameterSchema> = async (data) => {
     if (!canSubmit) return;
     mutate(data);
   };

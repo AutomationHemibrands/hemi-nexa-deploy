@@ -1,16 +1,16 @@
 'use server';
 
 import { authActionClient } from '@/lib/actions/safe-action';
-import { updateInlandParameterSchema } from './update-inland-parameter-schema';
+import { addInlandParameterSchema } from './add-inland-parameter-schema';
 import db from '@/db';
 import { inlandParametersTable } from '@/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
-export const updateInlandParameter = authActionClient
-  .metadata({ actionName: 'updateInlandParameter' })
-  .inputSchema(updateInlandParameterSchema)
+export const addInlandParameter = authActionClient
+  .metadata({ actionName: 'addInlandParameter' })
+  .inputSchema(addInlandParameterSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { inland_type, port, country, zip_code, value, cost_group } =
       parsedInput;
@@ -20,12 +20,14 @@ export const updateInlandParameter = authActionClient
       throw new ValidationError('User not authenticated');
     }
 
+    // Juego de fechas para actualizar
     const today = new Date();
     const yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
-      // 1. BUSCAR SI EXISTE UN ITEM CON LAS 3 COLUMNAS CLAVE
+      // Busqueda de coincidencias en la DB teniendo en cuenta los n PK de cada parametro
+      // En este caso son 3 -> inland_type, port y country. Además, el año 2100 indica el ultimo parametro valido
       const existing = await tx
         .select()
         .from(inlandParametersTable)
@@ -42,7 +44,7 @@ export const updateInlandParameter = authActionClient
       const activeRecord = existing[0];
 
       if (activeRecord) {
-        // 2. HAY COINCIDENCIA → cerrar registro viejo
+        // Si encontramos un parametro con esas características, updateamos su fecha y lo "invalidamos"
         await tx
           .update(inlandParametersTable)
           .set({
@@ -51,7 +53,7 @@ export const updateInlandParameter = authActionClient
           })
           .where(eq(inlandParametersTable.id, activeRecord.id));
 
-        // 3. Insertar registro nuevo con la nueva tarifa
+        // Luego insertamos un registro identico pero con los valores actualizados y fecha nueva
         await tx.insert(inlandParametersTable).values({
           inland_type,
           port,
@@ -64,7 +66,7 @@ export const updateInlandParameter = authActionClient
           user: userEmail
         });
       } else {
-        // 4. NO hay coincidencia → crear registro historico inicial
+        // Si no hay coincidencias en la busqueda, se inserta un nuevo parámetro como tal
         await tx.insert(inlandParametersTable).values({
           inland_type,
           port,

@@ -12,11 +12,10 @@ import { toast } from 'sonner';
 import { useZodForm } from '@/hooks/use-zod-form';
 
 import { z } from 'zod';
-import { updateInlandParameter } from '../actions/update-inland-parameter';
-import { updateInlandParameterSchema } from '../actions/update-inland-parameter-schema';
+import { addInlandParameter } from '../actions/add-inland-parameter';
+import { addInlandParameterSchema } from '../actions/add-inland-parameter-schema';
 
-// 🔥 Creamos un schema solo para el form (ELIMINA id)
-const createInlandParameterSchema = updateInlandParameterSchema.omit({
+const createInlandParameterSchema = addInlandParameterSchema.omit({
   id: true
 });
 type CreateInlandParameterSchema = z.infer<typeof createInlandParameterSchema>;
@@ -41,7 +40,7 @@ export default function InlandParameterNewForm() {
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: CreateInlandParameterSchema) => {
       // El action usa la lógica de versión histórica
-      return resolveActionResult(updateInlandParameter(data));
+      return resolveActionResult(addInlandParameter(data));
     },
     onSuccess: (data) => {
       toast.success(data.message);

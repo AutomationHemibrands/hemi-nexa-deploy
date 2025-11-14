@@ -2,7 +2,6 @@
 
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
-import { CellAction } from './cell-action';
 
 export type InlandParameter = {
   id: number;
@@ -126,9 +125,5 @@ export const columns: ColumnDef<InlandParameter>[] = [
       <DataTableColumnHeader column={column} title='User' />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['user']>()}</div>
-  },
-  {
-    id: 'actions',
-    cell: ({ row }) => <CellAction data={row.original} />
   }
 ];
