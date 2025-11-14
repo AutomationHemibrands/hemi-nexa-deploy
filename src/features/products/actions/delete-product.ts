@@ -21,7 +21,7 @@ export const deleteProduct = authActionClient
         )
       );
 
-    if (result.rowsAffected == 0) {
+    if (result.rowCount == 0) {
       throw new ValidationError('Product was not deleted');
     }
 

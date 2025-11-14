@@ -1,0 +1,40 @@
+CREATE TABLE "hts_codes" (
+	"hts_code" text PRIMARY KEY NOT NULL,
+	"user_id" text,
+	"hts_category" text,
+	"min_value" real,
+	"max_value" real,
+	"type" text,
+	"duty" real,
+	"cost_group" text,
+	"hts_product_subtype" text,
+	"fixed_duty_per_piece" real,
+	"notes" text
+);
+--> statement-breakpoint
+CREATE TABLE "inland_parameters" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"inland_type" text,
+	"port" text,
+	"country" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
+	"zip_code" integer,
+	"value" real,
+	"cost_group" text,
+	"user" text
+);
+--> statement-breakpoint
+CREATE TABLE "products_table" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"user_id" text NOT NULL,
+	"photo_url" text NOT NULL,
+	"name" varchar(255) NOT NULL,
+	"description" text NOT NULL,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"price" real NOT NULL,
+	"category" text NOT NULL,
+	"updated_at" timestamp DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX "name_user_idx" ON "products_table" USING btree ("name","user_id");
