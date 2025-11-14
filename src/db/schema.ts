@@ -6,7 +6,8 @@ import {
   integer,
   real,
   timestamp,
-  uniqueIndex
+  uniqueIndex,
+  boolean
 } from 'drizzle-orm/pg-core';
 
 export const productsTable = pgTable(
@@ -64,6 +65,16 @@ export const inlandParametersTable = pgTable('inland_parameters', {
   user: text('user')
 });
 
+export const vendorPortsTable = pgTable('vendor_ports', {
+  id: serial('id').primaryKey(),
+  user_id: text('user_id'),
+
+  vendor: text('vendor').notNull(),
+  country: text('country').notNull(),
+  port: text('port').notNull(),
+  main_port: boolean('main_port')
+});
+
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
 
@@ -72,3 +83,6 @@ export type NewHTSCode = typeof htsCodesTable.$inferInsert;
 
 export type InlandParameter = typeof inlandParametersTable.$inferSelect;
 export type NewInlandParameter = typeof inlandParametersTable.$inferInsert;
+
+export type VendorPort = typeof vendorPortsTable.$inferSelect;
+export type NewVendorPort = typeof vendorPortsTable.$inferInsert;

@@ -37,4 +37,13 @@ CREATE TABLE "products_table" (
 	"updated_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "vendor_ports" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"user_id" text,
+	"vendor" text NOT NULL,
+	"country" text NOT NULL,
+	"port" text NOT NULL,
+	"main_port" boolean
+);
+--> statement-breakpoint
 CREATE UNIQUE INDEX "name_user_idx" ON "products_table" USING btree ("name","user_id");
