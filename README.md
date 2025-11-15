@@ -1,28 +1,25 @@
 
-======================================================================================================================================
-======================================================================================================================================
+### Template Next.js
 
-➡️ Pasos para setear el template:
+##### ➡️ Pasos para setear el template:
 
-1. git clone del template (en este caso el de hemis)
-2. pnpm i para instalar dependencias
-3. Crear un .env local clonando el de .env.example.txt y agregando la URI que te proveerá el lider del equipo
-4. Eliminar la carpeta de drizzle y ejecutar los siguientes comandos:
-5. `npx drizzle-kit generate` y luego `npx drizzle-kit migrate`
-6. pnpm dev y debería estar todo corriendo y la db guardando data
-
-7. CADA VEZ QUE SE AGREGUE UNA NUEVA SECCION CON UNA NUEVA TABLA, se debe migrar la DB asi:
-- Borra la carpeta drizzle de la raiz del proyecto
-- Ejecuta `npx drizzle-kit generate`
-- Ejecuta `npx drizzle-kit migrate`
-- Y si falla, ejecuta `npx drizzle-kit push`
+1. `git clone https://github.com/urbs-data/next-template.git`
+2. `pnpm install` para instalar dependencias (adentro del proyecto)
+3. Crear un `.env` local clonando el de `.env.example.txt` y agregando la URI que te proveerá el lider del equipo
+4. Elimina la carpeta de drizzle y ejecuta los siguientes comandos:
+- `npx drizzle-kit generate`
+- Luego `npx drizzle-kit migrate` 
+- (Si falla migrate, ejecuta `npx drizzle-kit push`) 
+- Fundamental la conexion a la VPN de la DB si es que se requiere
+6. `pnpm dev` para levantar el dev y usar el template
+7. Posee registro con la librería Clerk, por lo que debes crearte una cuenta, activarla para obtener las key para el `.env` y asi acceder al dashboard de personalización de la autenticación de tu app.
+8. Se recomienda crear las nuevas secciones siguiendo de ejemplo el `/products` que ya posee todas las funcionalidades implementadas. Además, el sidenav se puede editar para agregar los links a las nuevas rutas (este está en `/constants/data.ts`).
 
 
-======================================================================================================================================
-======================================================================================================================================
+---
 
 
-➡️ Guia de replicamiento de secciones para el template
+##### ➡️ Guia de replicamiento de secciones para el template
 
 1. Creamos la nueva ruta de la seccion a crear en /app -> para products, por ejemplo:
 - /dashboard/product/page.tsx -> Tenemos headers, opciones (como add prod) y la view de productos (<ProductListPage />).
@@ -90,5 +87,5 @@ Reading config file 'C:\Users\valen\Desktop\Hemisphere\next-template\drizzle.con
 
 - Se recomienda empezar a replicar los componentes desde la raiz e ir adaptando los archivos que importa hasta llegar al final de la ruta 
 
-======================================================================================================================================
-======================================================================================================================================
+
+---

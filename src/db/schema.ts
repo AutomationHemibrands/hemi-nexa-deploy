@@ -91,6 +91,29 @@ export const oceanFreightTable = pgTable('ocean_freight', {
   )
 });
 
+/* GROUND FREIGHT TABLE */
+export const groundFreightTable = pgTable('ground_freight', {
+  id: serial('id').primaryKey(),
+
+  // Composición de PK
+  vendor: text('vendor'),
+  factory_name: text('factory_name'),
+  origin_country: text('origin_country'),
+  destination_country: text('destination_country'),
+  destination_warehouse: text('destination_warehouse'),
+  container_type: text('container_type'),
+
+  cost_detail: text('cost_detail'),
+  value: real('value'),
+  cost_group: text('cost_group'),
+  user: text('user'),
+
+  start_date: timestamp('start_date', { mode: 'string' }),
+  end_date: timestamp('end_date', { mode: 'string' }).default(
+    '2100-01-01T00:00:00Z'
+  )
+});
+
 /* VENDOR PORTS */
 export const vendorPortsTable = pgTable('vendor_ports', {
   id: serial('id').primaryKey(),
@@ -102,6 +125,7 @@ export const vendorPortsTable = pgTable('vendor_ports', {
   main_port: boolean('main_port')
 });
 
+// Exports
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
 
@@ -116,3 +140,6 @@ export type NewVendorPort = typeof vendorPortsTable.$inferInsert;
 
 export type OceanFreight = typeof oceanFreightTable.$inferSelect;
 export type NewOceanFreight = typeof oceanFreightTable.$inferInsert;
+
+export type GroundFreight = typeof groundFreightTable.$inferSelect;
+export type NewGroundFreight = typeof groundFreightTable.$inferInsert;

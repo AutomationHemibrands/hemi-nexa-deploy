@@ -51,7 +51,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Ground Freight',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/ground_freight',
         icon: 'chevronLeft',
         shortcut: ['m', 'm']
       },
