@@ -7,18 +7,17 @@ import { parseAsInteger, useQueryState } from 'nuqs';
 
 interface HTSTableParams<TData, TValue> {
   data: TData[];
-  totalItems: number;
+  totalHTSCodes: number;
   columns: ColumnDef<TData, TValue>[];
 }
 
 export function HTSTable<TData, TValue>({
   data,
-  totalItems,
+  totalHTSCodes,
   columns
 }: HTSTableParams<TData, TValue>) {
   const [pageSize] = useQueryState('perPage', parseAsInteger.withDefault(10));
-
-  const pageCount = Math.ceil(totalItems / pageSize);
+  const pageCount = Math.ceil(totalHTSCodes / pageSize);
 
   const { table } = useDataTable({
     data,
@@ -28,6 +27,5 @@ export function HTSTable<TData, TValue>({
     debounceMs: 500
   });
 
-  // En realidad no son totalItems, deberia tener un nombre mas generico.. pero funciona!
-  return <DataTable table={table} totalItems={totalItems} />;
+  return <DataTable table={table} totalItems={totalHTSCodes} />;
 }

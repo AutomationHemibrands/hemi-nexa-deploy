@@ -12,7 +12,6 @@ export default async function GroundFreightListPage({}: GroundFreightListPage) {
   return (
     <GroundFreightTable
       data={ground_freights}
-      /* Modificar nombre de esta prop */
       totalGroundFreights={totalGroundFreights}
       columns={columns}
     />

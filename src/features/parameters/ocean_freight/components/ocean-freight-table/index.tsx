@@ -7,18 +7,18 @@ import { parseAsInteger, useQueryState } from 'nuqs';
 
 interface OceanFreightTableParams<TData, TValue> {
   data: TData[];
-  totalItems: number;
+  totalOceanFreights: number;
   columns: ColumnDef<TData, TValue>[];
 }
 
 export function OceanFreightTable<TData, TValue>({
   data,
-  totalItems,
+  totalOceanFreights,
   columns
 }: OceanFreightTableParams<TData, TValue>) {
   const [pageSize] = useQueryState('perPage', parseAsInteger.withDefault(10));
 
-  const pageCount = Math.ceil(totalItems / pageSize);
+  const pageCount = Math.ceil(totalOceanFreights / pageSize);
 
   const { table } = useDataTable({
     data,
@@ -28,6 +28,5 @@ export function OceanFreightTable<TData, TValue>({
     debounceMs: 500
   });
 
-  // En realidad no son totalItems, deberia tener un nombre mas generico.. pero funciona!
-  return <DataTable table={table} totalItems={totalItems} />;
+  return <DataTable table={table} totalItems={totalOceanFreights} />;
 }

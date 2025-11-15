@@ -7,18 +7,18 @@ import { parseAsInteger, useQueryState } from 'nuqs';
 
 interface VendorPortTableParams<TData, TValue> {
   data: TData[];
-  totalItems: number;
+  totalVendorPorts: number;
   columns: ColumnDef<TData, TValue>[];
 }
 
 export function VendorPortTable<TData, TValue>({
   data,
-  totalItems,
+  totalVendorPorts,
   columns
 }: VendorPortTableParams<TData, TValue>) {
   const [pageSize] = useQueryState('perPage', parseAsInteger.withDefault(10));
 
-  const pageCount = Math.ceil(totalItems / pageSize);
+  const pageCount = Math.ceil(totalVendorPorts / pageSize);
 
   const { table } = useDataTable({
     data,
@@ -28,6 +28,5 @@ export function VendorPortTable<TData, TValue>({
     debounceMs: 500
   });
 
-  // En realidad no son totalItems, deberia tener un nombre mas generico.. pero funciona!
-  return <DataTable table={table} totalItems={totalItems} />;
+  return <DataTable table={table} totalItems={totalVendorPorts} />;
 }

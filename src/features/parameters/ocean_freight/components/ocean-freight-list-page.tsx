@@ -12,8 +12,7 @@ export default async function OceanFreightListPage({}: OceanFreightListPage) {
   return (
     <OceanFreightTable
       data={ocean_freights}
-      /* Modificar nombre de esta prop */
-      totalItems={totalOceanFreights}
+      totalOceanFreights={totalOceanFreights}
       columns={columns}
     />
   );
