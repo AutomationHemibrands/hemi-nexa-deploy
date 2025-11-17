@@ -142,6 +142,14 @@ export const vendorPortsTable = pgTable('vendor_ports', {
   main_port: boolean('main_port')
 });
 
+export const incotermCostGroupTable = pgTable('incoterm_cost_group', {
+  id: serial('id').primaryKey(),
+  cost_group: text('cost_group').notNull(),
+  vendor: text('vendor').notNull(),
+  country: text('country').notNull(),
+  incoterm: text('incoterm').notNull()
+});
+
 // Exports
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
@@ -163,3 +171,6 @@ export type NewGroundFreight = typeof groundFreightTable.$inferInsert;
 
 export type VendorPort = typeof vendorPortsTable.$inferSelect;
 export type NewVendorPort = typeof vendorPortsTable.$inferInsert;
+
+export type IncotermCostGroup = typeof incotermCostGroupTable.$inferSelect;
+export type NewIncotermCostGroup = typeof incotermCostGroupTable.$inferInsert;

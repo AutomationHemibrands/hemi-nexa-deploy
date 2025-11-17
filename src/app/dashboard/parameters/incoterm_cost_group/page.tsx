@@ -1,0 +1,51 @@
+import PageContainer from '@/components/layout/page-container';
+import { Heading } from '@/components/ui/heading';
+import { Separator } from '@/components/ui/separator';
+import { IncotermCostGroupActions } from '@/features/parameters/incoterm_cost_group/components/incoterm_cost_group-actions';
+import IncotermCostGroupListPage from '@/features/parameters/incoterm_cost_group/components/incoterm_cost_group-list-page';
+import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
+import { productSearchParamsCache } from '@/features/products/searchparams';
+import { serializeProductParams } from '@/features/products/searchparams';
+import { SearchParams } from 'nuqs/server';
+import { Suspense } from 'react';
+
+export const metadata = {
+  title: 'Parameters: Incoterm Cost Group'
+};
+
+type pageProps = {
+  searchParams: Promise<SearchParams>;
+};
+
+export default async function Page(props: pageProps) {
+  const searchParams = await props.searchParams;
+  productSearchParamsCache.parse(searchParams);
+
+  const key = serializeProductParams({ ...searchParams });
+
+  return (
+    <PageContainer scrollable={false}>
+      <div className='flex flex-1 flex-col space-y-4'>
+        <div className='flex items-center justify-between'>
+          <Heading
+            title='Incoterm Cost Groups'
+            description='Manage Incoterm Cost Groups'
+          />
+          <IncotermCostGroupActions />
+        </div>
+
+        <Separator />
+
+        {/* Input busqueda? */}
+        {/* <Suspense fallback={<div className='h-9' />}>
+            <ProductFilters />
+        </Suspense> */}
+
+        {/* TABLA Incoterm Cost Groups */}
+        <Suspense key={key} fallback={<ProductListSkeleton />}>
+          <IncotermCostGroupListPage />
+        </Suspense>
+      </div>
+    </PageContainer>
+  );
+}
