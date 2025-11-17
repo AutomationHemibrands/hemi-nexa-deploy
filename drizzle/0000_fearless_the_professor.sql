@@ -55,6 +55,16 @@ CREATE TABLE "ocean_freight" (
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
 );
 --> statement-breakpoint
+CREATE TABLE "port_cost" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"logistic_cost" text,
+	"value" real,
+	"cost_group" text,
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
+);
+--> statement-breakpoint
 CREATE TABLE "products_table" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"user_id" text NOT NULL,
