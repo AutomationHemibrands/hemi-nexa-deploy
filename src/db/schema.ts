@@ -36,9 +36,7 @@ export const productsTable = pgTable(
 /* HTS CODES */
 export const htsCodesTable = pgTable('hts_codes', {
   hts_code: text('hts_code').primaryKey(),
-
   user_id: text('user_id'),
-
   hts_category: text('hts_category'),
   min_value: real('min_value'),
   max_value: real('max_value'),
@@ -114,6 +112,25 @@ export const groundFreightTable = pgTable('ground_freight', {
   )
 });
 
+/* TARIFF PARAMETERS TABLE */
+export const tariffParametersTable = pgTable('tariff_parameters', {
+  id: serial('id').primaryKey(),
+
+  // Composición de PK
+  origin_country: text('origin_country'),
+  destination_country: text('destination_country'),
+
+  value: real('value'),
+  cost_group: text('cost_group'),
+  duty_dependent: boolean('duty_dependent'),
+  user: text('user'),
+
+  start_date: timestamp('start_date', { mode: 'string' }),
+  end_date: timestamp('end_date', { mode: 'string' }).default(
+    '2100-01-01T00:00:00Z'
+  )
+});
+
 /* VENDOR PORTS */
 export const vendorPortsTable = pgTable('vendor_ports', {
   id: serial('id').primaryKey(),
@@ -135,11 +152,14 @@ export type NewHTSCode = typeof htsCodesTable.$inferInsert;
 export type InlandParameter = typeof inlandParametersTable.$inferSelect;
 export type NewInlandParameter = typeof inlandParametersTable.$inferInsert;
 
-export type VendorPort = typeof vendorPortsTable.$inferSelect;
-export type NewVendorPort = typeof vendorPortsTable.$inferInsert;
+export type TariffParameters = typeof tariffParametersTable.$inferSelect;
+export type NewTariffParameters = typeof tariffParametersTable.$inferInsert;
 
 export type OceanFreight = typeof oceanFreightTable.$inferSelect;
 export type NewOceanFreight = typeof oceanFreightTable.$inferInsert;
 
 export type GroundFreight = typeof groundFreightTable.$inferSelect;
 export type NewGroundFreight = typeof groundFreightTable.$inferInsert;
+
+export type VendorPort = typeof vendorPortsTable.$inferSelect;
+export type NewVendorPort = typeof vendorPortsTable.$inferInsert;

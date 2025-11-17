@@ -8,10 +8,10 @@ CREATE TABLE "ground_freight" (
 	"container_type" text,
 	"cost_detail" text,
 	"value" real,
-	"start_date" timestamp,
-	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
 	"cost_group" text,
-	"user" text
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
 );
 --> statement-breakpoint
 CREATE TABLE "hts_codes" (
@@ -65,6 +65,18 @@ CREATE TABLE "products_table" (
 	"price" real NOT NULL,
 	"category" text NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "tariff_parameters" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"origin_country" text,
+	"destination_country" text,
+	"value" real,
+	"cost_group" text,
+	"duty_dependent" boolean,
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
 );
 --> statement-breakpoint
 CREATE TABLE "vendor_ports" (

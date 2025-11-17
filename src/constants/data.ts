@@ -8,7 +8,7 @@ export const navItems: NavItem[] = [
     icon: 'dashboard',
     isActive: false,
     shortcut: ['d', 'd'],
-    items: [] // Empty array as there are no child items for Dashboard
+    items: []
   },
   {
     title: 'Product',
@@ -16,7 +16,7 @@ export const navItems: NavItem[] = [
     icon: 'product',
     shortcut: ['p', 'p'],
     isActive: false,
-    items: [] // No child items
+    items: []
   },
   {
     title: 'Parameters',
@@ -26,7 +26,7 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [
       {
-        title: 'Main',
+        title: 'All Parameters',
         url: '/dashboard/parameters',
         icon: 'dashboard',
         shortcut: ['m', 'm']
@@ -46,48 +46,48 @@ export const navItems: NavItem[] = [
       {
         title: 'Ocean Freight',
         url: '/dashboard/parameters/ocean_freight',
-        icon: 'chevronLeft',
+        icon: 'moon',
         shortcut: ['m', 'm']
       },
       {
         title: 'Ground Freight',
         url: '/dashboard/parameters/ground_freight',
-        icon: 'chevronLeft',
+        icon: 'sun',
         shortcut: ['m', 'm']
       },
       {
         title: 'Port Cost',
-        url: '/dashboard/parameters/inland',
-        icon: 'chevronLeft',
+        url: '/dashboard/parameters/port_cost',
+        icon: 'kanban',
         shortcut: ['m', 'm']
       },
       {
         title: 'Tariff Parameters',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/tariff_parameters',
         icon: 'warning',
         shortcut: ['m', 'm']
       },
       {
         title: 'Vendor Ports',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/vendor_ports',
         icon: 'employee',
         shortcut: ['m', 'm']
       },
       {
         title: 'Tariff HTS Exceptions',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/tariff_hts_exceptions',
         icon: 'close',
         shortcut: ['m', 'm']
       },
       {
         title: 'Incoterm Cost Group ',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/incoterm_cost_group',
         icon: 'close',
         shortcut: ['m', 'm']
       },
       {
         title: 'Other Parameters',
-        url: '/dashboard/parameters/inland',
+        url: '/dashboard/parameters/other',
         icon: 'help',
         shortcut: ['m', 'm']
       }
@@ -102,7 +102,7 @@ export const navItems: NavItem[] = [
   */
   {
     title: 'Account',
-    url: '#', // Placeholder as there is no direct link for the parent
+    url: '#',
     icon: 'billing',
     isActive: true,
 

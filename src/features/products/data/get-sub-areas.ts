@@ -2,7 +2,6 @@
 
 import { getSubAreasSchema, GetSubAreasSchema } from './get-sub-areas-schema';
 import { ValidationError } from '@/lib/errors';
-import { delay } from '@/constants/mock-api';
 import { SUB_AREAS } from './constants';
 
 export interface SubArea {
@@ -20,8 +19,6 @@ export async function getSubAreas(
   }
 
   const { areaId } = result.data;
-
-  await delay(600);
 
   return SUB_AREAS.filter((subArea) => subArea.areaId === areaId);
 }

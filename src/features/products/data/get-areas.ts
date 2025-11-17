@@ -2,7 +2,6 @@
 
 import { getAreasSchema, GetAreasSchema } from './get-areas-schema';
 import { ValidationError } from '@/lib/errors';
-import { delay } from '@/constants/mock-api';
 import { AREAS } from './constants';
 
 export interface Area {
@@ -15,8 +14,6 @@ export async function getAreas(input: GetAreasSchema = {}): Promise<Area[]> {
   if (!result.success) {
     throw new ValidationError(JSON.stringify(result.error));
   }
-
-  await delay(800);
 
   return AREAS;
 }
