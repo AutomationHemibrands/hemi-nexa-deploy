@@ -28,6 +28,14 @@ CREATE TABLE "hts_codes" (
 	"notes" text
 );
 --> statement-breakpoint
+CREATE TABLE "incoterm_cost_group" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"cost_group" text NOT NULL,
+	"vendor" text NOT NULL,
+	"country" text NOT NULL,
+	"incoterm" text NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "inland_parameters" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"inland_type" text,
@@ -75,6 +83,18 @@ CREATE TABLE "products_table" (
 	"price" real NOT NULL,
 	"category" text NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "hts_exceptions" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"hts_code" text,
+	"origin_country" text,
+	"destination_country" text,
+	"special_tariff_value" real,
+	"cost_group" text,
+	"user" text,
+	"start_date" timestamp,
+	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z'
 );
 --> statement-breakpoint
 CREATE TABLE "tariff_parameters" (

@@ -168,6 +168,25 @@ export const incotermCostGroupTable = pgTable('incoterm_cost_group', {
   incoterm: text('incoterm').notNull()
 });
 
+/* TARIFF HTS EXCEPTIONS TABLE */
+export const tariffHTSExceptionsTable = pgTable('hts_exceptions', {
+  id: serial('id').primaryKey(),
+
+  // Composición de PK
+  hts_code: text('hts_code'),
+  origin_country: text('origin_country'),
+  destination_country: text('destination_country'),
+
+  special_tariff_value: real('special_tariff_value'),
+  cost_group: text('cost_group'),
+  user: text('user'),
+
+  start_date: timestamp('start_date', { mode: 'string' }),
+  end_date: timestamp('end_date', { mode: 'string' }).default(
+    '2100-01-01T00:00:00Z'
+  )
+});
+
 // Exports
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
@@ -195,3 +214,8 @@ export type NewPortCost = typeof portCostTable.$inferInsert;
 
 export type IncotermCostGroup = typeof incotermCostGroupTable.$inferSelect;
 export type NewIncotermCostGroup = typeof incotermCostGroupTable.$inferInsert;
+
+export type TariffHTSExceptionsTable =
+  typeof tariffHTSExceptionsTable.$inferSelect;
+export type NewTariffHTSExceptionsTable =
+  typeof tariffHTSExceptionsTable.$inferInsert;
