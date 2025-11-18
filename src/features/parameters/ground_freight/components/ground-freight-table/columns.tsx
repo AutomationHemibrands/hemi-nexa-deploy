@@ -2,26 +2,7 @@
 
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
-
-export type GroundFreight = {
-  id: number;
-
-  // PK
-  vendor: string | null;
-  factory_name: string | null;
-  origin_country: string | null;
-  destination_country: string | null;
-  destination_warehouse: string | null;
-  container_type: string | null;
-
-  cost_detail: string | null;
-  value: number | null;
-  cost_group: string | null;
-  user: string | null;
-
-  start_date: string | null;
-  end_date: string | null;
-};
+import { GroundFreight } from '@/db/schema';
 
 export const columns: ColumnDef<GroundFreight>[] = [
   {

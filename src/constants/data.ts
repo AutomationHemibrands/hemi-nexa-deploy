@@ -1,6 +1,6 @@
 import { NavItem } from '@/types';
 
-//Info: The following data is used for the sidebar navigation and Cmd K bar.
+// The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [
   {
     title: 'Dashboard',
@@ -76,13 +76,19 @@ export const navItems: NavItem[] = [
       {
         title: 'Tariff HTS Exceptions',
         url: '/dashboard/parameters/tariff_hts_exceptions',
-        icon: 'close',
+        icon: 'ellipsis',
         shortcut: ['m', 'm']
       },
       {
         title: 'Incoterm Cost Group ',
         url: '/dashboard/parameters/incoterm_cost_group',
-        icon: 'close',
+        icon: 'product',
+        shortcut: ['m', 'm']
+      },
+      {
+        title: 'Duties Commercial Agreements ',
+        url: '/dashboard/parameters/duties_commercial_agreements',
+        icon: 'warning',
         shortcut: ['m', 'm']
       },
       {
@@ -93,13 +99,6 @@ export const navItems: NavItem[] = [
       }
     ]
   },
-  /* 
-  "dashboard" | "logo" | "login" | "close" | "product" | "close" | 
-  "kanban" | "chevronLeft" | "chevronRight" | "trash" | "employee" | 
-  "post" | "page" | "userPen" | "user2" | "media" | "settings" | "billing" | 
-  "ellipsis" | "add" | "warning" | "user" | "arrowRight" | "help" | "pizza" | 
-  "sun" | "moon" | "laptop" | "github" | "twitter" | "check" | undefined
-  */
   {
     title: 'Account',
     url: '#',

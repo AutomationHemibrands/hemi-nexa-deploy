@@ -2,24 +2,7 @@
 
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
-
-export type OceanFreight = {
-  id: number;
-
-  // PK para ocean_freight
-  origin_port: string | null;
-  origin_country: string | null;
-  destination_port: string | null;
-  destination_country: string | null;
-  container_type: string | null;
-
-  value: number | null;
-  cost_group: string | null;
-  user: string | null;
-
-  start_date: string | null;
-  end_date: string | null;
-};
+import { OceanFreight } from '@/db/schema';
 
 export const columns: ColumnDef<OceanFreight>[] = [
   {

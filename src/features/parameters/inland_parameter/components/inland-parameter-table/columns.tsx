@@ -2,19 +2,8 @@
 
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
-
-export type InlandParameter = {
-  id: number;
-  inland_type: string | null;
-  port: string | null;
-  country: string | null;
-  start_date: string | null;
-  end_date: string | null;
-  zip_code: number | null;
-  value: number | null;
-  cost_group: string | null;
-  user: string | null;
-};
+import { CellAction } from './cell-action';
+import type { InlandParameter } from '@/db/schema';
 
 export const columns: ColumnDef<InlandParameter>[] = [
   {
@@ -24,6 +13,27 @@ export const columns: ColumnDef<InlandParameter>[] = [
       <DataTableColumnHeader column={column} title='ID' />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['id']>()}</div>
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => {
+      const data = row.original;
+
+      const editable =
+        data.start_date &&
+        data.end_date &&
+        new Date(data.start_date).toDateString() ===
+          new Date().toDateString() &&
+        new Date(data.end_date).getFullYear() === 2100;
+
+      if (!editable) {
+        return (
+          <span className='text-xs text-gray-400 italic'>No editable</span>
+        );
+      }
+
+      return <CellAction data={data} />;
+    }
   },
   {
     id: 'inland_type',
@@ -71,7 +81,6 @@ export const columns: ColumnDef<InlandParameter>[] = [
     cell: ({ cell }) => {
       const raw = cell.getValue<InlandParameter['end_date']>();
 
-      // Si es null, mostramos vacío o un guion
       if (!raw) {
         return <span className='text-gray-400'>—</span>;
       }

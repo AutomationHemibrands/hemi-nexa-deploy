@@ -2,20 +2,7 @@
 
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
-
-export type PortCost = {
-  id: number;
-
-  // PK
-  logistic_cost: string | null;
-
-  value: number | null;
-  cost_group: string | null;
-  user: string | null;
-
-  start_date: string | null;
-  end_date: string | null;
-};
+import { PortCost } from '@/db/schema';
 
 export const columns: ColumnDef<PortCost>[] = [
   {
