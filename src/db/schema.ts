@@ -2,11 +2,10 @@ import {
   pgTable,
   serial,
   text,
-  varchar,
-  integer,
   real,
   timestamp,
-  uniqueIndex,
+  unique,
+  integer,
   boolean
 } from 'drizzle-orm/pg-core';
 
@@ -17,20 +16,14 @@ export const productsTable = pgTable(
     id: serial('id').primaryKey(),
     user_id: text('user_id').notNull(),
     photo_url: text('photo_url').notNull(),
-    name: varchar('name', { length: 255 }).notNull(),
+    name: text('name').notNull(),
     description: text('description').notNull(),
-    created_at: timestamp('created_at', { mode: 'string' })
-      .defaultNow()
-      .notNull(),
+    created_at: timestamp('created_at').notNull().defaultNow(),
     price: real('price').notNull(),
     category: text('category').notNull(),
-    updated_at: timestamp('updated_at', { mode: 'string' })
-      .defaultNow()
-      .notNull()
+    updated_at: timestamp('updated_at').notNull().defaultNow()
   },
-  (table) => ({
-    name_user_idx: uniqueIndex('name_user_idx').on(table.name, table.user_id)
-  })
+  (table) => [unique('name_user_idx').on(table.name, table.user_id)]
 );
 
 /* HTS CODES */
@@ -49,145 +42,247 @@ export const htsCodesTable = pgTable('hts_codes', {
 });
 
 /* INLAND PARAMETERS */
-export const inlandParametersTable = pgTable('inland_parameters', {
-  id: serial('id').primaryKey(),
+export const inlandParametersTable = pgTable(
+  'inland_parameters',
+  {
+    id: serial('id').primaryKey(),
 
-  // Composicion de PK
-  inland_type: text('inland_type'),
-  port: text('port'),
-  country: text('country'),
+    // PK
+    inland_type: text('inland_type').notNull(),
+    port: text('port').notNull(),
+    country: text('country').notNull(),
 
-  zip_code: integer('zip_code'),
-  value: real('value'),
-  cost_group: text('cost_group'),
-  user: text('user'),
+    zip_code: integer('zip_code'),
+    value: real('value'),
+    cost_group: text('cost_group'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('inland_pk').on(table.inland_type, table.port, table.country)
+  ]
+);
 
 /* OCEAN FREIGHT TABLE */
-export const oceanFreightTable = pgTable('ocean_freight', {
-  id: serial('id').primaryKey(),
+export const oceanFreightTable = pgTable(
+  'ocean_freight',
+  {
+    id: serial('id').primaryKey(),
 
-  // Composicion de PK
-  origin_port: text('origin_port'),
-  origin_country: text('origin_country'),
-  destination_port: text('destination_port'),
-  destination_country: text('destination_country'),
-  container_type: text('container_type'),
+    // PK
+    origin_port: text('origin_port').notNull(),
+    origin_country: text('origin_country').notNull(),
+    destination_port: text('destination_port').notNull(),
+    destination_country: text('destination_country').notNull(),
+    container_type: text('container_type').notNull(),
 
-  value: real('value'),
-  cost_group: text('cost_group'),
-  user: text('user'),
+    value: real('value'),
+    cost_group: text('cost_group'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('ocean_freight_pk').on(
+      table.origin_port,
+      table.origin_country,
+      table.destination_port,
+      table.destination_country,
+      table.container_type
+    )
+  ]
+);
 
 /* GROUND FREIGHT TABLE */
-export const groundFreightTable = pgTable('ground_freight', {
-  id: serial('id').primaryKey(),
+export const groundFreightTable = pgTable(
+  'ground_freight',
+  {
+    id: serial('id').primaryKey(),
 
-  // Composición de PK
-  vendor: text('vendor'),
-  factory_name: text('factory_name'),
-  origin_country: text('origin_country'),
-  destination_country: text('destination_country'),
-  destination_warehouse: text('destination_warehouse'),
-  container_type: text('container_type'),
+    // PK
+    vendor: text('vendor').notNull(),
+    factory_name: text('factory_name').notNull(),
+    origin_country: text('origin_country').notNull(),
+    destination_country: text('destination_country').notNull(),
+    destination_warehouse: text('destination_warehouse').notNull(),
+    container_type: text('container_type').notNull(),
 
-  cost_detail: text('cost_detail'),
-  value: real('value'),
-  cost_group: text('cost_group'),
-  user: text('user'),
+    cost_detail: text('cost_detail'),
+    value: real('value'),
+    cost_group: text('cost_group'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('ground_freight_pk').on(
+      table.vendor,
+      table.factory_name,
+      table.origin_country,
+      table.destination_country,
+      table.destination_warehouse,
+      table.container_type
+    )
+  ]
+);
 
 /* TARIFF PARAMETERS TABLE */
-export const tariffParametersTable = pgTable('tariff_parameters', {
-  id: serial('id').primaryKey(),
+export const tariffParametersTable = pgTable(
+  'tariff_parameters',
+  {
+    id: serial('id').primaryKey(),
 
-  // Composición de PK
-  origin_country: text('origin_country'),
-  destination_country: text('destination_country'),
+    // PK
+    origin_country: text('origin_country').notNull(),
+    destination_country: text('destination_country').notNull(),
 
-  value: real('value'),
-  cost_group: text('cost_group'),
-  duty_dependent: boolean('duty_dependent'),
-  user: text('user'),
+    value: real('value'),
+    cost_group: text('cost_group'),
+    duty_dependent: boolean('duty_dependent'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('tariff_parameters_pk').on(
+      table.origin_country,
+      table.destination_country
+    )
+  ]
+);
 
 /* VENDOR PORTS */
-export const vendorPortsTable = pgTable('vendor_ports', {
-  id: serial('id').primaryKey(),
-  user_id: text('user_id'),
+export const vendorPortsTable = pgTable(
+  'vendor_ports',
+  {
+    id: serial('id').primaryKey(),
 
-  vendor: text('vendor').notNull(),
-  country: text('country').notNull(),
-  port: text('port').notNull(),
-  main_port: boolean('main_port')
-});
+    // PK
+    vendor: text('vendor').notNull(),
+    country: text('country').notNull(),
+    port: text('port').notNull(),
+
+    main_port: boolean('main_port'),
+    user_id: text('user_id')
+  },
+  (table) => [
+    unique('vendor_port_pk').on(table.vendor, table.country, table.port)
+  ]
+);
 
 /* PORT COST TABLE */
-export const portCostTable = pgTable('port_cost', {
-  id: serial('id').primaryKey(),
+export const portCostTable = pgTable(
+  'port_cost',
+  {
+    id: serial('id').primaryKey(),
 
-  // PK
-  logistic_cost: text('logistic_cost'),
+    // PK
+    logistic_cost: text('logistic_cost').notNull(),
 
-  value: real('value'),
-  cost_group: text('cost_group'),
-  user: text('user'),
+    value: real('value'),
+    cost_group: text('cost_group'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [unique('port_cost_pk').on(table.logistic_cost)]
+);
 
 /* INCOTERM COST GROUP */
-export const incotermCostGroupTable = pgTable('incoterm_cost_group', {
-  id: serial('id').primaryKey(),
-  cost_group: text('cost_group').notNull(),
-  vendor: text('vendor').notNull(),
-  country: text('country').notNull(),
-  incoterm: text('incoterm').notNull()
-});
+export const incotermCostGroupTable = pgTable(
+  'incoterm_cost_group',
+  {
+    id: serial('id').primaryKey(),
+
+    // PK
+    cost_group: text('cost_group').notNull(),
+    vendor: text('vendor').notNull(),
+    country: text('country').notNull(),
+    incoterm: text('incoterm').notNull()
+  },
+  (table) => [
+    unique('incoterm_cost_group_pk').on(
+      table.cost_group,
+      table.vendor,
+      table.country,
+      table.incoterm
+    )
+  ]
+);
 
 /* TARIFF HTS EXCEPTIONS TABLE */
-export const tariffHTSExceptionsTable = pgTable('hts_exceptions', {
-  id: serial('id').primaryKey(),
+export const tariffHTSExceptionsTable = pgTable(
+  'hts_exceptions',
+  {
+    id: serial('id').primaryKey(),
 
-  // Composición de PK
-  hts_code: text('hts_code'),
-  origin_country: text('origin_country'),
-  destination_country: text('destination_country'),
+    // PK
+    hts_code: text('hts_code').notNull(),
+    origin_country: text('origin_country').notNull(),
+    destination_country: text('destination_country').notNull(),
 
-  special_tariff_value: real('special_tariff_value'),
-  cost_group: text('cost_group'),
-  user: text('user'),
+    special_tariff_value: real('special_tariff_value'),
+    cost_group: text('cost_group'),
+    user: text('user'),
 
-  start_date: timestamp('start_date', { mode: 'string' }),
-  end_date: timestamp('end_date', { mode: 'string' }).default(
-    '2100-01-01T00:00:00Z'
-  )
-});
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('hts_exceptions_pk').on(
+      table.hts_code,
+      table.origin_country,
+      table.destination_country
+    )
+  ]
+);
 
-// Exports
+export const dutiesCommercialAgreementsTable = pgTable(
+  'duties_commercial_agreements',
+  {
+    id: serial('id').primaryKey(),
+
+    // PK
+    origin_country: text('origin_country').notNull(),
+    destination_country: text('destination_country').notNull(),
+    raw_material: text('raw_material').notNull(),
+
+    cost_group: text('cost_group'),
+    user: text('user'),
+
+    start_date: timestamp('start_date', { mode: 'string' }),
+    end_date: timestamp('end_date', { mode: 'string' }).default(
+      '2100-01-01T00:00:00Z'
+    )
+  },
+  (table) => [
+    unique('duties_commercial_agreements_pk').on(
+      table.origin_country,
+      table.destination_country,
+      table.raw_material
+    )
+  ]
+);
+
+// Exports de tipos
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
 
@@ -219,3 +314,8 @@ export type TariffHTSExceptionsTable =
   typeof tariffHTSExceptionsTable.$inferSelect;
 export type NewTariffHTSExceptionsTable =
   typeof tariffHTSExceptionsTable.$inferInsert;
+
+export type DutiesCommercialAgreements =
+  typeof dutiesCommercialAgreementsTable.$inferSelect;
+export type NewDutiesCommercialAgreements =
+  typeof dutiesCommercialAgreementsTable.$inferInsert;
