@@ -5,17 +5,17 @@ import { useDataTable } from '@/hooks/use-data-table';
 import { ColumnDef } from '@tanstack/react-table';
 import { parseAsInteger, useQueryState } from 'nuqs';
 
-interface GroundFreightTableParams<TData, TValue> {
-  data: TData[];
+interface GroundFreightTableParams<GroundFreight, TValue> {
+  data: GroundFreight[];
   totalGroundFreights: number;
-  columns: ColumnDef<TData, TValue>[];
+  columns: ColumnDef<GroundFreight, TValue>[];
 }
 
-export function GroundFreightTable<TData, TValue>({
+export function GroundFreightTable<GroundFreight, TValue>({
   data,
   totalGroundFreights,
   columns
-}: GroundFreightTableParams<TData, TValue>) {
+}: GroundFreightTableParams<GroundFreight, TValue>) {
   const [pageSize] = useQueryState('perPage', parseAsInteger.withDefault(10));
   const pageCount = Math.ceil(totalGroundFreights / pageSize);
 
