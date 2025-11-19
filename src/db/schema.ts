@@ -63,7 +63,13 @@ export const inlandParametersTable = pgTable(
     )
   },
   (table) => [
-    unique('inland_pk').on(table.inland_type, table.port, table.country)
+    unique('inland_pk').on(
+      table.inland_type,
+      table.port,
+      table.country,
+      table.start_date,
+      table.end_date
+    )
   ]
 );
 
@@ -95,7 +101,9 @@ export const oceanFreightTable = pgTable(
       table.origin_country,
       table.destination_port,
       table.destination_country,
-      table.container_type
+      table.container_type,
+      table.start_date,
+      table.end_date
     )
   ]
 );
@@ -131,7 +139,9 @@ export const groundFreightTable = pgTable(
       table.origin_country,
       table.destination_country,
       table.destination_warehouse,
-      table.container_type
+      table.container_type,
+      table.start_date,
+      table.end_date
     )
   ]
 );
@@ -159,7 +169,9 @@ export const tariffParametersTable = pgTable(
   (table) => [
     unique('tariff_parameters_pk').on(
       table.origin_country,
-      table.destination_country
+      table.destination_country,
+      table.start_date,
+      table.end_date
     )
   ]
 );
@@ -201,7 +213,13 @@ export const portCostTable = pgTable(
       '2100-01-01T00:00:00Z'
     )
   },
-  (table) => [unique('port_cost_pk').on(table.logistic_cost)]
+  (table) => [
+    unique('port_cost_pk').on(
+      table.logistic_cost,
+      table.start_date,
+      table.end_date
+    )
+  ]
 );
 
 /* INCOTERM COST GROUP */
@@ -250,7 +268,9 @@ export const tariffHTSExceptionsTable = pgTable(
     unique('hts_exceptions_pk').on(
       table.hts_code,
       table.origin_country,
-      table.destination_country
+      table.destination_country,
+      table.start_date,
+      table.end_date
     )
   ]
 );
@@ -278,7 +298,9 @@ export const dutiesCommercialAgreementsTable = pgTable(
     unique('duties_commercial_agreements_pk').on(
       table.origin_country,
       table.destination_country,
-      table.raw_material
+      table.raw_material,
+      table.start_date,
+      table.end_date
     )
   ]
 );

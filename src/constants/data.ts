@@ -116,6 +116,8 @@ export const navItems: NavItem[] = [
   }
 ];
 
+export const END_OF_TIME = '2100-01-01T00:00:00Z';
+
 export interface SaleUser {
   id: number;
   name: string;

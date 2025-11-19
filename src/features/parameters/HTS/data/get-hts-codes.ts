@@ -2,88 +2,78 @@
 
 import db from '@/db';
 import { htsCodesTable } from '@/db/schema';
-/* import { GetHTSCodesSchema, getHTSCodesSchema } from './get-hts-codes-schema'; */
+import { GetHTSCodesSchema, getHTSCodesSchema } from './get-hts-codes-schema';
 import { HTSCode } from '@/db/schema';
-/* import { ValidationError } from '@/lib/errors'; */
-import { /* eq, like, and, or, asc, desc, SQL, */ count } from 'drizzle-orm';
-/* import { getAuthContext } from '@/lib/context'; */
+import { ValidationError } from '@/lib/errors';
+import { and, or, asc, desc, SQL, count, sql } from 'drizzle-orm';
 
-export async function getHTSCodes(/* input: GetHTSCodesSchema */): Promise<{
+export async function getHTSCodes(input: GetHTSCodesSchema): Promise<{
   htscodes: HTSCode[];
   totalCount: number;
 }> {
-  /* const result = getHTSCodesSchema.safeParse(input); */
+  const result = getHTSCodesSchema.safeParse(input);
 
-  /* if (!result.success) {
-        throw new ValidationError(JSON.stringify(result.error));
-    } */
+  if (!result.success) {
+    throw new ValidationError(JSON.stringify(result.error));
+  }
 
-  /* const ctx = await getAuthContext(); */
+  const parsedInput = result.data;
+  const page = parsedInput.page || 1;
+  const limit = parsedInput.limit || 10;
+  const offset = (page - 1) * limit;
 
-  /* const parsedInput = result.data;
-    const page = parsedInput.page || 1;
-    const limit = parsedInput.limit || 10;
-    const offset = (page - 1) * limit; */
+  const conditions = [];
 
-  /* Posible input de busqueda... */
+  if (parsedInput.search) {
+    const search = parsedInput.search.toLowerCase();
+    const s = `%${search}%`;
 
-  /* const conditions = [];
-    
-    if (parsedInput.search) {
+    conditions.push(
+      or(
+        sql`LOWER(${htsCodesTable.hts_code}) LIKE ${s}`,
+        sql`LOWER(${htsCodesTable.hts_category}) LIKE ${s}`,
+        sql`LOWER(${htsCodesTable.hts_product_subtype}) LIKE ${s}`,
+        sql`LOWER(${htsCodesTable.type}) LIKE ${s}`,
+        sql`LOWER(${htsCodesTable.cost_group}) LIKE ${s}`,
+        sql`LOWER(${htsCodesTable.notes}) LIKE ${s}`
+      )
+    );
+  }
 
-            conditions.push(
-            or(
-                like(productsTable.name, `%${parsedInput.search}%`),
-                like(productsTable.description, `%${parsedInput.search}%`),
-                like(productsTable.category, `%${parsedInput.search}%`)
-            )
-        );
-    } */
+  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-  /* if (parsedInput.category) {
-        const categories = parsedInput.category.split(',').filter(Boolean);
-        if (categories.length > 0) {
-        conditions.push(
-            or(...categories.map((cat) => eq(productsTable.category, cat.trim())))
-        );
-        }
-    } */
+  const orderByClause: SQL[] = [];
 
-  /* const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+  if (parsedInput.sortBy) {
+    const columnMap: Record<string, any> = {
+      id: htsCodesTable.hts_code,
+      hts_category: htsCodesTable.hts_category,
+      hts_product_subtype: htsCodesTable.hts_product_subtype
+    };
 
-    const orderByClause: SQL[] = [];
+    const column = columnMap[parsedInput.sortBy];
+    if (column) {
+      const isDesc = parsedInput.sortDirection === 'desc';
+      orderByClause.push(isDesc ? desc(column) : asc(column));
+    }
+  }
 
-    if (parsedInput.sortBy) {
-        const columnMap: Record<string, any> = {
-        id: productsTable.id,
-        name: productsTable.name,
-        description: productsTable.description,
-        price: productsTable.price,
-        category: productsTable.category,
-        created_at: productsTable.created_at,
-        updated_at: productsTable.updated_at,
-        photo_url: productsTable.photo_url
-        };
-
-        const column = columnMap[parsedInput.sortBy];
-        if (column) {
-        const isDesc = parsedInput.sortDirection === 'desc';
-        orderByClause.push(isDesc ? desc(column) : asc(column));
-        }
-    } */
-
-  const filteredHTSCodes = await db.select().from(htsCodesTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id)))
-        .orderBy(
-        ...(orderByClause.length > 0 ? orderByClause : [asc(productsTable.id)])
-        ) */
-  /* .limit(limit)
-        .offset(offset); */
+  const filteredHTSCodes = await db
+    .select()
+    .from(htsCodesTable)
+    .where(and(whereClause))
+    .orderBy(
+      ...(orderByClause.length > 0
+        ? orderByClause
+        : [asc(htsCodesTable.hts_code)])
+    )
+    .limit(limit)
+    .offset(offset);
 
   const [{ count: totalCount }] = await db
     .select({ count: count() })
-    .from(htsCodesTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id))); */
+    .from(htsCodesTable)
+    .where(and(whereClause));
 
   return {
     htscodes: filteredHTSCodes as HTSCode[],
