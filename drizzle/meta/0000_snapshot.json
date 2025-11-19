@@ -1,5 +1,5 @@
 {
-  "id": "1449827d-8548-432a-b673-8002d6b75516",
+  "id": "e5589f4a-5ba3-4c1c-933c-e7dd8778a98c",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -68,7 +68,9 @@
           "columns": [
             "origin_country",
             "destination_country",
-            "raw_material"
+            "raw_material",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -173,7 +175,9 @@
             "origin_country",
             "destination_country",
             "destination_warehouse",
-            "container_type"
+            "container_type",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -390,7 +394,9 @@
           "columns": [
             "inland_type",
             "port",
-            "country"
+            "country",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -482,7 +488,9 @@
             "origin_country",
             "destination_port",
             "destination_country",
-            "container_type"
+            "container_type",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -546,7 +554,9 @@
           "name": "port_cost_pk",
           "nullsNotDistinct": false,
           "columns": [
-            "logistic_cost"
+            "logistic_cost",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -702,7 +712,9 @@
           "columns": [
             "hts_code",
             "origin_country",
-            "destination_country"
+            "destination_country",
+            "start_date",
+            "end_date"
           ]
         }
       },
@@ -779,7 +791,9 @@
           "nullsNotDistinct": false,
           "columns": [
             "origin_country",
-            "destination_country"
+            "destination_country",
+            "start_date",
+            "end_date"
           ]
         }
       },

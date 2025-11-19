@@ -7,7 +7,7 @@ CREATE TABLE "duties_commercial_agreements" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "duties_commercial_agreements_pk" UNIQUE("origin_country","destination_country","raw_material")
+	CONSTRAINT "duties_commercial_agreements_pk" UNIQUE("origin_country","destination_country","raw_material","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "ground_freight" (
@@ -24,7 +24,7 @@ CREATE TABLE "ground_freight" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "ground_freight_pk" UNIQUE("vendor","factory_name","origin_country","destination_country","destination_warehouse","container_type")
+	CONSTRAINT "ground_freight_pk" UNIQUE("vendor","factory_name","origin_country","destination_country","destination_warehouse","container_type","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "hts_codes" (
@@ -61,7 +61,7 @@ CREATE TABLE "inland_parameters" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "inland_pk" UNIQUE("inland_type","port","country")
+	CONSTRAINT "inland_pk" UNIQUE("inland_type","port","country","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "ocean_freight" (
@@ -76,7 +76,7 @@ CREATE TABLE "ocean_freight" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "ocean_freight_pk" UNIQUE("origin_port","origin_country","destination_port","destination_country","container_type")
+	CONSTRAINT "ocean_freight_pk" UNIQUE("origin_port","origin_country","destination_port","destination_country","container_type","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "port_cost" (
@@ -87,7 +87,7 @@ CREATE TABLE "port_cost" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "port_cost_pk" UNIQUE("logistic_cost")
+	CONSTRAINT "port_cost_pk" UNIQUE("logistic_cost","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "products_table" (
@@ -113,7 +113,7 @@ CREATE TABLE "hts_exceptions" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "hts_exceptions_pk" UNIQUE("hts_code","origin_country","destination_country")
+	CONSTRAINT "hts_exceptions_pk" UNIQUE("hts_code","origin_country","destination_country","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "tariff_parameters" (
@@ -126,7 +126,7 @@ CREATE TABLE "tariff_parameters" (
 	"user" text,
 	"start_date" timestamp,
 	"end_date" timestamp DEFAULT '2100-01-01T00:00:00Z',
-	CONSTRAINT "tariff_parameters_pk" UNIQUE("origin_country","destination_country")
+	CONSTRAINT "tariff_parameters_pk" UNIQUE("origin_country","destination_country","start_date","end_date")
 );
 --> statement-breakpoint
 CREATE TABLE "vendor_ports" (

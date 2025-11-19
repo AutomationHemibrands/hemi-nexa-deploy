@@ -255,6 +255,7 @@ export const tariffHTSExceptionsTable = pgTable(
   ]
 );
 
+/* DUTIES COMMERCIAL AGREEMENTS */
 export const dutiesCommercialAgreementsTable = pgTable(
   'duties_commercial_agreements',
   {
