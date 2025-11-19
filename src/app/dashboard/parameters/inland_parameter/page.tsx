@@ -2,13 +2,15 @@ import PageContainer from '@/components/layout/page-container';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
-
 import InlandParameterActions from '@/features/parameters/inland_parameter/components/inland-parameter-actions';
 import InlandParameterListPage from '@/features/parameters/inland_parameter/components/inland-parameter-list-page';
+import { InlandParameterFilters } from '@/features/parameters/inland_parameter/components/inland-parameter-filter';
+import {
+  inlandParameterSearchParamsCache,
+  serializeInlandParameterParams
+} from '@/features/parameters/inland_parameter/searchparams';
 
 export const metadata = {
   title: 'Parameters: Inland Parameters'
@@ -20,9 +22,8 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
-
-  const key = serializeProductParams({ ...searchParams });
+  inlandParameterSearchParamsCache.parse(searchParams);
+  const key = serializeInlandParameterParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -37,10 +38,9 @@ export default async function Page(props: pageProps) {
 
         <Separator />
 
-        {/* Input busqueda? */}
-        {/* <Suspense fallback={<div className='h-9' />}>
-                    <ProductFilters />
-                </Suspense> */}
+        <Suspense fallback={<div className='h-9' />}>
+          <InlandParameterFilters />
+        </Suspense>
 
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <InlandParameterListPage />

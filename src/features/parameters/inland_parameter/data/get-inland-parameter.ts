@@ -2,92 +2,107 @@
 
 import db from '@/db';
 import { InlandParameter, inlandParametersTable } from '@/db/schema';
-/* import { GetInlandParametersSchema, getInlandParametersSchema } from './get-inland-parameter-schema'; */
-/* import { ValidationError } from '@/lib/errors'; */
-import { /* eq, like, and, or, asc, desc, SQL, */ count } from 'drizzle-orm';
-/* import { getAuthContext } from '@/lib/context'; */
+import {
+  GetInlandParametersSchema,
+  getInlandParametersSchema
+} from './get-inland-parameter-schema';
+import { ValidationError } from '@/lib/errors';
+import { or, asc, desc, SQL, count, inArray, sql } from 'drizzle-orm';
 
-export async function getInlandParameters(/* input: GetHTSCodesSchema */): Promise<{
+export async function getInlandParameters(
+  input: GetInlandParametersSchema
+): Promise<{
   inland_parameters: InlandParameter[];
   totalCount: number;
 }> {
-  /* const result = getHTSCodesSchema.safeParse(input); */
+  const result = getInlandParametersSchema.safeParse(input);
+  if (!result.success) {
+    throw new ValidationError(JSON.stringify(result.error));
+  }
 
-  /* if (!result.success) {
-        throw new ValidationError(JSON.stringify(result.error));
-    } */
+  const parsedInput = result.data;
 
-  /* const ctx = await getAuthContext(); */
+  const page = parsedInput.page || 1;
+  const limit = parsedInput.perPage || 10;
+  const offset = (page - 1) * limit;
 
-  /* const parsedInput = result.data;
-    const page = parsedInput.page || 1;
-    const limit = parsedInput.limit || 10;
-    const offset = (page - 1) * limit; */
+  const conditions: any[] = [];
 
-  /* Posible input de busqueda... */
+  if (parsedInput.search) {
+    const search = parsedInput.search.toLowerCase();
+    const s = `%${search}%`;
 
-  /* const conditions = [];
-    
-    if (parsedInput.search) {
+    conditions.push(
+      or(
+        sql`LOWER(${inlandParametersTable.inland_type}) LIKE ${s}`,
+        sql`LOWER(${inlandParametersTable.port}) LIKE ${s}`,
+        sql`LOWER(${inlandParametersTable.country}) LIKE ${s}`
+      )
+    );
+  }
 
-            conditions.push(
-            or(
-                like(productsTable.name, `%${parsedInput.search}%`),
-                like(productsTable.description, `%${parsedInput.search}%`),
-                like(productsTable.category, `%${parsedInput.search}%`)
-            )
-        );
-    } */
+  if (parsedInput.ids && parsedInput.ids.length > 0) {
+    conditions.push(inArray(inlandParametersTable.id, parsedInput.ids));
+  }
 
-  /* if (parsedInput.category) {
-        const categories = parsedInput.category.split(',').filter(Boolean);
-        if (categories.length > 0) {
-        conditions.push(
-            or(...categories.map((cat) => eq(productsTable.category, cat.trim())))
-        );
-        }
-    } */
+  const whereClause =
+    conditions.length > 0
+      ? sql`${sql.join(conditions, sql` AND `)}`
+      : undefined;
 
-  /* const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+  const columnMap: Record<string, any> = {
+    id: inlandParametersTable.id,
+    inland_type: inlandParametersTable.inland_type,
+    port: inlandParametersTable.port,
+    country: inlandParametersTable.country,
+    zip_code: inlandParametersTable.zip_code,
+    value: inlandParametersTable.value,
+    cost_group: inlandParametersTable.cost_group,
+    user: inlandParametersTable.user,
+    start_date: inlandParametersTable.start_date,
+    end_date: inlandParametersTable.end_date
+  };
 
-    const orderByClause: SQL[] = [];
+  const orderByClause: SQL[] = [];
+  if (parsedInput.sortBy) {
+    const col = columnMap[parsedInput.sortBy];
+    if (col) {
+      const isDesc = parsedInput.sortDirection === 'desc';
+      orderByClause.push(isDesc ? desc(col) : asc(col));
+    }
+  }
 
-    if (parsedInput.sortBy) {
-        const columnMap: Record<string, any> = {
-        id: productsTable.id,
-        name: productsTable.name,
-        description: productsTable.description,
-        price: productsTable.price,
-        category: productsTable.category,
-        created_at: productsTable.created_at,
-        updated_at: productsTable.updated_at,
-        photo_url: productsTable.photo_url
-        };
+  let query;
+  if (parsedInput.columns && parsedInput.columns.length > 0) {
+    const selectedCols: Record<string, any> = {
+      id: inlandParametersTable.id
+    };
+    parsedInput.columns.forEach((col) => {
+      if (columnMap[col]) selectedCols[col] = columnMap[col];
+    });
+    query = db.select(selectedCols);
+  } else {
+    query = db.select();
+  }
 
-        const column = columnMap[parsedInput.sortBy];
-        if (column) {
-        const isDesc = parsedInput.sortDirection === 'desc';
-        orderByClause.push(isDesc ? desc(column) : asc(column));
-        }
-    } */
-
-  const filteredInlandParametersCodes = await db
-    .select()
-    .from(inlandParametersTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id)))
-            .orderBy(
-            ...(orderByClause.length > 0 ? orderByClause : [asc(productsTable.id)])
-            ) */
-  /* .limit(limit)
-            .offset(offset); */
+  const inland_parameters = await query
+    .from(inlandParametersTable)
+    .where(whereClause)
+    .orderBy(
+      ...(orderByClause.length > 0
+        ? orderByClause
+        : [asc(inlandParametersTable.id)])
+    )
+    .limit(limit)
+    .offset(offset);
 
   const [{ count: totalCount }] = await db
     .select({ count: count() })
-    .from(inlandParametersTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id))); */
+    .from(inlandParametersTable)
+    .where(whereClause);
 
   return {
-    inland_parameters: filteredInlandParametersCodes as InlandParameter[],
+    inland_parameters: inland_parameters as InlandParameter[],
     totalCount
   };
 }

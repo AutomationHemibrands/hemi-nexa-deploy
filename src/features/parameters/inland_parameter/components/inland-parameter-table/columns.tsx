@@ -15,27 +15,6 @@ export const columns: ColumnDef<InlandParameter>[] = [
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['id']>()}</div>
   },
   {
-    id: 'actions',
-    cell: ({ row }) => {
-      const data = row.original;
-
-      const editable =
-        data.start_date &&
-        data.end_date &&
-        new Date(data.start_date).toDateString() ===
-          new Date().toDateString() &&
-        new Date(data.end_date).getFullYear() === 2100;
-
-      if (!editable) {
-        return (
-          <span className='text-xs text-gray-400 italic'>No editable</span>
-        );
-      }
-
-      return <CellAction data={data} />;
-    }
-  },
-  {
     id: 'inland_type',
     accessorKey: 'inland_type',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
@@ -134,5 +113,26 @@ export const columns: ColumnDef<InlandParameter>[] = [
       <DataTableColumnHeader column={column} title='User' />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['user']>()}</div>
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => {
+      const data = row.original;
+
+      const editable =
+        data.start_date &&
+        data.end_date &&
+        new Date(data.start_date).toDateString() ===
+          new Date().toDateString() &&
+        new Date(data.end_date).getFullYear() === 2100;
+
+      if (!editable) {
+        return (
+          <span className='text-xs text-gray-400 italic'>No editable</span>
+        );
+      }
+
+      return <CellAction data={data} />;
+    }
   }
 ];

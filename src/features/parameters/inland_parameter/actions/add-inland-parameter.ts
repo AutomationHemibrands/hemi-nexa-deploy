@@ -20,14 +20,11 @@ export const addInlandParameter = authActionClient
       throw new ValidationError('User not authenticated');
     }
 
-    // Juego de fechas para actualizar
     const today = new Date();
     const yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
-      // Busqueda de coincidencias en la DB teniendo en cuenta los n PK de cada parametro
-      // En este caso son 3 -> inland_type, port y country. Además, el año 2100 indica el ultimo parametro valido
       const existing = await tx
         .select()
         .from(inlandParametersTable)
@@ -44,7 +41,6 @@ export const addInlandParameter = authActionClient
       const activeRecord = existing[0];
 
       if (activeRecord) {
-        // Si encontramos un parametro con esas características, updateamos su fecha y lo "invalidamos"
         await tx
           .update(inlandParametersTable)
           .set({
@@ -53,7 +49,6 @@ export const addInlandParameter = authActionClient
           })
           .where(eq(inlandParametersTable.id, activeRecord.id));
 
-        // Luego insertamos un registro identico pero con los valores actualizados y fecha nueva
         await tx.insert(inlandParametersTable).values({
           inland_type,
           port,
@@ -66,7 +61,6 @@ export const addInlandParameter = authActionClient
           user: userEmail
         });
       } else {
-        // Si no hay coincidencias en la busqueda, se inserta un nuevo parámetro como tal
         await tx.insert(inlandParametersTable).values({
           inland_type,
           port,
