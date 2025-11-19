@@ -2,10 +2,13 @@ import PageContainer from '@/components/layout/page-container';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import { IncotermCostGroupActions } from '@/features/parameters/incoterm_cost_group/components/incoterm_cost_group-actions';
+import { IncotermCostGroupFilters } from '@/features/parameters/incoterm_cost_group/components/incoterm_cost_group-filters';
 import IncotermCostGroupListPage from '@/features/parameters/incoterm_cost_group/components/incoterm_cost_group-list-page';
+import {
+  incotermCostGroupSearchParamsCache,
+  serializeIncotermCostGroupParams
+} from '@/features/parameters/incoterm_cost_group/searchparams';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
 
@@ -19,9 +22,8 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
-
-  const key = serializeProductParams({ ...searchParams });
+  incotermCostGroupSearchParamsCache.parse(searchParams);
+  const key = serializeIncotermCostGroupParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -36,12 +38,10 @@ export default async function Page(props: pageProps) {
 
         <Separator />
 
-        {/* Input busqueda? */}
-        {/* <Suspense fallback={<div className='h-9' />}>
-            <ProductFilters />
-        </Suspense> */}
+        <Suspense fallback={<div className='h-9' />}>
+          <IncotermCostGroupFilters />
+        </Suspense>
 
-        {/* TABLA Incoterm Cost Groups */}
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <IncotermCostGroupListPage />
         </Suspense>

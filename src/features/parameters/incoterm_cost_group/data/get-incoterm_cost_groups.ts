@@ -2,93 +2,103 @@
 
 import db from '@/db';
 import { incotermCostGroupTable } from '@/db/schema';
-/* import { GetHTSCodesSchema, getHTSCodesSchema } from './get-hts-codes-schema'; */
-import { IncotermCostGroup } from '@/db/schema';
-/* import { ValidationError } from '@/lib/errors'; */
-import { /* eq, like, and, or, asc, desc, SQL, */ count } from 'drizzle-orm';
-/* import { getAuthContext } from '@/lib/context'; */
+import {
+  getIncotermCostGroupsSchema,
+  GetIncotermCostGroupsSchema
+} from './get-incoterm_cost_groups-schema';
+import { ValidationError } from '@/lib/errors';
+import { or, asc, desc, SQL, count, inArray, sql } from 'drizzle-orm';
 
-export async function getIncotermCostGroups(/* input: GetHTSCodesSchema */): Promise<{
-  incoterm_cost_groups: IncotermCostGroup[];
+export async function getIncotermCostGroups(
+  input: GetIncotermCostGroupsSchema
+): Promise<{
+  incoterm_cost_groups: any[];
   totalCount: number;
 }> {
-  /* const result = getHTSCodesSchema.safeParse(input); */
+  const result = getIncotermCostGroupsSchema.safeParse(input);
+  if (!result.success) {
+    throw new ValidationError(JSON.stringify(result.error));
+  }
 
-  /* if (!result.success) {
-        throw new ValidationError(JSON.stringify(result.error));
-    } */
+  const parsedInput = result.data;
 
-  /* const ctx = await getAuthContext(); */
+  const page = parsedInput.page || 1;
+  const limit = parsedInput.perPage || 10;
+  const offset = (page - 1) * limit;
 
-  /* const parsedInput = result.data;
-    const page = parsedInput.page || 1;
-    const limit = parsedInput.limit || 10;
-    const offset = (page - 1) * limit; */
+  const conditions: any[] = [];
 
-  /* Posible input de busqueda... */
+  if (parsedInput.search) {
+    const search = parsedInput.search.toLowerCase();
+    const s = `%${search}%`;
 
-  /* const conditions = [];
-    
-    if (parsedInput.search) {
+    conditions.push(
+      or(
+        sql`LOWER(${incotermCostGroupTable.cost_group}) LIKE ${s}`,
+        sql`LOWER(${incotermCostGroupTable.vendor}) LIKE ${s}`,
+        sql`LOWER(${incotermCostGroupTable.country}) LIKE ${s}`,
+        sql`LOWER(${incotermCostGroupTable.incoterm}) LIKE ${s}`
+      )
+    );
+  }
 
-            conditions.push(
-            or(
-                like(productsTable.name, `%${parsedInput.search}%`),
-                like(productsTable.description, `%${parsedInput.search}%`),
-                like(productsTable.category, `%${parsedInput.search}%`)
-            )
-        );
-    } */
+  if (parsedInput.ids && parsedInput.ids.length > 0) {
+    conditions.push(inArray(incotermCostGroupTable.id, parsedInput.ids));
+  }
 
-  /* if (parsedInput.category) {
-        const categories = parsedInput.category.split(',').filter(Boolean);
-        if (categories.length > 0) {
-        conditions.push(
-            or(...categories.map((cat) => eq(productsTable.category, cat.trim())))
-        );
-        }
-    } */
+  const whereClause =
+    conditions.length > 0
+      ? sql`${sql.join(conditions, sql` AND `)}`
+      : undefined;
 
-  /* const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+  const columnMap: Record<string, any> = {
+    id: incotermCostGroupTable.id,
+    cost_group: incotermCostGroupTable.cost_group,
+    vendor: incotermCostGroupTable.vendor,
+    country: incotermCostGroupTable.country,
+    incoterm: incotermCostGroupTable.incoterm
+  };
 
-    const orderByClause: SQL[] = [];
+  const orderByClause: SQL[] = [];
+  if (parsedInput.sortBy) {
+    const col = columnMap[parsedInput.sortBy];
+    if (col) {
+      const isDesc = parsedInput.sortDirection === 'desc';
+      orderByClause.push(isDesc ? desc(col) : asc(col));
+    }
+  }
 
-    if (parsedInput.sortBy) {
-        const columnMap: Record<string, any> = {
-        id: productsTable.id,
-        name: productsTable.name,
-        description: productsTable.description,
-        price: productsTable.price,
-        category: productsTable.category,
-        created_at: productsTable.created_at,
-        updated_at: productsTable.updated_at,
-        photo_url: productsTable.photo_url
-        };
+  let query;
+  if (parsedInput.columns && parsedInput.columns.length > 0) {
+    const selectedCols: Record<string, any> = {
+      id: incotermCostGroupTable.id
+    };
+    parsedInput.columns.forEach((col) => {
+      if (columnMap[col]) selectedCols[col] = columnMap[col];
+    });
+    query = db.select(selectedCols);
+  } else {
+    query = db.select();
+  }
 
-        const column = columnMap[parsedInput.sortBy];
-        if (column) {
-        const isDesc = parsedInput.sortDirection === 'desc';
-        orderByClause.push(isDesc ? desc(column) : asc(column));
-        }
-    } */
-
-  const filteredIncotermCostGroups = await db
-    .select()
-    .from(incotermCostGroupTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id)))
-        .orderBy(
-        ...(orderByClause.length > 0 ? orderByClause : [asc(productsTable.id)])
-        ) */
-  /* .limit(limit)
-        .offset(offset); */
+  const incoterm_cost_groups = await query
+    .from(incotermCostGroupTable)
+    .where(whereClause)
+    .orderBy(
+      ...(orderByClause.length > 0
+        ? orderByClause
+        : [asc(incotermCostGroupTable.id)])
+    )
+    .limit(limit)
+    .offset(offset);
 
   const [{ count: totalCount }] = await db
     .select({ count: count() })
-    .from(incotermCostGroupTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id))); */
+    .from(incotermCostGroupTable)
+    .where(whereClause);
 
   return {
-    incoterm_cost_groups: filteredIncotermCostGroups as IncotermCostGroup[],
+    incoterm_cost_groups,
     totalCount
   };
 }

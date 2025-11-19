@@ -1,7 +1,6 @@
 'use client';
 
 import { FormInput } from '@/components/forms/form-input';
-import { FormTextarea } from '@/components/forms/form-textarea';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form } from '@/components/ui/form';
@@ -93,9 +92,6 @@ export default function IncotermCostGroupViewForm({
             className='space-y-8'
           >
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-              {/* ID visible pero deshabilitado */}
-              <FormInput control={form.control} name='id' label='ID' disabled />
-
               <FormInput
                 control={form.control}
                 name='cost_group'
@@ -151,7 +147,6 @@ export default function IncotermCostGroupViewForm({
           </Form>
         ) : (
           <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-            <ReadonlyField label='ID' value={initialData.id} />
             <ReadonlyField label='Cost Group' value={initialData.cost_group} />
             <ReadonlyField label='Vendor' value={initialData.vendor} />
             <ReadonlyField label='Country' value={initialData.country} />
