@@ -8,7 +8,7 @@ type BreadcrumbItem = {
   link: string;
 };
 
-// This allows to add custom title as well
+// Custom route mapping for exact paths
 const routeMapping: Record<string, BreadcrumbItem[]> = {
   '/dashboard': [{ title: 'Dashboard', link: '/dashboard' }],
   '/dashboard/employee': [
@@ -19,24 +19,45 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Dashboard', link: '/dashboard' },
     { title: 'Product', link: '/dashboard/product' }
   ]
-  // Add more custom mappings as needed
+};
+
+// Normalized names for /parameters/*
+const paramSegmentMapping: Record<string, string> = {
+  duties_commercial_agreements: 'Duties Commercial Agreements',
+  ground_freight: 'Ground Freight',
+  HTS: 'HTS',
+  incoterm_cost_group: 'Incoterm Cost Group',
+  inland_parameter: 'Inland Parameters',
+  ocean_freight: 'Ocean Freight',
+  other_parameters: 'Other Parameters',
+  port_cost: 'Port Cost',
+  tariff_hts_exceptions: 'Tariff HTS Exceptions',
+  tariff_parameters: 'Tariff Parameters',
+  vendor_ports: 'Vendor Ports'
 };
 
 export function useBreadcrumbs() {
   const pathname = usePathname();
 
   const breadcrumbs = useMemo(() => {
-    // Check if we have a custom mapping for this exact path
+    // Check for exact mapping
     if (routeMapping[pathname]) {
       return routeMapping[pathname];
     }
 
-    // If no exact match, fall back to generating breadcrumbs from the path
     const segments = pathname.split('/').filter(Boolean);
+
     return segments.map((segment, index) => {
       const path = `/${segments.slice(0, index + 1).join('/')}`;
+
+      const normalizedTitle =
+        segments[index - 1] === 'parameters' && paramSegmentMapping[segment]
+          ? paramSegmentMapping[segment]
+          : segment.charAt(0).toUpperCase() +
+            segment.replace(/-/g, ' ').slice(1);
+
       return {
-        title: segment.charAt(0).toUpperCase() + segment.slice(1),
+        title: normalizedTitle,
         link: path
       };
     });
