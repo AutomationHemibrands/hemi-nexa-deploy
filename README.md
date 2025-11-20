@@ -89,3 +89,17 @@ Reading config file 'C:\Users\valen\Desktop\Hemisphere\next-template\drizzle.con
 
 
 ---
+
+
+##### ➡️ Guia de replicamiento de filtrado y parametros
+
+1. Page.tsx principal -> 
+- Ajustar los searchParamas al componente a editar / crear
+- Llamar a <ComponentFilters> y crearlo
+
+2. searchparams.ts ->  cambiar nombre de la fun, serialize y sus 2 var que exporta
+InlandParameterFilters, inlandParameterSearchParamsCache y serializeInlandParameterParams
+
+3. ejemplo-list-page.tsx -> copiar y pegar parametros y adaptar con la params de la entidad
+4. get-component -> adaptar a la tabla de la entidad y sus atributos
+5. Acomodar schema del get para que tome columns, id, etc.
