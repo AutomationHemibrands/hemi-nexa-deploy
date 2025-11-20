@@ -305,6 +305,12 @@ export const dutiesCommercialAgreementsTable = pgTable(
   ]
 );
 
+export const otherParametersTable = pgTable('other_parameters', {
+  parameter: text('parameter').primaryKey(),
+  value: real('value').notNull(),
+  cost_group: text('cost_group').notNull()
+});
+
 // Exports de tipos
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
@@ -342,3 +348,6 @@ export type DutiesCommercialAgreements =
   typeof dutiesCommercialAgreementsTable.$inferSelect;
 export type NewDutiesCommercialAgreements =
   typeof dutiesCommercialAgreementsTable.$inferInsert;
+
+export type OtherParameter = typeof otherParametersTable.$inferSelect;
+export type NewOtherParameter = typeof otherParametersTable.$inferInsert;

@@ -93,7 +93,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Other Parameters',
-        url: '/dashboard/parameters/other',
+        url: '/dashboard/parameters/other_parameters',
         icon: 'help',
         shortcut: ['m', 'm']
       }

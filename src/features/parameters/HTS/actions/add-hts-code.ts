@@ -15,7 +15,7 @@ export const addHTSCode = authActionClient
 
     await db.insert(htsCodesTable).values(htsData);
 
-    revalidatePath('/dashboard/HTS');
+    revalidatePath('/dashboard/parameters/HTS');
 
     return {
       message: 'HTS Code added successfully.'
