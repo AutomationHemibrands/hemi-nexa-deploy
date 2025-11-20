@@ -4,10 +4,13 @@ import { Separator } from '@/components/ui/separator';
 import { VendorPortActions } from '@/features/parameters/vendor_ports/components/vendor_port-actions';
 import VendorPortListPage from '@/features/parameters/vendor_ports/components/vendor_port-list-page';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
+import {
+  vendorPortsSearchParamsCache,
+  serializeVendorPortsParams
+} from '@/features/parameters/vendor_ports/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
+import { VendorPortFilters } from '@/features/parameters/vendor_ports/components/vendor_port-filters';
 
 export const metadata = {
   title: 'Parameters: Vendor Ports'
@@ -19,9 +22,9 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
+  vendorPortsSearchParamsCache.parse(searchParams);
 
-  const key = serializeProductParams({ ...searchParams });
+  const key = serializeVendorPortsParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -34,9 +37,9 @@ export default async function Page(props: pageProps) {
         <Separator />
 
         {/* Input busqueda? */}
-        {/* <Suspense fallback={<div className='h-9' />}>
-            <ProductFilters />
-        </Suspense> */}
+        <Suspense fallback={<div className='h-9' />}>
+          <VendorPortFilters />
+        </Suspense>
 
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <VendorPortListPage />

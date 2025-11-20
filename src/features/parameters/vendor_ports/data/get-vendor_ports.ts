@@ -2,88 +2,76 @@
 
 import db from '@/db';
 import { vendorPortsTable } from '@/db/schema';
-/* import { GetVendorPortsSchema, getVendorPortsSchema } from './get-hts-codes-schema'; */
+import {
+  GetVendorPortsSchema,
+  getVendorPortsSchema
+} from './get-vendor_ports-schema';
 import { VendorPort } from '@/db/schema';
-/* import { ValidationError } from '@/lib/errors'; */
-import { /* eq, like, and, or, asc, desc, SQL, */ count } from 'drizzle-orm';
-/* import { getAuthContext } from '@/lib/context'; */
+import { ValidationError } from '@/lib/errors';
+import { and, or, asc, desc, SQL, count, sql } from 'drizzle-orm';
 
-export async function getVendorPorts(/* input: GetVendorPortsSchema */): Promise<{
+export async function getVendorPorts(input: GetVendorPortsSchema): Promise<{
   vendorPorts: VendorPort[];
   totalCount: number;
 }> {
-  /* const result = getVendorPortsSchema.safeParse(input); */
+  const result = getVendorPortsSchema.safeParse(input);
 
-  /* if (!result.success) {
-        throw new ValidationError(JSON.stringify(result.error));
-    } */
+  if (!result.success) {
+    throw new ValidationError(JSON.stringify(result.error));
+  }
 
-  /* const ctx = await getAuthContext(); */
+  const parsedInput = result.data;
+  const page = parsedInput.page || 1;
+  const limit = parsedInput.limit || 10;
+  const offset = (page - 1) * limit;
 
-  /* const parsedInput = result.data;
-    const page = parsedInput.page || 1;
-    const limit = parsedInput.limit || 10;
-    const offset = (page - 1) * limit; */
+  const conditions = [];
 
-  /* Posible input de busqueda... */
+  if (parsedInput.search) {
+    const search = parsedInput.search.toLowerCase();
+    const s = `%${search}%`;
 
-  /* const conditions = [];
-    
-    if (parsedInput.search) {
+    conditions.push(
+      or(
+        sql`LOWER(${vendorPortsTable.vendor}) LIKE ${s}`,
+        sql`LOWER(${vendorPortsTable.country}) LIKE ${s}`,
+        sql`LOWER(${vendorPortsTable.port}) LIKE ${s}`
+      )
+    );
+  }
 
-            conditions.push(
-            or(
-                like(productsTable.name, `%${parsedInput.search}%`),
-                like(productsTable.description, `%${parsedInput.search}%`),
-                like(productsTable.category, `%${parsedInput.search}%`)
-            )
-        );
-    } */
+  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-  /* if (parsedInput.category) {
-        const categories = parsedInput.category.split(',').filter(Boolean);
-        if (categories.length > 0) {
-        conditions.push(
-            or(...categories.map((cat) => eq(productsTable.category, cat.trim())))
-        );
-        }
-    } */
+  const orderByClause: SQL[] = [];
 
-  /* const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+  if (parsedInput.sortBy) {
+    const columnMap: Record<string, any> = {
+      id: vendorPortsTable.id,
+      vendor: vendorPortsTable.vendor,
+      country: vendorPortsTable.country
+    };
 
-    const orderByClause: SQL[] = [];
+    const column = columnMap[parsedInput.sortBy];
+    if (column) {
+      const isDesc = parsedInput.sortDirection === 'desc';
+      orderByClause.push(isDesc ? desc(column) : asc(column));
+    }
+  }
 
-    if (parsedInput.sortBy) {
-        const columnMap: Record<string, any> = {
-        id: productsTable.id,
-        name: productsTable.name,
-        description: productsTable.description,
-        price: productsTable.price,
-        category: productsTable.category,
-        created_at: productsTable.created_at,
-        updated_at: productsTable.updated_at,
-        photo_url: productsTable.photo_url
-        };
-
-        const column = columnMap[parsedInput.sortBy];
-        if (column) {
-        const isDesc = parsedInput.sortDirection === 'desc';
-        orderByClause.push(isDesc ? desc(column) : asc(column));
-        }
-    } */
-
-  const filteredVendorPorts = await db.select().from(vendorPortsTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id)))
-        .orderBy(
-        ...(orderByClause.length > 0 ? orderByClause : [asc(productsTable.id)])
-        ) */
-  /* .limit(limit)
-        .offset(offset); */
+  const filteredVendorPorts = await db
+    .select()
+    .from(vendorPortsTable)
+    .where(and(whereClause))
+    .orderBy(
+      ...(orderByClause.length > 0 ? orderByClause : [asc(vendorPortsTable.id)])
+    )
+    .limit(limit)
+    .offset(offset);
 
   const [{ count: totalCount }] = await db
     .select({ count: count() })
-    .from(vendorPortsTable);
-  /* .where(and(whereClause, eq(productsTable.user_id, ctx.session.user.id))); */
+    .from(vendorPortsTable)
+    .where(and(whereClause));
 
   return {
     vendorPorts: filteredVendorPorts as VendorPort[],
