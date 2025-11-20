@@ -5,7 +5,10 @@ export const getOceanFreightsSchema = z.object({
   limit: z.number().optional(),
   search: z.string().optional(),
   sortBy: z.string().optional(),
-  sortDirection: z.enum(['asc', 'desc']).optional()
+  sortDirection: z.enum(['asc', 'desc']).optional(),
+  perPage: z.number().optional(),
+  ids: z.array(z.number()).optional(),
+  columns: z.array(z.string()).optional()
 });
 
 export type GetOceanFreightsSchema = z.infer<typeof getOceanFreightsSchema>;

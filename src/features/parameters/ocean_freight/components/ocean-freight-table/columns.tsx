@@ -3,6 +3,7 @@
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { Column, ColumnDef } from '@tanstack/react-table';
 import { OceanFreight } from '@/db/schema';
+import { CellAction } from './cell-actions';
 
 export const columns: ColumnDef<OceanFreight>[] = [
   {
@@ -123,5 +124,26 @@ export const columns: ColumnDef<OceanFreight>[] = [
       <DataTableColumnHeader column={column} title='User' />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OceanFreight['user']>()}</div>
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => {
+      const data = row.original;
+
+      const editable =
+        data.start_date &&
+        data.end_date &&
+        new Date(data.start_date).toDateString() ===
+          new Date().toDateString() &&
+        new Date(data.end_date).getFullYear() === 2100;
+
+      if (!editable) {
+        return (
+          <span className='text-xs text-gray-400 italic'>No editable</span>
+        );
+      }
+
+      return <CellAction data={data} />;
+    }
   }
 ];

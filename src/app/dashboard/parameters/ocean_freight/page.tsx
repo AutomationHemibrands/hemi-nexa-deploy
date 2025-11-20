@@ -2,13 +2,15 @@ import PageContainer from '@/components/layout/page-container';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
-
 import OceanFreightParameterActions from '@/features/parameters/ocean_freight/components/ocean-freight-actions';
 import OceanFreightListPage from '@/features/parameters/ocean_freight/components/ocean-freight-list-page';
+import { OceanFreightFilters } from '@/features/parameters/ocean_freight/components/ocean-freight-filters';
+import {
+  oceanFreightSearchParamsCache,
+  serializeOceanFreightParams
+} from '@/features/parameters/ocean_freight/searchparams';
 
 export const metadata = {
   title: 'Parameters: Ocean Freight'
@@ -20,9 +22,9 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
+  oceanFreightSearchParamsCache.parse(searchParams);
 
-  const key = serializeProductParams({ ...searchParams });
+  const key = serializeOceanFreightParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -36,6 +38,10 @@ export default async function Page(props: pageProps) {
         </div>
 
         <Separator />
+
+        <Suspense fallback={<div className='h-9' />}>
+          <OceanFreightFilters />
+        </Suspense>
 
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <OceanFreightListPage />
