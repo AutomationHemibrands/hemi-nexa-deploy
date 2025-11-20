@@ -2,13 +2,15 @@ import PageContainer from '@/components/layout/page-container';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
-
 import TariffHTSExceptionsListPage from '@/features/parameters/tariff_hts_exceptions/components/tariff-hts-exceptions-list-page';
 import TariffHTSExceptionsActions from '@/features/parameters/tariff_hts_exceptions/components/tariff-hts-exceptions-actions';
+import {
+  serializeTariffHTSExceptionsParams,
+  tariffHTSExceptionsSearchParamsCache
+} from '@/features/parameters/tariff_hts_exceptions/searchparams';
+import { TariffHTSExceptionsFilters } from '@/features/parameters/tariff_hts_exceptions/components/tariff-hts-exceptions-filters';
 
 export const metadata = {
   title: 'Parameters: Tariff HTS Exceptions'
@@ -20,9 +22,8 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
-
-  const key = serializeProductParams({ ...searchParams });
+  tariffHTSExceptionsSearchParamsCache.parse(searchParams);
+  const key = serializeTariffHTSExceptionsParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -36,6 +37,10 @@ export default async function Page(props: pageProps) {
         </div>
 
         <Separator />
+
+        <Suspense fallback={<div className='h-9' />}>
+          <TariffHTSExceptionsFilters />
+        </Suspense>
 
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <TariffHTSExceptionsListPage />
