@@ -17,7 +17,6 @@ export function PortCostTable<TData, TValue>({
   columns
 }: PortCostTableParams<TData, TValue>) {
   const [pageSize] = useQueryState('perPage', parseAsInteger.withDefault(10));
-
   const pageCount = Math.ceil(totalPortCosts / pageSize);
 
   const { table } = useDataTable({

@@ -2,13 +2,15 @@ import PageContainer from '@/components/layout/page-container';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import ProductListSkeleton from '@/features/products/components/product-list-skeleton';
-import { productSearchParamsCache } from '@/features/products/searchparams';
-import { serializeProductParams } from '@/features/products/searchparams';
 import { SearchParams } from 'nuqs/server';
 import { Suspense } from 'react';
-
 import PortCostListPage from '@/features/parameters/port_cost/components/port-cost-list-page';
 import PortCostActions from '@/features/parameters/port_cost/components/port-cost-actions';
+import {
+  portCostSearchParamsCache,
+  serializePortCostParams
+} from '@/features/parameters/port_cost/searchparams';
+import { PortCostFilters } from '@/features/parameters/port_cost/components/port-cost-filters';
 
 export const metadata = {
   title: 'Parameters: Port Cost'
@@ -20,9 +22,8 @@ type pageProps = {
 
 export default async function Page(props: pageProps) {
   const searchParams = await props.searchParams;
-  productSearchParamsCache.parse(searchParams);
-
-  const key = serializeProductParams({ ...searchParams });
+  portCostSearchParamsCache.parse(searchParams);
+  const key = serializePortCostParams({ ...searchParams });
 
   return (
     <PageContainer scrollable={false}>
@@ -33,6 +34,10 @@ export default async function Page(props: pageProps) {
         </div>
 
         <Separator />
+
+        <Suspense fallback={<div className='h-9' />}>
+          <PortCostFilters />
+        </Suspense>
 
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <PortCostListPage />
