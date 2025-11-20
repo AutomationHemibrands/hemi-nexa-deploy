@@ -28,8 +28,6 @@ export default function InlandParameterViewForm({
 }) {
   const [isEditMode, setIsEditMode] = useState(false);
   const router = useRouter();
-
-  // Con esto determinamos si el registro es editable
   const [isRecordEditable, setIsRecordEditable] = useState(false);
 
   useEffect(() => {
@@ -119,19 +117,19 @@ export default function InlandParameterViewForm({
                 control={form.control}
                 name='inland_type'
                 label='Inland Type'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='port'
                 label='Port'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='country'
                 label='Country'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}

@@ -125,37 +125,37 @@ export default function GroundFreightViewForm({
                 control={form.control}
                 name='vendor'
                 label='Vendor'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='factory_name'
                 label='Factory Name'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='origin_country'
                 label='Origin Country'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='destination_country'
                 label='Destination Country'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='destination_warehouse'
                 label='Destination Warehouse'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='container_type'
                 label='Container Type'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}

@@ -97,7 +97,7 @@ export default function IncotermCostGroupViewForm({
                 name='cost_group'
                 label='Cost Group'
                 placeholder='Enter cost group'
-                required
+                disabled
               />
 
               <FormInput
@@ -105,7 +105,7 @@ export default function IncotermCostGroupViewForm({
                 name='vendor'
                 label='Vendor'
                 placeholder='Enter vendor'
-                required
+                disabled
               />
 
               <FormInput
@@ -113,7 +113,7 @@ export default function IncotermCostGroupViewForm({
                 name='country'
                 label='Country'
                 placeholder='Enter country'
-                required
+                disabled
               />
 
               <FormInput
@@ -121,7 +121,7 @@ export default function IncotermCostGroupViewForm({
                 name='incoterm'
                 label='Incoterm'
                 placeholder='Enter incoterm'
-                required
+                disabled
               />
             </div>
 

@@ -120,31 +120,31 @@ export default function OceanFreightViewForm({
                 control={form.control}
                 name='origin_port'
                 label='Origin Port'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='origin_country'
                 label='Origin Country'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='destination_port'
                 label='Destination Port'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='destination_country'
                 label='Destination Country'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}
                 name='container_type'
                 label='Container Type'
-                required
+                disabled
               />
               <FormInput
                 control={form.control}

@@ -305,6 +305,7 @@ export const dutiesCommercialAgreementsTable = pgTable(
   ]
 );
 
+/* OTHER PARAMETERS */
 export const otherParametersTable = pgTable('other_parameters', {
   parameter: text('parameter').primaryKey(),
   value: real('value').notNull(),

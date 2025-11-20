@@ -119,21 +119,21 @@ export default function DutiesCommercialAgreementsViewForm({
                 control={form.control}
                 name='origin_country'
                 label='Origin Country'
-                required
+                disabled
               />
 
               <FormInput
                 control={form.control}
                 name='destination_country'
                 label='Destination Country'
-                required
+                disabled
               />
 
               <FormInput
                 control={form.control}
                 name='raw_material'
                 label='Raw Material'
-                required
+                disabled
               />
 
               <FormInput

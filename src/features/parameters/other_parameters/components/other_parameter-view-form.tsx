@@ -87,7 +87,6 @@ export default function OtherParameterViewForm({
             className='space-y-8'
           >
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-              {/* PK: no editable */}
               <FormInput
                 control={form.control}
                 name='parameter'

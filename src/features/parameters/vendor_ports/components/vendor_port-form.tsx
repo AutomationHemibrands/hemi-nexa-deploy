@@ -18,6 +18,7 @@ import {
   UpdateVendorPortSchema
 } from '../actions/update-vendor_port-schema';
 import { updateVendorPort } from '../actions/update-vendor_port';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export default function VendorPortViewForm({
   initialData,
@@ -94,7 +95,7 @@ export default function VendorPortViewForm({
                 name='vendor'
                 label='Vendor'
                 placeholder='Enter vendor'
-                required
+                disabled
               />
 
               <FormInput
@@ -102,7 +103,7 @@ export default function VendorPortViewForm({
                 name='country'
                 label='Country'
                 placeholder='Enter country'
-                required
+                disabled
               />
 
               <FormInput
@@ -110,7 +111,7 @@ export default function VendorPortViewForm({
                 name='port'
                 label='Port'
                 placeholder='Enter port'
-                required
+                disabled
               />
 
               <Controller
@@ -118,10 +119,10 @@ export default function VendorPortViewForm({
                 name='main_port'
                 render={({ field }) => (
                   <div className='mt-6 flex items-center space-x-2'>
-                    <input
-                      type='checkbox'
+                    <Checkbox
                       checked={field.value}
-                      onChange={(e) => field.onChange(e.target.checked)}
+                      onCheckedChange={field.onChange}
+                      className='cursor-pointer'
                     />
                     <label className='font-medium'>Main Port</label>
                   </div>
@@ -149,7 +150,6 @@ export default function VendorPortViewForm({
           </Form>
         ) : (
           <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-            <ReadonlyField label='ID' value={initialData.id} />
             <ReadonlyField label='Vendor' value={initialData.vendor} />
             <ReadonlyField label='Country' value={initialData.country} />
             <ReadonlyField label='Port' value={initialData.port} />
