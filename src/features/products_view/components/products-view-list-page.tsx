@@ -17,6 +17,7 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
   const product_collection =
     productsViewSearchParamsCache.get('product_collection');
   const raw_material = productsViewSearchParamsCache.get('raw_material');
+  const season = productsViewSearchParamsCache.get('season');
 
   const sortBy = productsViewSearchParamsCache.get('sortBy');
   const sortDirection = productsViewSearchParamsCache.get('sortDirection');
@@ -32,6 +33,7 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
     ...(consumer_use && { consumer_use: consumer_use }),
     ...(product_collection && { product_collection: product_collection }),
     ...(raw_material && { raw_material: raw_material }),
+    ...(season && { season: season }),
 
     ...(sortBy && { sortBy }),
     ...(sortDirection && { sortDirection })

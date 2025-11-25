@@ -116,6 +116,16 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Season
+  if (parsedInput.season) {
+    const seasons = parsedInput.season.split(',').filter(Boolean);
+    if (seasons.length > 0) {
+      conditions.push(
+        or(...seasons.map((v) => eq(productViewTable.season, v.trim())))
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(
