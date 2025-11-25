@@ -37,14 +37,25 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
 
   const conditions = [];
 
+  // Validaciones para categoría Stock
   if (parsedInput.stock === true || parsedInput.stock === 'true') {
     conditions.push(gt(productViewTable.inventory_today, 0));
+  }
+
+  // Validaciones para categoría Vendor
+  if (parsedInput.vendor) {
+    const vendors = parsedInput.vendor.split(',').filter(Boolean);
+    if (vendors.length > 0) {
+      conditions.push(
+        or(...vendors.map((v) => eq(productViewTable.vendor, v.trim())))
+      );
+    }
   }
 
   if (parsedInput.search) {
     conditions.push(
       or(
-        /* AÑADIR VALORES REALES */
+        /* AÑADIR LOS VALORES REALES por los que se quiera buscar */
         like(productViewTable.hts_code, `\%${parsedInput.search}\%`),
         like(productViewTable.hemicode, `\%${parsedInput.search}\%`),
         like(productViewTable.vendor, `\%${parsedInput.search}\%`),
@@ -71,14 +82,17 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
 
   const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-  /* AÑADIR TODAS ACÁ */
+  /* AÑADIR TODAS LAS CATEGORIZACIONES ACÁ */
   const columnMap: Record<string, any> = {
     id: productViewTable.tech_sku_id,
     name: productViewTable.hts_code,
     description: productViewTable.description,
 
     /* Clasificacion Categoria - por Stock */
-    stock: productViewTable.inventory_today
+    stock: productViewTable.inventory_today,
+
+    /* Por vendor.. */
+    vendor: productViewTable.vendor
   };
 
   const orderByClause: SQL[] = [];

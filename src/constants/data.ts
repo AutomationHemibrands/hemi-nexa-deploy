@@ -1,8 +1,19 @@
 import { NavItem } from '@/types';
 
+/* Acá definimos todo lo que sean constantes de toda la app en general */
+
+// Prefijo para el data lake de las imágenes
 export const BASE_PREFIX =
   'https://storagehemibrands.blob.core.windows.net/datalake/techfiles/APP/';
+
+// Fecha limite y distinción de parametros activos
 export const END_OF_TIME = '2100-01-01T00:00:00Z';
+
+// Categorias - Stock
+export const STOCK_OPTIONS = [
+  { id: 'true', label: 'With Stock' },
+  { id: 'false', label: 'Without Stock' }
+];
 
 // The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [

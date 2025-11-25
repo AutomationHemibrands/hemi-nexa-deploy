@@ -10,34 +10,10 @@ import { useTransitionContext } from '@/hooks/use-transition-context';
 import { useDebouncedQueryState } from '@/hooks/use-debounced-query-state';
 import { useQuery } from '@tanstack/react-query';
 import { FilterSelect } from '@/components/ui/filter-select';
-
-import { getAreas } from '@/features/products/data/get-areas';
-import { getSubAreas } from '@/features/products/data/get-sub-areas';
-import { CATEGORIES } from '@/features/products/data/constants';
 import { productsViewSearchParams } from '@/features/products_view/searchparams';
-
-/* 
-interface FilterSelectOption {
-  id: string;
-  label: string;
-}
-
-interface FilterSelectProps {
-  value: string | null;
-  onValueChange: (value: string | null) => void;
-  options: FilterSelectOption[];
-  placeholder?: string;
-  disabled?: boolean;
-  isLoading?: boolean;
-  className?: string;
-}
-*/
-
-// Sustituye al GET
-const STOCK_OPTIONS = [
-  { id: 'true', label: 'With Stock' },
-  { id: 'false', label: 'Without Stock' }
-];
+import { getVendors } from '../actions/get-vendors';
+import { CATEGORIES } from '@/features/products/data/constants';
+import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
   const { startTransition } = useTransitionContext();
@@ -68,17 +44,9 @@ export function ProductsViewFilters() {
     })
   );
 
-  const [area, setArea] = useQueryState(
-    'area',
-    productsViewSearchParams.area.withOptions({
-      startTransition,
-      shallow: false
-    })
-  );
-
-  const [subArea, setSubArea] = useQueryState(
-    'subArea',
-    productsViewSearchParams.subArea.withOptions({
+  const [vendor, setVendor] = useQueryState(
+    'vendor',
+    productsViewSearchParams.vendor.withOptions({
       startTransition,
       shallow: false
     })
@@ -92,16 +60,17 @@ export function ProductsViewFilters() {
     })
   );
 
-  const { data: areas = [], isLoading: isLoadingAreas } = useQuery({
-    queryKey: ['areas'],
-    queryFn: () => getAreas({})
+  const { data: vendors = [] /* isLoading: isLoadingVendors */ } = useQuery({
+    queryKey: ['vendors'],
+    queryFn: () => getVendors()
   });
 
-  const { data: subAreas = [], isLoading: isLoadingSubAreas } = useQuery({
-    queryKey: ['sub-areas', area],
-    queryFn: () => getSubAreas({ areaId: area! }),
-    enabled: !!area
-  });
+  const vendorOptions = React.useMemo(() => {
+    return vendors.map((v) => ({
+      value: v.id,
+      label: v.label
+    }));
+  }, [vendors]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
@@ -120,24 +89,37 @@ export function ProductsViewFilters() {
     if (page !== 1) setPage(1);
   };
 
-  const handleAreaChange = (value: string | null): void => {
-    setArea(value);
-    setSubArea(null);
-    if (page !== 1) setPage(1);
-  };
+  const handleVendorChange = React.useCallback(
+    (values: string[] | undefined) => {
+      const vendorString =
+        values && values.length > 0 ? values.join(',') : null;
+      setVendor(vendorString);
+      if (page !== 1) setPage(1);
+    },
+    [setVendor, page, setPage]
+  );
 
-  const handleSubAreaChange = (value: string | null): void => {
-    setSubArea(value);
-    if (page !== 1) setPage(1);
-  };
+  // --- CORRECCIÓN 1: Memorizar vendorValues ---
+  // Antes hacías vendor.split() directamente en el cuerpo, creando un array nuevo siempre.
+  // Eso hacía que el useMemo de vendorColumn se reiniciara constantemente.
+  const vendorValues = React.useMemo(() => {
+    return vendor ? vendor.split(',') : [];
+  }, [vendor]);
+
+  const vendorColumn = React.useMemo(() => {
+    return {
+      getFilterValue: () => vendorValues,
+      setFilterValue: handleVendorChange,
+      getFacetedUniqueValues: () => new Map()
+    };
+  }, [vendorValues, handleVendorChange]);
 
   const handleResetFilters = (): void => {
+    setStock(null);
+    setVendor(null);
+    setPage(1);
     setName(null);
     setCategory(null);
-    setStock(null);
-    setArea(null);
-    setSubArea(null);
-    setPage(1);
   };
 
   const categoryValues = category ? category.split(',') : [];
@@ -149,11 +131,7 @@ export function ProductsViewFilters() {
   };
 
   const hasActiveFilters =
-    name !== null ||
-    category !== null ||
-    area !== null ||
-    subArea !== null ||
-    stock !== null;
+    name !== null || category !== null || stock !== null || vendor !== null;
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -181,23 +159,12 @@ export function ProductsViewFilters() {
           className='h-9 w-40 lg:w-48'
         />
 
-        <FilterSelect
-          value={area}
-          onValueChange={handleAreaChange}
-          options={areas}
-          placeholder='Área'
-          isLoading={isLoadingAreas}
-          className='h-9 w-40 lg:w-48'
-        />
-
-        <FilterSelect
-          value={subArea}
-          onValueChange={handleSubAreaChange}
-          options={subAreas}
-          placeholder='Sub-área'
-          isLoading={isLoadingSubAreas}
-          disabled={!area}
-          className='h-9 w-40 lg:w-48'
+        {/* --- CORRECCIÓN 3: Agregar multiple={true} --- */}
+        <DataTableFacetedFilter
+          column={vendorColumn as any}
+          title='Vendor'
+          options={vendorOptions}
+          multiple={true} // <--- ¡ESTO FALTABA!
         />
 
         {hasActiveFilters && (

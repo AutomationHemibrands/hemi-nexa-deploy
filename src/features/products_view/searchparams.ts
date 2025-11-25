@@ -14,6 +14,7 @@ export const productsViewSearchParams = {
   category: parseAsString,
 
   stock: parseAsString,
+  vendor: parseAsString,
 
   area: parseAsString,
   subArea: parseAsString,
