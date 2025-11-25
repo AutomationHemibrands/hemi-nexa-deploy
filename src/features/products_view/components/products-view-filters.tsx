@@ -6,14 +6,38 @@ import { Input } from '@/components/ui/input';
 import { Cross2Icon } from '@radix-ui/react-icons';
 import { useQueryState } from 'nuqs';
 import { DataTableFacetedFilter } from '@/components/ui/table/data-table-faceted-filter';
-import { CATEGORIES } from '@/features/products/data/constants';
-import { productsViewSearchParams } from '@/features/products_view/searchparams';
 import { useTransitionContext } from '@/hooks/use-transition-context';
 import { useDebouncedQueryState } from '@/hooks/use-debounced-query-state';
 import { useQuery } from '@tanstack/react-query';
+import { FilterSelect } from '@/components/ui/filter-select';
+
 import { getAreas } from '@/features/products/data/get-areas';
 import { getSubAreas } from '@/features/products/data/get-sub-areas';
-import { FilterSelect } from '@/components/ui/filter-select';
+import { CATEGORIES } from '@/features/products/data/constants';
+import { productsViewSearchParams } from '@/features/products_view/searchparams';
+
+/* 
+interface FilterSelectOption {
+  id: string;
+  label: string;
+}
+
+interface FilterSelectProps {
+  value: string | null;
+  onValueChange: (value: string | null) => void;
+  options: FilterSelectOption[];
+  placeholder?: string;
+  disabled?: boolean;
+  isLoading?: boolean;
+  className?: string;
+}
+*/
+
+// Sustituye al GET
+const STOCK_OPTIONS = [
+  { id: 'true', label: 'With Stock' },
+  { id: 'false', label: 'Without Stock' }
+];
 
 export function ProductsViewFilters() {
   const { startTransition } = useTransitionContext();
@@ -31,6 +55,14 @@ export function ProductsViewFilters() {
   const [category, setCategory] = useQueryState(
     'category',
     productsViewSearchParams.category.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
+  const [stock, setStock] = useQueryState(
+    'stock',
+    productsViewSearchParams.stock.withOptions({
       startTransition,
       shallow: false
     })
@@ -73,38 +105,36 @@ export function ProductsViewFilters() {
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
-    if (page !== 1) {
-      setPage(1);
-    }
+    if (page !== 1) setPage(1);
   };
 
   const handleCategoryChange = (values: string[] | undefined): void => {
     const categoryString =
       values && values.length > 0 ? values.join(',') : null;
     setCategory(categoryString);
-    if (page !== 1) {
-      setPage(1);
-    }
+    if (page !== 1) setPage(1);
+  };
+
+  const handleStockChange = (value: string | null): void => {
+    setStock(value);
+    if (page !== 1) setPage(1);
   };
 
   const handleAreaChange = (value: string | null): void => {
     setArea(value);
     setSubArea(null);
-    if (page !== 1) {
-      setPage(1);
-    }
+    if (page !== 1) setPage(1);
   };
 
   const handleSubAreaChange = (value: string | null): void => {
     setSubArea(value);
-    if (page !== 1) {
-      setPage(1);
-    }
+    if (page !== 1) setPage(1);
   };
 
   const handleResetFilters = (): void => {
     setName(null);
     setCategory(null);
+    setStock(null);
     setArea(null);
     setSubArea(null);
     setPage(1);
@@ -119,7 +149,11 @@ export function ProductsViewFilters() {
   };
 
   const hasActiveFilters =
-    name !== null || category !== null || area !== null || subArea !== null;
+    name !== null ||
+    category !== null ||
+    area !== null ||
+    subArea !== null ||
+    stock !== null;
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -136,6 +170,15 @@ export function ProductsViewFilters() {
           title='Categoría'
           options={CATEGORIES}
           multiple={true}
+        />
+
+        <FilterSelect
+          value={stock}
+          onValueChange={handleStockChange}
+          options={STOCK_OPTIONS}
+          placeholder='Stock'
+          isLoading={false}
+          className='h-9 w-40 lg:w-48'
         />
 
         <FilterSelect
@@ -164,7 +207,7 @@ export function ProductsViewFilters() {
             className='h-9 border-dashed'
             onClick={handleResetFilters}
           >
-            <Cross2Icon />
+            <Cross2Icon className='mr-2 h-4 w-4' />
             Clean Filters
           </Button>
         )}

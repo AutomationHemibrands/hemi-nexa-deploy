@@ -8,7 +8,18 @@ import {
 } from './get-products-view-schema';
 import { ProductsViewTable } from '@/db/schema';
 import { ValidationError } from '@/lib/errors';
-import { eq, like, and, or, asc, desc, SQL, count, inArray } from 'drizzle-orm';
+import {
+  eq,
+  like,
+  and,
+  or,
+  asc,
+  desc,
+  SQL,
+  count,
+  inArray,
+  gt
+} from 'drizzle-orm';
 
 export async function getProductsView(input: GetProductsViewSchema): Promise<{
   products: ProductsViewTable[];
@@ -25,6 +36,10 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   const offset = (page - 1) * limit;
 
   const conditions = [];
+
+  if (parsedInput.stock === true || parsedInput.stock === 'true') {
+    conditions.push(gt(productViewTable.inventory_today, 0));
+  }
 
   if (parsedInput.search) {
     conditions.push(
@@ -60,8 +75,10 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   const columnMap: Record<string, any> = {
     id: productViewTable.tech_sku_id,
     name: productViewTable.hts_code,
-    description: productViewTable.description
-    // ... (el resto de tus columnas)
+    description: productViewTable.description,
+
+    /* Clasificacion Categoria - por Stock */
+    stock: productViewTable.inventory_today
   };
 
   const orderByClause: SQL[] = [];
