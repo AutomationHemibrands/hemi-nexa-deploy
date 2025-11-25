@@ -84,7 +84,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   {
     accessorKey: 'image_path',
     header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Imagen' />
+      <DataTableColumnHeader column={column} title='Image' />
     ),
     cell: ({ row }) => {
       const imagePath = row.getValue<string>('image_path');

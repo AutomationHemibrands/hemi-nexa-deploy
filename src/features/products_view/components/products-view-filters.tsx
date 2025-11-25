@@ -18,6 +18,7 @@ import { getConsumerUses } from '../actions/get-consumer-uses';
 import { getProductCollections } from '../actions/get-product-collections';
 import { getRawMaterials } from '../actions/get-raw-materials';
 import { getSeasons } from '../actions/get-seasons';
+import { getSetCollections } from '../actions/get-set-collections';
 import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
@@ -97,6 +98,14 @@ export function ProductsViewFilters() {
     })
   );
 
+  const [setCollection, setSetCollection] = useQueryState(
+    'set_collection',
+    productsViewSearchParams.set_collection.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
   const [page, setPage] = useQueryState(
     'page',
     productsViewSearchParams.page.withOptions({
@@ -138,6 +147,11 @@ export function ProductsViewFilters() {
   const { data: seasons = [] } = useQuery({
     queryKey: ['seasons'],
     queryFn: () => getSeasons()
+  });
+
+  const { data: setCollections = [] } = useQuery({
+    queryKey: ['setCollections'],
+    queryFn: () => getSetCollections()
   });
 
   const vendorOptions = React.useMemo(() => {
@@ -188,6 +202,13 @@ export function ProductsViewFilters() {
       label: s.label
     }));
   }, [seasons]);
+
+  const setCollectionOptions = React.useMemo(() => {
+    return setCollections.map((sc) => ({
+      value: sc.id,
+      label: sc.label
+    }));
+  }, [setCollections]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
@@ -275,6 +296,16 @@ export function ProductsViewFilters() {
     [setSeason, page, setPage]
   );
 
+  const handleSetCollectionChange = React.useCallback(
+    (values: string[] | undefined) => {
+      const setCollectionString =
+        values && values.length > 0 ? values.join(',') : null;
+      setSetCollection(setCollectionString);
+      if (page !== 1) setPage(1);
+    },
+    [setSetCollection, page, setPage]
+  );
+
   const vendorValues = React.useMemo(() => {
     return vendor ? vendor.split(',') : [];
   }, [vendor]);
@@ -302,6 +333,10 @@ export function ProductsViewFilters() {
   const seasonValues = React.useMemo(() => {
     return season ? season.split(',') : [];
   }, [season]);
+
+  const setCollectionValues = React.useMemo(() => {
+    return setCollection ? setCollection.split(',') : [];
+  }, [setCollection]);
 
   const vendorColumn = React.useMemo(() => {
     return {
@@ -359,6 +394,14 @@ export function ProductsViewFilters() {
     };
   }, [seasonValues, handleSeasonChange]);
 
+  const setCollectionColumn = React.useMemo(() => {
+    return {
+      getFilterValue: () => setCollectionValues,
+      setFilterValue: handleSetCollectionChange,
+      getFacetedUniqueValues: () => new Map()
+    };
+  }, [setCollectionValues, handleSetCollectionChange]);
+
   const handleResetFilters = (): void => {
     setStock(null);
     setVendor(null);
@@ -370,6 +413,7 @@ export function ProductsViewFilters() {
     setProductCollection(null);
     setRawMaterial(null);
     setSeason(null);
+    setSetCollection(null);
   };
 
   /* const categoryValues = category ? category.split(',') : []; */
@@ -389,7 +433,8 @@ export function ProductsViewFilters() {
     consumerUse !== null ||
     productCollection !== null ||
     rawMaterial !== null ||
-    season !== null;
+    season !== null ||
+    setCollection !== null;
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -463,6 +508,13 @@ export function ProductsViewFilters() {
           column={seasonColumn as any}
           title='Season'
           options={seasonOptions}
+          multiple={true}
+        />
+
+        <DataTableFacetedFilter
+          column={setCollectionColumn as any}
+          title='Set Collection'
+          options={setCollectionOptions}
           multiple={true}
         />
 

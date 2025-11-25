@@ -221,7 +221,7 @@ const COLUMN_CONFIGS: Record<
   },
   image_in_process: {
     id: 'image_in_process',
-    header: 'Imagen en Proceso',
+    header: 'Image in Process',
     format: (_, row) => boolToText(row.image_in_process)
   },
   factory_code: {
@@ -1020,7 +1020,7 @@ const COLUMN_CONFIGS: Record<
   // Imagen y Costo Promedio
   image_path: {
     id: 'image_path',
-    header: 'Ruta de Imagen',
+    header: 'Image Path',
     // Configuración para mostrar la imagen en Excel si el campo es una URL
     image: {
       getUrl: (row) => row.image_path,

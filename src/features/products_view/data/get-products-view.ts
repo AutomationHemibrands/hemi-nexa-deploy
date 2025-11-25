@@ -126,6 +126,22 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Set Collection
+  if (parsedInput.set_collection) {
+    const set_collections = parsedInput.set_collection
+      .split(',')
+      .filter(Boolean);
+    if (set_collections.length > 0) {
+      conditions.push(
+        or(
+          ...set_collections.map((v) =>
+            eq(productViewTable.set_collection, v.trim())
+          )
+        )
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(
