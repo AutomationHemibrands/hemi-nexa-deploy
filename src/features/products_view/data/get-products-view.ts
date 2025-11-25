@@ -86,6 +86,22 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Product Collection
+  if (parsedInput.product_collection) {
+    const product_collections = parsedInput.product_collection
+      .split(',')
+      .filter(Boolean);
+    if (product_collections.length > 0) {
+      conditions.push(
+        or(
+          ...product_collections.map((v) =>
+            eq(productViewTable.product_collection, v.trim())
+          )
+        )
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(

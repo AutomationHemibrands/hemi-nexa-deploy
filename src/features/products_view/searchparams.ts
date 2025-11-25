@@ -17,6 +17,7 @@ export const productsViewSearchParams = {
   brand_name: parseAsString,
   category: parseAsString,
   consumer_use: parseAsString,
+  product_collection: parseAsString,
 
   sortBy: parseAsString,
   sortDirection: parseAsStringEnum(['asc', 'desc'])
