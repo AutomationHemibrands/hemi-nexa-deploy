@@ -10,12 +10,12 @@ import { createProductData, ProductViewInput } from '../lib/product-factory';
 export const addProductsView = authActionClient
   .metadata({ actionName: 'addProduct' })
   .inputSchema(addProductsViewSchema)
-  .action(async ({ parsedInput, ctx }) => {
-    const userId = ctx.session.user.id;
+  .action(async ({ parsedInput /* ctx */ }) => {
+    /* const userId = ctx.session.user.id; */
 
     const inputData = parsedInput as unknown as ProductViewInput;
 
-    const productData = createProductData(inputData, userId);
+    const productData = createProductData(inputData);
 
     await db.insert(productViewTable).values(productData);
 

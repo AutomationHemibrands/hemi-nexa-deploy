@@ -687,6 +687,7 @@ export type NewProductTable = typeof productTable.$inferInsert;
 export type ProductsViewTable = typeof productViewTable.$inferSelect;
 export type NewProductsViewTable = typeof productViewTable.$inferInsert;
 
+// Fran
 export type Product = typeof productsTable.$inferSelect;
 export type NewProduct = typeof productsTable.$inferInsert;
 

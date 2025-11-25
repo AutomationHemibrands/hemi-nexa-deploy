@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
 // Constantes de validación de archivos
-const MAX_FILE_SIZE = 5000000; // 5MB
+const MAX_FILE_SIZE = 5000000;
 const ACCEPTED_IMAGE_TYPES = [
   'image/jpeg',
   'image/jpg',
@@ -11,9 +11,6 @@ const ACCEPTED_IMAGE_TYPES = [
 
 // --- Definición del Zod Schema ---
 export const addProductsViewSchema = z.object({
-  // ----------------------------------------------------
-  // CAMPOS DE CONTROL Y ARCHIVO (IMAGEN)
-  // ----------------------------------------------------
   image: z
     .any()
     .optional()
@@ -30,9 +27,6 @@ export const addProductsViewSchema = z.object({
   // Nota: El image_path se suele generar después de subir el 'image' (file)
   image_path: z.string().nullable().optional(),
 
-  // ----------------------------------------------------
-  // CAMPOS PRINCIPALES Y DE TEXTO (varchar)
-  // ----------------------------------------------------
   name: z.string().min(2, {
     message: 'Product name must be at least 2 characters.'
   }),
@@ -250,7 +244,7 @@ export const addProductsViewSchema = z.object({
   landed_cost_20std: z.coerce.number().nullable().optional(),
   landed_cost_53ft: z.coerce.number().nullable().optional(),
 
-  average_cost: z.string().nullable().optional(), // 'numeric' se trata como string
+  average_cost: z.string().nullable().optional(),
 
   inventory_today: z.coerce.number().nullable().optional(),
   inventory_today_7: z.coerce.number().nullable().optional(),
@@ -260,11 +254,6 @@ export const addProductsViewSchema = z.object({
   inventory_today_77: z.coerce.number().nullable().optional(),
   inventory_today_105: z.coerce.number().nullable().optional(),
 
-  // ----------------------------------------------------
-  // CAMPOS DE FECHA (timestamp)
-  // Usamos z.string() o z.date() para entradas, dependiendo del componente de form.
-  // Aquí usamos string, asumiendo que createProductData lo parseará a Date.
-  // ----------------------------------------------------
   fob_current_cost_start_date: z.string().nullable().optional(),
   exw_current_cost_start_date: z.string().nullable().optional(),
   ddp_current_cost_start_date: z.string().nullable().optional(),
