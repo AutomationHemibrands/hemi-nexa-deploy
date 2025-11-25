@@ -12,7 +12,8 @@ import { useQuery } from '@tanstack/react-query';
 import { FilterSelect } from '@/components/ui/filter-select';
 import { productsViewSearchParams } from '@/features/products_view/searchparams';
 import { getVendors } from '../actions/get-vendors';
-import { CATEGORIES } from '@/features/products/data/constants';
+import { getBrands } from '../actions/get-brands';
+/* import { CATEGORIES } from '@/features/products/data/constants'; */
 import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
@@ -52,6 +53,14 @@ export function ProductsViewFilters() {
     })
   );
 
+  const [brand, setBrand] = useQueryState(
+    'brand_name',
+    productsViewSearchParams.brand_name.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
   const [page, setPage] = useQueryState(
     'page',
     productsViewSearchParams.page.withOptions({
@@ -60,9 +69,14 @@ export function ProductsViewFilters() {
     })
   );
 
-  const { data: vendors = [] /* isLoading: isLoadingVendors */ } = useQuery({
+  const { data: vendors = [] } = useQuery({
     queryKey: ['vendors'],
     queryFn: () => getVendors()
+  });
+
+  const { data: brands = [] } = useQuery({
+    queryKey: ['brand_name'],
+    queryFn: () => getBrands()
   });
 
   const vendorOptions = React.useMemo(() => {
@@ -72,17 +86,24 @@ export function ProductsViewFilters() {
     }));
   }, [vendors]);
 
+  const brandOptions = React.useMemo(() => {
+    return brands.map((b) => ({
+      value: b.id,
+      label: b.label
+    }));
+  }, [brands]);
+
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
     if (page !== 1) setPage(1);
   };
 
-  const handleCategoryChange = (values: string[] | undefined): void => {
+  /* const handleCategoryChange = (values: string[] | undefined): void => {
     const categoryString =
       values && values.length > 0 ? values.join(',') : null;
     setCategory(categoryString);
     if (page !== 1) setPage(1);
-  };
+  }; */
 
   const handleStockChange = (value: string | null): void => {
     setStock(value);
@@ -99,12 +120,22 @@ export function ProductsViewFilters() {
     [setVendor, page, setPage]
   );
 
-  // --- CORRECCIÓN 1: Memorizar vendorValues ---
-  // Antes hacías vendor.split() directamente en el cuerpo, creando un array nuevo siempre.
-  // Eso hacía que el useMemo de vendorColumn se reiniciara constantemente.
+  const handleBrandChange = React.useCallback(
+    (values: string[] | undefined) => {
+      const brandString = values && values.length > 0 ? values.join(',') : null;
+      setBrand(brandString);
+      if (page !== 1) setPage(1);
+    },
+    [setBrand, page, setPage]
+  );
+
   const vendorValues = React.useMemo(() => {
     return vendor ? vendor.split(',') : [];
   }, [vendor]);
+
+  const brandValues = React.useMemo(() => {
+    return brand ? brand.split(',') : [];
+  }, [brand]);
 
   const vendorColumn = React.useMemo(() => {
     return {
@@ -114,24 +145,37 @@ export function ProductsViewFilters() {
     };
   }, [vendorValues, handleVendorChange]);
 
+  const brandColumn = React.useMemo(() => {
+    return {
+      getFilterValue: () => brandValues,
+      setFilterValue: handleBrandChange,
+      getFacetedUniqueValues: () => new Map()
+    };
+  }, [brandValues, handleBrandChange]);
+
   const handleResetFilters = (): void => {
     setStock(null);
     setVendor(null);
+    setBrand(null);
     setPage(1);
     setName(null);
     setCategory(null);
   };
 
-  const categoryValues = category ? category.split(',') : [];
+  /* const categoryValues = category ? category.split(',') : []; */
 
-  const categoryColumn = {
+  /* const categoryColumn = {
     getFilterValue: () => categoryValues,
     setFilterValue: handleCategoryChange,
     getFacetedUniqueValues: () => new Map()
-  };
+  }; */
 
   const hasActiveFilters =
-    name !== null || category !== null || stock !== null || vendor !== null;
+    name !== null ||
+    category !== null ||
+    stock !== null ||
+    vendor !== null ||
+    brand !== null;
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -143,12 +187,12 @@ export function ProductsViewFilters() {
           className='h-9 w-40 lg:w-56'
         />
 
-        <DataTableFacetedFilter
+        {/* <DataTableFacetedFilter
           column={categoryColumn as any}
           title='Categoría'
           options={CATEGORIES}
           multiple={true}
-        />
+        /> */}
 
         <FilterSelect
           value={stock}
@@ -159,12 +203,18 @@ export function ProductsViewFilters() {
           className='h-9 w-40 lg:w-48'
         />
 
-        {/* --- CORRECCIÓN 3: Agregar multiple={true} --- */}
         <DataTableFacetedFilter
           column={vendorColumn as any}
           title='Vendor'
           options={vendorOptions}
-          multiple={true} // <--- ¡ESTO FALTABA!
+          multiple={true}
+        />
+
+        <DataTableFacetedFilter
+          column={brandColumn as any}
+          title='Brand'
+          options={brandOptions}
+          multiple={true}
         />
 
         {hasActiveFilters && (

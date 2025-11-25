@@ -9,15 +9,13 @@ import {
 export const productsViewSearchParams = {
   page: parseAsInteger.withDefault(1),
   perPage: parseAsInteger.withDefault(10),
-  name: parseAsString,
 
+  name: parseAsString,
   category: parseAsString,
 
   stock: parseAsString,
   vendor: parseAsString,
-
-  area: parseAsString,
-  subArea: parseAsString,
+  brand_name: parseAsString,
 
   sortBy: parseAsString,
   sortDirection: parseAsStringEnum(['asc', 'desc'])

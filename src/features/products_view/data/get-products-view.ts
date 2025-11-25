@@ -52,6 +52,15 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  if (parsedInput.brand_name) {
+    const brands = parsedInput.brand_name.split(',').filter(Boolean);
+    if (brands.length > 0) {
+      conditions.push(
+        or(...brands.map((v) => eq(productViewTable.brand_name, v.trim())))
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(
@@ -88,11 +97,9 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     name: productViewTable.hts_code,
     description: productViewTable.description,
 
-    /* Clasificacion Categoria - por Stock */
     stock: productViewTable.inventory_today,
-
-    /* Por vendor.. */
-    vendor: productViewTable.vendor
+    vendor: productViewTable.vendor,
+    brand_name: productViewTable.brand_name
   };
 
   const orderByClause: SQL[] = [];
