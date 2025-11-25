@@ -8,138 +8,15 @@ import {
   unique,
   numeric,
   integer,
-  boolean,
-  varchar,
-  numeric
+  boolean
 } from 'drizzle-orm/pg-core';
 
-/* PRODUCTS */
-export const productTable = pgTable('product', {
-  tech_sku_id: serial('tech_sku_id').primaryKey(),
-
-  hts_category: varchar('hts_category', { length: 7 }),
-  hemicode: varchar('hemicode', { length: 30 }),
-  status: varchar('status', { length: 20 }).notNull(),
-  factory_code: varchar('factory_code', { length: 50 }),
-  factory_mold: varchar('factory_mold', { length: 50 }),
-  item_upc: varchar('item_upc', { length: 200 }),
-  case_upc: varchar('case_upc', { length: 20 }),
-  origin_country: varchar('origin_country', { length: 50 }).notNull(),
-  vendor: varchar('vendor', { length: 50 }).notNull(),
-  brand_name: varchar('brand_name', { length: 50 }).notNull(),
-  factory_name: varchar('factory_name', { length: 50 }).notNull(),
-  description: varchar('description', { length: 400 }).notNull(),
-  short_description: varchar('short_description', { length: 100 }),
-
-  super_category: varchar('super_category', { length: 30 }).notNull(),
-  category: varchar('category', { length: 50 }).notNull(),
-  sub_category: varchar('sub_category', { length: 30 }),
-  consumer_use: varchar('consumer_use', { length: 30 }),
-  set_collection: varchar('set_collection', { length: 30 }),
-  product_collection: varchar('product_collection', { length: 30 }),
-  process_type: varchar('process_type', { length: 30 }),
-  season: varchar('season', { length: 30 }),
-
-  color_family: varchar('color_family', { length: 30 }),
-  color_description: varchar('color_description', { length: 200 }),
-  tosaf_code: varchar('tosaf_code', { length: 200 }),
-  pantone_code: varchar('pantone_code', { length: 200 }),
-
-  raw_material: varchar('raw_material', { length: 50 }),
-  finishing: varchar('finishing', { length: 30 }),
-  packing: varchar('packing', { length: 30 }).notNull(),
-  shipping_pack: varchar('shipping_pack', { length: 30 }),
-  label: varchar('label', { length: 200 }),
-
-  pieces_per_unit: integer('pieces_per_unit').notNull(),
-  case_pack: integer('case_pack').notNull(),
-  receiving_carton_per_pallet: integer('receiving_carton_per_pallet'),
-  ti: integer('ti'),
-  hi: integer('hi'),
-
-  fob: real('fob'),
-  exw: real('exw'),
-  cnf: real('cnf'),
-  ddp: real('ddp'),
-
-  product_length_mm: real('product_length_mm'),
-  product_width_mm: real('product_width_mm'),
-  product_height_mm: real('product_height_mm'),
-  product_weight_kg: real('product_weight_kg'),
-  product_volume_ml: real('product_volume_ml'),
-
-  box_length_mm: real('box_length_mm'),
-  box_width_mm: real('box_width_mm'),
-  box_height_mm: real('box_height_mm'),
-
-  pieces_per_polybag: integer('pieces_per_polybag'),
-  polybag_per_pallet: integer('polybag_per_pallet'),
-  carton_weight_kg: real('carton_weight_kg'),
-
-  vendor_pallet_lenght: real('vendor_pallet_lenght'),
-  vendor_pallet_width: real('vendor_pallet_width'),
-
-  commission_percentage: real('commission_percentage'),
-  stacked_pallets: integer('stacked_pallets'),
-
-  pre_price: boolean('pre_price'),
-  carton_per_american_pallet: integer('carton_per_american_pallet'),
-  cnf_diff: real('cnf_diff'),
-
-  loading_type: varchar('loading_type', { length: 30 }),
-  hts_product_subtype: varchar('hts_product_subtype', { length: 200 }),
-
-  polybag_to_case_length_mm: real('polybag_to_case_length_mm'),
-  polybag_to_case_width_mm: real('polybag_to_case_width_mm'),
-  polybag_to_case_height_mm: real('polybag_to_case_height_mm'),
-
-  polybag_product_pallets_per_40hc: integer('polybag_product_pallets_per_40hc'),
-  polybag_length_mm: real('polybag_length_mm'),
-  polybag_width_mm: real('polybag_width_mm'),
-  polybag_height_mm: real('polybag_height_mm'),
-
-  set_length_mm: real('set_length_mm'),
-  set_width_mm: real('set_width_mm'),
-  set_height_mm: real('set_height_mm'),
-
-  notes: varchar('notes', { length: 250 }),
-
-  polybag_product_pallets_per_53ft: integer('polybag_product_pallets_per_53ft'),
-  polybag_pallet_type: varchar('polybag_pallet_type', { length: 10 }),
-
-  mrsp: real('mrsp'),
-  cbm_const: real('cbm_const').notNull().default(0),
-  product_or_kit: varchar('product_or_kit', { length: 30 })
-    .notNull()
-    .default('PRODUCT'),
-
-  confirmed_carton_per_40hc: integer('confirmed_carton_per_40hc'),
-  confirmed_carton_per_45hc: integer('confirmed_carton_per_45hc'),
-  confirmed_carton_per_40std: integer('confirmed_carton_per_40std'),
-  confirmed_carton_per_20std: integer('confirmed_carton_per_20std'),
-  confirmed_carton_per_53ft: integer('confirmed_carton_per_53ft'),
-
-  project_id: varchar('project_id', { length: 20 }),
-  set_weight_kg: real('set_weight_kg'),
-
-  image_in_process: boolean('image_in_process').notNull().default(false),
-
-  vendor_pallet_height: real('vendor_pallet_height'),
-
-  polybag_product_pallets_per_45hc: integer('polybag_product_pallets_per_45hc'),
-  polybag_product_pallets_per_40std: integer(
-    'polybag_product_pallets_per_40std'
-  ),
-  polybag_product_pallets_per_20std: integer(
-    'polybag_product_pallets_per_20std'
-  )
-});
-
+/* PRODUCT VIEW TABLE */
 export const productViewTable = pgTable('product_view_table', {
   tech_sku_id: integer('tech_sku_id').primaryKey(),
-
   hemicode: varchar('hemicode', { length: 30 }),
   status: varchar('status', { length: 20 }),
+
   image_in_process: boolean('image_in_process'),
   factory_code: varchar('factory_code', { length: 50 }),
   factory_mold: varchar('factory_mold', { length: 50 }),
@@ -378,6 +255,144 @@ export const productViewTable = pgTable('product_view_table', {
   inventory_today_77: real('inventory_today_77'),
   inventory_today_105: real('inventory_today_105')
 });
+
+export const productTable = pgTable('product', {
+  tech_sku_id: serial('tech_sku_id').primaryKey(),
+
+  hts_category: varchar('hts_category', { length: 7 }),
+  hemicode: varchar('hemicode', { length: 30 }),
+  status: varchar('status', { length: 20 }).notNull(),
+  factory_code: varchar('factory_code', { length: 50 }),
+  factory_mold: varchar('factory_mold', { length: 50 }),
+  item_upc: varchar('item_upc', { length: 200 }),
+  case_upc: varchar('case_upc', { length: 20 }),
+  origin_country: varchar('origin_country', { length: 50 }).notNull(),
+  vendor: varchar('vendor', { length: 50 }).notNull(),
+  brand_name: varchar('brand_name', { length: 50 }).notNull(),
+  factory_name: varchar('factory_name', { length: 50 }).notNull(),
+  description: varchar('description', { length: 400 }).notNull(),
+  short_description: varchar('short_description', { length: 100 }),
+
+  super_category: varchar('super_category', { length: 30 }).notNull(),
+  category: varchar('category', { length: 50 }).notNull(),
+  sub_category: varchar('sub_category', { length: 30 }),
+  consumer_use: varchar('consumer_use', { length: 30 }),
+  set_collection: varchar('set_collection', { length: 30 }),
+  product_collection: varchar('product_collection', { length: 30 }),
+  process_type: varchar('process_type', { length: 30 }),
+  season: varchar('season', { length: 30 }),
+
+  color_family: varchar('color_family', { length: 30 }),
+  color_description: varchar('color_description', { length: 200 }),
+  tosaf_code: varchar('tosaf_code', { length: 200 }),
+  pantone_code: varchar('pantone_code', { length: 200 }),
+
+  raw_material: varchar('raw_material', { length: 50 }),
+  finishing: varchar('finishing', { length: 30 }),
+  packing: varchar('packing', { length: 30 }).notNull(),
+  shipping_pack: varchar('shipping_pack', { length: 30 }),
+  label: varchar('label', { length: 200 }),
+
+  pieces_per_unit: integer('pieces_per_unit').notNull(),
+  case_pack: integer('case_pack').notNull(),
+  receiving_carton_per_pallet: integer('receiving_carton_per_pallet'),
+  ti: integer('ti'),
+  hi: integer('hi'),
+
+  fob: real('fob'),
+  exw: real('exw'),
+  cnf: real('cnf'),
+  ddp: real('ddp'),
+
+  product_length_mm: real('product_length_mm'),
+  product_width_mm: real('product_width_mm'),
+  product_height_mm: real('product_height_mm'),
+  product_weight_kg: real('product_weight_kg'),
+  product_volume_ml: real('product_volume_ml'),
+
+  box_length_mm: real('box_length_mm'),
+  box_width_mm: real('box_width_mm'),
+  box_height_mm: real('box_height_mm'),
+
+  pieces_per_polybag: integer('pieces_per_polybag'),
+  polybag_per_pallet: integer('polybag_per_pallet'),
+  carton_weight_kg: real('carton_weight_kg'),
+
+  vendor_pallet_lenght: real('vendor_pallet_lenght'),
+  vendor_pallet_width: real('vendor_pallet_width'),
+
+  commission_percentage: real('commission_percentage'),
+  stacked_pallets: integer('stacked_pallets'),
+
+  pre_price: boolean('pre_price'),
+  carton_per_american_pallet: integer('carton_per_american_pallet'),
+  cnf_diff: real('cnf_diff'),
+
+  loading_type: varchar('loading_type', { length: 30 }),
+  hts_product_subtype: varchar('hts_product_subtype', { length: 200 }),
+
+  polybag_to_case_length_mm: real('polybag_to_case_length_mm'),
+  polybag_to_case_width_mm: real('polybag_to_case_width_mm'),
+  polybag_to_case_height_mm: real('polybag_to_case_height_mm'),
+
+  polybag_product_pallets_per_40hc: integer('polybag_product_pallets_per_40hc'),
+  polybag_length_mm: real('polybag_length_mm'),
+  polybag_width_mm: real('polybag_width_mm'),
+  polybag_height_mm: real('polybag_height_mm'),
+
+  set_length_mm: real('set_length_mm'),
+  set_width_mm: real('set_width_mm'),
+  set_height_mm: real('set_height_mm'),
+
+  notes: varchar('notes', { length: 250 }),
+
+  polybag_product_pallets_per_53ft: integer('polybag_product_pallets_per_53ft'),
+  polybag_pallet_type: varchar('polybag_pallet_type', { length: 10 }),
+
+  mrsp: real('mrsp'),
+  cbm_const: real('cbm_const').notNull().default(0),
+  product_or_kit: varchar('product_or_kit', { length: 30 })
+    .notNull()
+    .default('PRODUCT'),
+
+  confirmed_carton_per_40hc: integer('confirmed_carton_per_40hc'),
+  confirmed_carton_per_45hc: integer('confirmed_carton_per_45hc'),
+  confirmed_carton_per_40std: integer('confirmed_carton_per_40std'),
+  confirmed_carton_per_20std: integer('confirmed_carton_per_20std'),
+  confirmed_carton_per_53ft: integer('confirmed_carton_per_53ft'),
+
+  project_id: varchar('project_id', { length: 20 }),
+  set_weight_kg: real('set_weight_kg'),
+
+  image_in_process: boolean('image_in_process').notNull().default(false),
+
+  vendor_pallet_height: real('vendor_pallet_height'),
+
+  polybag_product_pallets_per_45hc: integer('polybag_product_pallets_per_45hc'),
+  polybag_product_pallets_per_40std: integer(
+    'polybag_product_pallets_per_40std'
+  ),
+  polybag_product_pallets_per_20std: integer(
+    'polybag_product_pallets_per_20std'
+  )
+});
+
+/* PRODUCTS - FRAN */
+export const productsTable = pgTable(
+  'products_table',
+  {
+    id: serial('id').primaryKey(),
+    user_id: text('user_id').notNull(),
+    photo_url: text('photo_url').notNull(),
+    name: text('name').notNull(),
+    description: text('description').notNull(),
+    created_at: timestamp('created_at').notNull().defaultNow(),
+    price: real('price').notNull(),
+    category: text('category').notNull(),
+    updated_at: timestamp('updated_at').notNull().defaultNow()
+  },
+  (table) => [unique('name_user_idx').on(table.name, table.user_id)]
+);
 
 /* HTS CODES */
 export const htsCodesTable = pgTable('hts_codes', {
@@ -665,9 +680,16 @@ export const otherParametersTable = pgTable('other_parameters', {
   cost_group: text('cost_group').notNull()
 });
 
-// Exports de tipos
-export type Product = typeof productTable.$inferSelect;
-export type NewProduct = typeof productTable.$inferInsert;
+/* PRODUCT VIEW TABLE */
+export type ProductTable = typeof productTable.$inferSelect;
+export type NewProductTable = typeof productTable.$inferInsert;
+
+export type ProductsViewTable = typeof productViewTable.$inferSelect;
+export type NewProductsViewTable = typeof productViewTable.$inferInsert;
+
+// Fran
+export type Product = typeof productsTable.$inferSelect;
+export type NewProduct = typeof productsTable.$inferInsert;
 
 /* PARAMETERS */
 export type HTSCode = typeof htsCodesTable.$inferSelect;
