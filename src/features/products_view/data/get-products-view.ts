@@ -72,6 +72,20 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Consumer Uses
+  if (parsedInput.consumer_use) {
+    const consumer_uses = parsedInput.consumer_use.split(',').filter(Boolean);
+    if (consumer_uses.length > 0) {
+      conditions.push(
+        or(
+          ...consumer_uses.map((v) =>
+            eq(productViewTable.consumer_use, v.trim())
+          )
+        )
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(

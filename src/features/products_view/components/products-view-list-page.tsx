@@ -9,12 +9,11 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
   const page = productsViewSearchParamsCache.get('page');
   const search = productsViewSearchParamsCache.get('name');
   const pageLimit = productsViewSearchParamsCache.get('perPage');
-  const categories = productsViewSearchParamsCache.get('category');
-
   const stock = productsViewSearchParamsCache.get('stock');
   const vendor = productsViewSearchParamsCache.get('vendor');
   const brand_name = productsViewSearchParamsCache.get('brand_name');
   const category = productsViewSearchParamsCache.get('category');
+  const consumer_use = productsViewSearchParamsCache.get('consumer_use');
 
   const sortBy = productsViewSearchParamsCache.get('sortBy');
   const sortDirection = productsViewSearchParamsCache.get('sortDirection');
@@ -23,12 +22,11 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
     page,
     limit: pageLimit,
     ...(search && { search }),
-    ...(categories && { category: categories }),
-
     ...(stock && { stock: stock }),
     ...(vendor && { vendor: vendor }),
     ...(brand_name && { brand_name: brand_name }),
     ...(category && { category: category }),
+    ...(consumer_use && { consumer_use: consumer_use }),
 
     ...(sortBy && { sortBy }),
     ...(sortDirection && { sortDirection })

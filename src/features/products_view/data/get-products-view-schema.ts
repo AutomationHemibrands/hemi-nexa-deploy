@@ -9,6 +9,7 @@ export const getProductsViewSchema = z.object({
   vendor: z.string().optional(),
   brand_name: z.string().optional(),
   category: z.string().optional(),
+  consumer_use: z.string().optional(),
 
   sortBy: z.string().optional(),
   sortDirection: z.enum(['asc', 'desc']).optional(),
