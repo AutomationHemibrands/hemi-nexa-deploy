@@ -1,0 +1,111 @@
+'use server';
+
+import db from '@/db';
+import { productViewTable } from '@/db/schema';
+import {
+  getProductsViewSchema,
+  GetProductsViewSchema
+} from './get-products-view-schema';
+import { ProductsViewTable } from '@/db/schema';
+import { ValidationError } from '@/lib/errors';
+import { eq, like, and, or, asc, desc, SQL, count, inArray } from 'drizzle-orm';
+
+export async function getProductsView(input: GetProductsViewSchema): Promise<{
+  products: ProductsViewTable[];
+  totalCount: number;
+}> {
+  const result = getProductsViewSchema.safeParse(input);
+  if (!result.success) {
+    throw new ValidationError(JSON.stringify(result.error));
+  }
+
+  const parsedInput = result.data;
+  const page = parsedInput.page || 1;
+  const limit = parsedInput.limit || 10;
+  const offset = (page - 1) * limit;
+
+  const conditions = [];
+
+  if (parsedInput.search) {
+    conditions.push(
+      or(
+        /* AÑADIR VALORES REALES */
+        like(productViewTable.hts_code, `\%${parsedInput.search}\%`),
+        like(productViewTable.hemicode, `\%${parsedInput.search}\%`),
+        like(productViewTable.vendor, `\%${parsedInput.search}\%`),
+        like(productViewTable.brand_name, `\%${parsedInput.search}\%`),
+        like(productViewTable.category, `\%${parsedInput.search}\%`)
+      )
+    );
+  }
+
+  if (parsedInput.category) {
+    const categories = parsedInput.category.split(',').filter(Boolean);
+    if (categories.length > 0) {
+      conditions.push(
+        or(
+          ...categories.map((cat) => eq(productViewTable.category, cat.trim()))
+        )
+      );
+    }
+  }
+
+  if (parsedInput.ids && parsedInput.ids.length > 0) {
+    conditions.push(inArray(productViewTable.tech_sku_id, parsedInput.ids));
+  }
+
+  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+  /* AÑADIR TODAS ACÁ */
+  const columnMap: Record<string, any> = {
+    id: productViewTable.tech_sku_id,
+    name: productViewTable.hts_code,
+    description: productViewTable.description
+    // ... (el resto de tus columnas)
+  };
+
+  const orderByClause: SQL[] = [];
+  if (parsedInput.sortBy) {
+    const column = columnMap[parsedInput.sortBy];
+
+    if (column) {
+      const isDesc = parsedInput.sortDirection === 'desc';
+      orderByClause.push(isDesc ? desc(column) : asc(column));
+    }
+  }
+
+  let query;
+  if (parsedInput.columns && parsedInput.columns.length > 0) {
+    const selectColumns: Record<string, any> = {
+      id: productViewTable.tech_sku_id
+    };
+
+    parsedInput.columns.forEach((col) => {
+      if (columnMap[col]) selectColumns[col] = columnMap[col];
+    });
+    query = db.select(selectColumns);
+  } else {
+    query = db.select();
+  }
+
+  const filteredProducts = await query
+    .from(productViewTable)
+    .where(whereClause)
+    .orderBy(
+      ...(orderByClause.length > 0
+        ? orderByClause
+        : [asc(productViewTable.tech_sku_id)])
+    )
+    .limit(limit)
+    .offset(offset);
+
+  const [{ count: totalCount }] = await db
+    .select({ count: count() })
+    .from(productViewTable)
+    .where(whereClause);
+
+  return {
+    products: filteredProducts as ProductsViewTable[],
+    totalCount
+  };
+}

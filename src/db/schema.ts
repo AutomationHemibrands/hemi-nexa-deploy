@@ -2,9 +2,11 @@ import {
   pgTable,
   serial,
   text,
+  varchar,
   real,
   timestamp,
   unique,
+  numeric,
   integer,
   boolean,
   varchar,
@@ -426,7 +428,7 @@ export const inlandParametersTable = pgTable(
 
 /* OCEAN FREIGHT TABLE */
 export const oceanFreightTable = pgTable(
-  'ocean_freight',
+  'ocean_freights_parameters',
   {
     id: serial('id').primaryKey(),
 
@@ -461,7 +463,7 @@ export const oceanFreightTable = pgTable(
 
 /* GROUND FREIGHT TABLE */
 export const groundFreightTable = pgTable(
-  'ground_freight',
+  'ground_freights_parameters',
   {
     id: serial('id').primaryKey(),
 
@@ -548,7 +550,7 @@ export const vendorPortsTable = pgTable(
 
 /* PORT COST TABLE */
 export const portCostTable = pgTable(
-  'port_cost',
+  'port_cost_parameters',
   {
     id: serial('id').primaryKey(),
 
@@ -597,7 +599,7 @@ export const incotermCostGroupTable = pgTable(
 
 /* TARIFF HTS EXCEPTIONS TABLE */
 export const tariffHTSExceptionsTable = pgTable(
-  'hts_exceptions',
+  'tariff_hts_exceptions',
   {
     id: serial('id').primaryKey(),
 
@@ -667,6 +669,7 @@ export const otherParametersTable = pgTable('other_parameters', {
 export type Product = typeof productTable.$inferSelect;
 export type NewProduct = typeof productTable.$inferInsert;
 
+/* PARAMETERS */
 export type HTSCode = typeof htsCodesTable.$inferSelect;
 export type NewHTSCode = typeof htsCodesTable.$inferInsert;
 

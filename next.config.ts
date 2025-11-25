@@ -9,6 +9,11 @@ const baseConfig: NextConfig = {
         protocol: 'https',
         hostname: 'api.slingacademy.com',
         port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: 'storagehemibrands.blob.core.windows.net',
+        port: ''
       }
     ]
   },

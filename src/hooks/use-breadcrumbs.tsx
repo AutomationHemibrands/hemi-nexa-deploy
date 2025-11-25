@@ -18,6 +18,10 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
   '/dashboard/product': [
     { title: 'Dashboard', link: '/dashboard' },
     { title: 'Product', link: '/dashboard/product' }
+  ],
+  '/dashboard/products_view': [
+    { title: 'Dashboard', link: '/dashboard' },
+    { title: 'Products', link: '/dashboard/product' }
   ]
 };
 
