@@ -142,6 +142,16 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Status
+  if (parsedInput.status) {
+    const statuses = parsedInput.status.split(',').filter(Boolean);
+    if (statuses.length > 0) {
+      conditions.push(
+        or(...statuses.map((v) => eq(productViewTable.status, v.trim())))
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(

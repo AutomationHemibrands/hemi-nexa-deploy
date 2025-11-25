@@ -19,6 +19,7 @@ import { getProductCollections } from '../actions/get-product-collections';
 import { getRawMaterials } from '../actions/get-raw-materials';
 import { getSeasons } from '../actions/get-seasons';
 import { getSetCollections } from '../actions/get-set-collections';
+import { getStatuses } from '../actions/get-statuses';
 import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
@@ -106,6 +107,14 @@ export function ProductsViewFilters() {
     })
   );
 
+  const [status, setStatus] = useQueryState(
+    'status',
+    productsViewSearchParams.status.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
   const [page, setPage] = useQueryState(
     'page',
     productsViewSearchParams.page.withOptions({
@@ -152,6 +161,11 @@ export function ProductsViewFilters() {
   const { data: setCollections = [] } = useQuery({
     queryKey: ['setCollections'],
     queryFn: () => getSetCollections()
+  });
+
+  const { data: statuses = [] } = useQuery({
+    queryKey: ['statuses'],
+    queryFn: () => getStatuses()
   });
 
   const vendorOptions = React.useMemo(() => {
@@ -209,6 +223,13 @@ export function ProductsViewFilters() {
       label: sc.label
     }));
   }, [setCollections]);
+
+  const statusOptions = React.useMemo(() => {
+    return statuses.map((s) => ({
+      value: s.id,
+      label: s.label
+    }));
+  }, [statuses]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
@@ -306,6 +327,16 @@ export function ProductsViewFilters() {
     [setSetCollection, page, setPage]
   );
 
+  const handleStatusChange = React.useCallback(
+    (values: string[] | undefined) => {
+      const statusString =
+        values && values.length > 0 ? values.join(',') : null;
+      setStatus(statusString);
+      if (page !== 1) setPage(1);
+    },
+    [setStatus, page, setPage]
+  );
+
   const vendorValues = React.useMemo(() => {
     return vendor ? vendor.split(',') : [];
   }, [vendor]);
@@ -337,6 +368,10 @@ export function ProductsViewFilters() {
   const setCollectionValues = React.useMemo(() => {
     return setCollection ? setCollection.split(',') : [];
   }, [setCollection]);
+
+  const statusValues = React.useMemo(() => {
+    return status ? status.split(',') : [];
+  }, [status]);
 
   const vendorColumn = React.useMemo(() => {
     return {
@@ -402,6 +437,14 @@ export function ProductsViewFilters() {
     };
   }, [setCollectionValues, handleSetCollectionChange]);
 
+  const statusColumn = React.useMemo(() => {
+    return {
+      getFilterValue: () => statusValues,
+      setFilterValue: handleStatusChange,
+      getFacetedUniqueValues: () => new Map()
+    };
+  }, [statusValues, handleStatusChange]);
+
   const handleResetFilters = (): void => {
     setStock(null);
     setVendor(null);
@@ -414,6 +457,7 @@ export function ProductsViewFilters() {
     setRawMaterial(null);
     setSeason(null);
     setSetCollection(null);
+    setStatus(null);
   };
 
   /* const categoryValues = category ? category.split(',') : []; */
@@ -434,7 +478,8 @@ export function ProductsViewFilters() {
     productCollection !== null ||
     rawMaterial !== null ||
     season !== null ||
-    setCollection !== null;
+    setCollection !== null ||
+    status !== null;
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -460,6 +505,13 @@ export function ProductsViewFilters() {
           placeholder='Stock'
           isLoading={false}
           className='h-9 w-40 lg:w-48'
+        />
+
+        <DataTableFacetedFilter
+          column={statusColumn as any}
+          title='Status'
+          options={statusOptions}
+          multiple={true}
         />
 
         <DataTableFacetedFilter

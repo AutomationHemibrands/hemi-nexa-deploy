@@ -4,6 +4,10 @@ export const getProductsViewSchema = z.object({
   page: z.number().optional(),
   limit: z.number().optional(),
   search: z.string().optional(),
+  sortBy: z.string().optional(),
+  sortDirection: z.enum(['asc', 'desc']).optional(),
+  ids: z.array(z.number()).optional(),
+  columns: z.array(z.string()).optional(),
 
   stock: z.union([z.boolean(), z.string()]).optional(),
   vendor: z.string().optional(),
@@ -14,11 +18,7 @@ export const getProductsViewSchema = z.object({
   raw_material: z.string().optional(),
   season: z.string().optional(),
   set_collection: z.string().optional(),
-
-  sortBy: z.string().optional(),
-  sortDirection: z.enum(['asc', 'desc']).optional(),
-  ids: z.array(z.number()).optional(),
-  columns: z.array(z.string()).optional()
+  status: z.string().optional()
 });
 
 export type GetProductsViewSchema = z.infer<typeof getProductsViewSchema>;
