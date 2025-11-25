@@ -11,6 +11,7 @@ export const getProductsViewSchema = z.object({
   category: z.string().optional(),
   consumer_use: z.string().optional(),
   product_collection: z.string().optional(),
+  raw_material: z.string().optional(),
 
   sortBy: z.string().optional(),
   sortDirection: z.enum(['asc', 'desc']).optional(),

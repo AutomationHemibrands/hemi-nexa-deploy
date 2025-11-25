@@ -102,6 +102,20 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Raw Material
+  if (parsedInput.raw_material) {
+    const raw_materials = parsedInput.raw_material.split(',').filter(Boolean);
+    if (raw_materials.length > 0) {
+      conditions.push(
+        or(
+          ...raw_materials.map((v) =>
+            eq(productViewTable.raw_material, v.trim())
+          )
+        )
+      );
+    }
+  }
+
   if (parsedInput.search) {
     conditions.push(
       or(
