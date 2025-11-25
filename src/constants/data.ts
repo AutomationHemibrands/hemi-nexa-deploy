@@ -102,6 +102,14 @@ export const navItems: NavItem[] = [
         shortcut: ['m', 'm']
       }
     ]
+  },
+  {
+    title: 'Product View Table',
+    url: '/dashboard/products_view',
+    icon: 'product',
+    shortcut: ['p', 'p'],
+    isActive: false,
+    items: []
   }
 ];
 

@@ -90,7 +90,7 @@ export function ProductTableActions({
           ) : (
             <MoreHorizontal />
           )}
-          Acciones
+          Actions
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>

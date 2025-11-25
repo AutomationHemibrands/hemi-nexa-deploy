@@ -125,7 +125,7 @@ export function ProductFilters() {
     <div className='flex w-full items-center gap-2'>
       <div className='flex flex-1 flex-wrap items-center gap-2'>
         <Input
-          placeholder='Buscar productos...'
+          placeholder='Search products...'
           value={name || ''}
           onChange={handleNameChange}
           className='h-9 w-40 lg:w-56'
