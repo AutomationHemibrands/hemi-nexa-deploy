@@ -135,11 +135,11 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
       let variant: 'default' | 'secondary' | 'destructive' | 'outline' =
         'secondary';
 
-      if (status === 'Active') {
+      if (status === 'ACTIVE') {
         variant = 'default';
-      } else if (status === 'Pending') {
+      } else if (status === 'PROJECT') {
         variant = 'outline';
-      } else if (status === 'Discontinued' || status === 'Inactive') {
+      } else if (status === 'Discontinued' || status === 'INACTIVE') {
         variant = 'destructive';
       }
 
