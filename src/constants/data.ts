@@ -1,5 +1,9 @@
 import { NavItem } from '@/types';
 
+export const BASE_PREFIX =
+  'https://storagehemibrands.blob.core.windows.net/datalake/techfiles/APP/';
+export const END_OF_TIME = '2100-01-01T00:00:00Z';
+
 // The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [
   {
@@ -11,7 +15,7 @@ export const navItems: NavItem[] = [
     items: []
   },
   {
-    title: 'Product',
+    title: 'Products',
     url: '/dashboard/product',
     icon: 'product',
     shortcut: ['p', 'p'],
@@ -98,25 +102,8 @@ export const navItems: NavItem[] = [
         shortcut: ['m', 'm']
       }
     ]
-  },
-  {
-    title: 'Account',
-    url: '#',
-    icon: 'billing',
-    isActive: true,
-
-    items: [
-      {
-        title: 'Profile',
-        url: '/dashboard/profile',
-        icon: 'userPen',
-        shortcut: ['m', 'm']
-      }
-    ]
   }
 ];
-
-export const END_OF_TIME = '2100-01-01T00:00:00Z';
 
 export interface SaleUser {
   id: number;

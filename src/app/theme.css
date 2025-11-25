@@ -61,11 +61,11 @@ body {
 
 .theme-amber,
 .theme-amber-scaled {
-  --primary: var(--color-amber-600);
+  --primary: var(--color-orange-700);
   --primary-foreground: var(--color-amber-50);
 
   @variant dark {
-    --primary: var(--color-amber-500);
+    --primary: var(--color-orange-700);
     --primary-foreground: var(--color-amber-50);
   }
 }
