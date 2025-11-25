@@ -14,6 +14,7 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
   const stock = productsViewSearchParamsCache.get('stock');
   const vendor = productsViewSearchParamsCache.get('vendor');
   const brand_name = productsViewSearchParamsCache.get('brand_name');
+  const category = productsViewSearchParamsCache.get('category');
 
   const sortBy = productsViewSearchParamsCache.get('sortBy');
   const sortDirection = productsViewSearchParamsCache.get('sortDirection');
@@ -27,6 +28,7 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
     ...(stock && { stock: stock }),
     ...(vendor && { vendor: vendor }),
     ...(brand_name && { brand_name: brand_name }),
+    ...(category && { category: category }),
 
     ...(sortBy && { sortBy }),
     ...(sortDirection && { sortDirection })

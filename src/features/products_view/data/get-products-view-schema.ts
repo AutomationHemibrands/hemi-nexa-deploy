@@ -5,11 +5,10 @@ export const getProductsViewSchema = z.object({
   limit: z.number().optional(),
   search: z.string().optional(),
 
-  category: z.string().optional(),
-
   stock: z.union([z.boolean(), z.string()]).optional(),
   vendor: z.string().optional(),
   brand_name: z.string().optional(),
+  category: z.string().optional(),
 
   sortBy: z.string().optional(),
   sortDirection: z.enum(['asc', 'desc']).optional(),

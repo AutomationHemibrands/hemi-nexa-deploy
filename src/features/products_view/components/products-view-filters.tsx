@@ -13,7 +13,7 @@ import { FilterSelect } from '@/components/ui/filter-select';
 import { productsViewSearchParams } from '@/features/products_view/searchparams';
 import { getVendors } from '../actions/get-vendors';
 import { getBrands } from '../actions/get-brands';
-/* import { CATEGORIES } from '@/features/products/data/constants'; */
+import { getCategories } from '../actions/get-categories';
 import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
@@ -79,6 +79,11 @@ export function ProductsViewFilters() {
     queryFn: () => getBrands()
   });
 
+  const { data: categories = [] } = useQuery({
+    queryKey: ['categories'],
+    queryFn: () => getCategories()
+  });
+
   const vendorOptions = React.useMemo(() => {
     return vendors.map((v) => ({
       value: v.id,
@@ -92,6 +97,13 @@ export function ProductsViewFilters() {
       label: b.label
     }));
   }, [brands]);
+
+  const categoryOptions = React.useMemo(() => {
+    return categories.map((c) => ({
+      value: c.id,
+      label: c.label
+    }));
+  }, [categories]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setName(e.target?.value || null);
@@ -129,6 +141,16 @@ export function ProductsViewFilters() {
     [setBrand, page, setPage]
   );
 
+  const handleCategoryChange = React.useCallback(
+    (values: string[] | undefined) => {
+      const categoryString =
+        values && values.length > 0 ? values.join(',') : null;
+      setCategory(categoryString);
+      if (page !== 1) setPage(1);
+    },
+    [setCategory, page, setPage]
+  );
+
   const vendorValues = React.useMemo(() => {
     return vendor ? vendor.split(',') : [];
   }, [vendor]);
@@ -136,6 +158,10 @@ export function ProductsViewFilters() {
   const brandValues = React.useMemo(() => {
     return brand ? brand.split(',') : [];
   }, [brand]);
+
+  const categoryValues = React.useMemo(() => {
+    return category ? category.split(',') : [];
+  }, [category]);
 
   const vendorColumn = React.useMemo(() => {
     return {
@@ -152,6 +178,14 @@ export function ProductsViewFilters() {
       getFacetedUniqueValues: () => new Map()
     };
   }, [brandValues, handleBrandChange]);
+
+  const categoryColumn = React.useMemo(() => {
+    return {
+      getFilterValue: () => categoryValues,
+      setFilterValue: handleCategoryChange,
+      getFacetedUniqueValues: () => new Map()
+    };
+  }, [categoryValues, handleCategoryChange]);
 
   const handleResetFilters = (): void => {
     setStock(null);
@@ -214,6 +248,13 @@ export function ProductsViewFilters() {
           column={brandColumn as any}
           title='Brand'
           options={brandOptions}
+          multiple={true}
+        />
+
+        <DataTableFacetedFilter
+          column={categoryColumn as any}
+          title='Category'
+          options={categoryOptions}
           multiple={true}
         />
 

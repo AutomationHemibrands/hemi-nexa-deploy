@@ -52,11 +52,22 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Validaciones para categoría Vendor
   if (parsedInput.brand_name) {
     const brands = parsedInput.brand_name.split(',').filter(Boolean);
     if (brands.length > 0) {
       conditions.push(
         or(...brands.map((v) => eq(productViewTable.brand_name, v.trim())))
+      );
+    }
+  }
+
+  // Validaciones para categoría Categories
+  if (parsedInput.category) {
+    const categories = parsedInput.category.split(',').filter(Boolean);
+    if (categories.length > 0) {
+      conditions.push(
+        or(...categories.map((v) => eq(productViewTable.category, v.trim())))
       );
     }
   }
