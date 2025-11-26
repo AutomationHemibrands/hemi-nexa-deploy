@@ -37,12 +37,12 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
 
   const conditions = [];
 
-  // Validaciones para categoría Stock
+  // Stock > 0
   if (parsedInput.stock === true || parsedInput.stock === 'true') {
     conditions.push(gt(productViewTable.inventory_today, 0));
   }
 
-  // Validaciones para categoría Vendor
+  // Vendor
   if (parsedInput.vendor) {
     const vendors = parsedInput.vendor.split(',').filter(Boolean);
     if (vendors.length > 0) {
@@ -52,7 +52,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Vendor
+  // Brand
   if (parsedInput.brand_name) {
     const brands = parsedInput.brand_name.split(',').filter(Boolean);
     if (brands.length > 0) {
@@ -62,7 +62,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Categories
+  // Category
   if (parsedInput.category) {
     const categories = parsedInput.category.split(',').filter(Boolean);
     if (categories.length > 0) {
@@ -72,7 +72,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Consumer Uses
+  // Consumer use
   if (parsedInput.consumer_use) {
     const consumer_uses = parsedInput.consumer_use.split(',').filter(Boolean);
     if (consumer_uses.length > 0) {
@@ -86,7 +86,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Product Collection
+  // Product Collection
   if (parsedInput.product_collection) {
     const product_collections = parsedInput.product_collection
       .split(',')
@@ -102,7 +102,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Raw Material
+  // Raw Material
   if (parsedInput.raw_material) {
     const raw_materials = parsedInput.raw_material.split(',').filter(Boolean);
     if (raw_materials.length > 0) {
@@ -116,7 +116,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Season
+  // Season
   if (parsedInput.season) {
     const seasons = parsedInput.season.split(',').filter(Boolean);
     if (seasons.length > 0) {
@@ -126,7 +126,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Set Collection
+  // Set collection
   if (parsedInput.set_collection) {
     const set_collections = parsedInput.set_collection
       .split(',')
@@ -142,7 +142,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
-  // Validaciones para categoría Status
+  // Status
   if (parsedInput.status) {
     const statuses = parsedInput.status.split(',').filter(Boolean);
     if (statuses.length > 0) {
@@ -152,72 +152,47 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     }
   }
 
+  // Search
   if (parsedInput.search) {
     conditions.push(
       or(
-        /* AÑADIR LOS VALORES REALES por los que se quiera buscar */
-        like(productViewTable.hts_code, `\%${parsedInput.search}\%`),
-        like(productViewTable.hemicode, `\%${parsedInput.search}\%`),
-        like(productViewTable.vendor, `\%${parsedInput.search}\%`),
-        like(productViewTable.brand_name, `\%${parsedInput.search}\%`),
-        like(productViewTable.category, `\%${parsedInput.search}\%`)
+        like(productViewTable.hts_code, `%${parsedInput.search}%`),
+        like(productViewTable.hemicode, `%${parsedInput.search}%`),
+        like(productViewTable.vendor, `%${parsedInput.search}%`),
+        like(productViewTable.brand_name, `%${parsedInput.search}%`),
+        like(productViewTable.category, `%${parsedInput.search}%`)
       )
     );
   }
 
-  if (parsedInput.category) {
-    const categories = parsedInput.category.split(',').filter(Boolean);
-    if (categories.length > 0) {
-      conditions.push(
-        or(
-          ...categories.map((cat) => eq(productViewTable.category, cat.trim()))
-        )
-      );
-    }
-  }
-
+  // IDs seleccionados (excel selección)
   if (parsedInput.ids && parsedInput.ids.length > 0) {
     conditions.push(inArray(productViewTable.tech_sku_id, parsedInput.ids));
   }
 
   const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-  /* AÑADIR TODAS LAS CATEGORIZACIONES ACÁ */
-  const columnMap: Record<string, any> = {
+  // Order By: solo campos válidos
+  const orderByMap: Record<string, any> = {
     id: productViewTable.tech_sku_id,
     name: productViewTable.hts_code,
     description: productViewTable.description,
-
-    stock: productViewTable.inventory_today,
     vendor: productViewTable.vendor,
-    brand_name: productViewTable.brand_name
+    brand_name: productViewTable.brand_name,
+    stock: productViewTable.inventory_today
   };
 
   const orderByClause: SQL[] = [];
-  if (parsedInput.sortBy) {
-    const column = columnMap[parsedInput.sortBy];
-
-    if (column) {
-      const isDesc = parsedInput.sortDirection === 'desc';
-      orderByClause.push(isDesc ? desc(column) : asc(column));
-    }
+  if (parsedInput.sortBy && orderByMap[parsedInput.sortBy]) {
+    const col = orderByMap[parsedInput.sortBy];
+    orderByClause.push(
+      parsedInput.sortDirection === 'desc' ? desc(col) : asc(col)
+    );
   }
 
-  let query;
-  if (parsedInput.columns && parsedInput.columns.length > 0) {
-    const selectColumns: Record<string, any> = {
-      id: productViewTable.tech_sku_id
-    };
-
-    parsedInput.columns.forEach((col) => {
-      if (columnMap[col]) selectColumns[col] = columnMap[col];
-    });
-    query = db.select(selectColumns);
-  } else {
-    query = db.select();
-  }
-
-  const filteredProducts = await query
+  // ✔ FIX: SIEMPRE seleccionar todas las columnas
+  const filteredProducts = await db
+    .select()
     .from(productViewTable)
     .where(whereClause)
     .orderBy(
@@ -228,6 +203,7 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     .limit(limit)
     .offset(offset);
 
+  // Count total
   const [{ count: totalCount }] = await db
     .select({ count: count() })
     .from(productViewTable)

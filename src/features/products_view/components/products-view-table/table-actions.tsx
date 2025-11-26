@@ -29,7 +29,21 @@ export function ProductsViewTableActions({
   totalItems
 }: ProductsViewTableActionsProps) {
   const [searchParams] = useQueryStates(productsViewSearchParams);
-  const { name: search, category, sortBy, sortDirection } = searchParams;
+  const {
+    name: search,
+    category,
+    sortBy,
+    sortDirection,
+    stock,
+    vendor,
+    brand_name,
+    consumer_use,
+    product_collection,
+    raw_material,
+    season,
+    set_collection,
+    status
+  } = searchParams;
 
   const selectedProductsIds = table
     .getFilteredSelectedRowModel()
@@ -72,7 +86,17 @@ export function ProductsViewTableActions({
       search: search || undefined,
       category: category || undefined,
       sortBy: sortBy || undefined,
-      sortDirection: sortDirection || undefined
+      sortDirection: sortDirection || undefined,
+
+      stock: stock || undefined,
+      vendor: vendor || undefined,
+      brand_name: brand_name || undefined,
+      consumer_use: consumer_use || undefined,
+      product_collection: product_collection || undefined,
+      raw_material: raw_material || undefined,
+      season: season || undefined,
+      set_collection: set_collection || undefined,
+      status: status || undefined
     });
   };
 
