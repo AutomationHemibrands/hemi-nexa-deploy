@@ -82,7 +82,7 @@ export default function HTSViewForm({
               className='gap-2'
             >
               <IconEdit className='h-4 w-4' />
-              Editar
+              Edit
             </Button>
           )}
         </div>

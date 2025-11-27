@@ -158,7 +158,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
 
       if (!editable) {
         return (
-          <span className='text-xs text-gray-400 italic'>No editable</span>
+          <span className='text-xs text-gray-400 italic'>Not Editable</span>
         );
       }
 

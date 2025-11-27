@@ -128,7 +128,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
 
       if (!editable) {
         return (
-          <span className='text-xs text-gray-400 italic'>No editable</span>
+          <span className='text-xs text-gray-400 italic'>Not Editable</span>
         );
       }
 

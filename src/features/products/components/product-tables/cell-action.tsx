@@ -60,11 +60,11 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
                 onClick={() => router.push(`/dashboard/product/${data.id}`)}
               >
                 <IconEdit className='h-4 w-4' />
-                <span className='sr-only'>Editar</span>
+                <span className='sr-only'>Edit</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Editar</p>
+              <p>Edit</p>
             </TooltipContent>
           </Tooltip>
 

@@ -30,7 +30,18 @@ import {
   IconUserX,
   IconX,
   IconLayoutKanban,
-  IconBrandGithub
+  IconBrandGithub,
+  IconBarcode,
+  IconTruck,
+  IconShip,
+  IconRoad,
+  IconAnchor,
+  IconReceipt,
+  IconBuilding,
+  IconFileAlert,
+  IconGlobe,
+  IconScale,
+  IconList
 } from '@tabler/icons-react';
 
 export type Icon = React.ComponentType<IconProps>;
@@ -66,5 +77,16 @@ export const Icons = {
   laptop: IconDeviceLaptop,
   github: IconBrandGithub,
   twitter: IconBrandTwitter,
-  check: IconCheck
+  check: IconCheck,
+  barcode: IconBarcode,
+  truck: IconTruck,
+  ship: IconShip,
+  road: IconRoad,
+  anchor: IconAnchor,
+  receipt: IconReceipt,
+  building: IconBuilding,
+  fileWarning: IconFileAlert,
+  globe: IconGlobe,
+  scale: IconScale,
+  list: IconList
 };

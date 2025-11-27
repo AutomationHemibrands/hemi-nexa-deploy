@@ -25,7 +25,7 @@ export default function ParametersPage() {
         <div className='flex items-start justify-between'>
           <Heading
             title='Bussiness Parameters'
-            description='Parameters Management for costs calculation'
+            description='Parameters Management for calculations'
           />
         </div>
 
@@ -61,7 +61,7 @@ export default function ParametersPage() {
                     href={item.url}
                     className='text-primary text-sm hover:underline'
                   >
-                    Ir a {item.title}
+                    Go to {item.title}
                   </Link>
                 </CardFooter>
               </Card>

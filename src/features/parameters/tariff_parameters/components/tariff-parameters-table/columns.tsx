@@ -125,9 +125,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
         new Date(data.end_date).getFullYear() === 2100;
 
       if (!editable) {
-        return (
-          <span className='text-xs text-gray-400 italic'>No editable</span>
-        );
+        return <span className='text-xs text-gray-400 italic'></span>;
       }
 
       return <CellAction data={data} />;

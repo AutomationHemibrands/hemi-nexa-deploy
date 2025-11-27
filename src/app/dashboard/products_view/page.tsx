@@ -38,7 +38,7 @@ export default async function Page(props: pageProps) {
         <Suspense fallback={<div className='h-9' />}>
           <ProductsViewFilters />
         </Suspense>
-
+        <Separator className='my-6' />
         <Suspense key={key} fallback={<ProductListSkeleton />}>
           <ProductsViewListPage />
         </Suspense>

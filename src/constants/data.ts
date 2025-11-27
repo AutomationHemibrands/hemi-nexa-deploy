@@ -43,74 +43,74 @@ export const navItems: NavItem[] = [
       {
         title: 'All Parameters',
         url: '/dashboard/parameters',
-        icon: 'dashboard',
-        shortcut: ['m', 'm']
+        icon: 'settings',
+        shortcut: ['', '']
       },
       {
         title: 'HTS Codes',
         url: '/dashboard/parameters/HTS',
-        icon: 'page',
-        shortcut: ['m', 'm']
+        icon: 'barcode',
+        shortcut: ['', '']
       },
       {
         title: 'Inland Parameters',
         url: '/dashboard/parameters/inland_parameter',
-        icon: 'chevronLeft',
-        shortcut: ['m', 'm']
+        icon: 'truck',
+        shortcut: ['', '']
       },
       {
         title: 'Ocean Freight',
         url: '/dashboard/parameters/ocean_freight',
-        icon: 'moon',
-        shortcut: ['m', 'm']
+        icon: 'ship',
+        shortcut: ['', '']
       },
       {
         title: 'Ground Freight',
         url: '/dashboard/parameters/ground_freight',
-        icon: 'sun',
-        shortcut: ['m', 'm']
+        icon: 'road',
+        shortcut: ['', '']
       },
       {
         title: 'Port Cost',
         url: '/dashboard/parameters/port_cost',
-        icon: 'kanban',
-        shortcut: ['m', 'm']
+        icon: 'anchor',
+        shortcut: ['', '']
       },
       {
         title: 'Tariff Parameters',
         url: '/dashboard/parameters/tariff_parameters',
-        icon: 'warning',
-        shortcut: ['m', 'm']
+        icon: 'receipt',
+        shortcut: ['', '']
       },
       {
         title: 'Vendor Ports',
         url: '/dashboard/parameters/vendor_ports',
-        icon: 'employee',
-        shortcut: ['m', 'm']
+        icon: 'building',
+        shortcut: ['', '']
       },
       {
         title: 'Tariff HTS Exceptions',
         url: '/dashboard/parameters/tariff_hts_exceptions',
-        icon: 'ellipsis',
-        shortcut: ['m', 'm']
+        icon: 'fileWarning',
+        shortcut: ['', '']
       },
       {
         title: 'Incoterm Cost Group ',
         url: '/dashboard/parameters/incoterm_cost_group',
-        icon: 'product',
-        shortcut: ['m', 'm']
+        icon: 'globe',
+        shortcut: ['', '']
       },
       {
         title: 'Duties Commercial Agreements ',
         url: '/dashboard/parameters/duties_commercial_agreements',
-        icon: 'warning',
-        shortcut: ['m', 'm']
+        icon: 'scale',
+        shortcut: ['', '']
       },
       {
         title: 'Other Parameters',
         url: '/dashboard/parameters/other_parameters',
-        icon: 'help',
-        shortcut: ['m', 'm']
+        icon: 'list',
+        shortcut: ['', '']
       }
     ]
   },
