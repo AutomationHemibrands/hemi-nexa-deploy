@@ -88,9 +88,10 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Image' pin />
     ),
-    cell: ({ row }) => {
+    cell: ({ column, row }) => {
       const imagePath = row.getValue<string>('image_path');
       const inProcess = row.original.image_in_process;
+      const isPinned = column.getIsPinned();
 
       if (!imagePath) {
         return (
@@ -106,7 +107,11 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
 
       return (
         <div
-          className={`bg-background flex items-center justify-center px-6 py-1`}
+          className={
+            isPinned
+              ? 'bg-background z-[50] flex items-center justify-center px-6 py-1'
+              : ''
+          }
         >
           <div
             className={`relative h-16 w-16 overflow-hidden rounded-md shadow-sm ${inProcess ? 'border-2 border-yellow-400' : ''} `}

@@ -59,7 +59,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
                 size='icon'
                 className='h-8 w-8'
                 onClick={() =>
-                  router.push(`/dashboard/product/${data.tech_sku_id}`)
+                  router.push(`/dashboard/products_view/${data.tech_sku_id}`)
                 }
               >
                 <IconEdit className='h-4 w-4' />
@@ -70,23 +70,6 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               <p>Edit</p>
             </TooltipContent>
           </Tooltip>
-
-          {/* <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant='ghost'
-                size='icon'
-                className='h-8 w-8'
-                onClick={() => setOpen(true)}
-              >
-                <IconTrash className='h-4 w-4' />
-                <span className='sr-only'>Eliminar</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Eliminar</p>
-            </TooltipContent>
-          </Tooltip> */}
         </div>
       </TooltipProvider>
     </>

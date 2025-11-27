@@ -27,7 +27,7 @@ export const navItems: NavItem[] = [
   },
   {
     title: 'Products',
-    url: '/dashboard/product',
+    url: '/dashboard/products_view',
     icon: 'product',
     shortcut: ['p', 'p'],
     isActive: false,
@@ -113,15 +113,15 @@ export const navItems: NavItem[] = [
         shortcut: ['', '']
       }
     ]
-  },
-  {
-    title: 'Product View Table',
-    url: '/dashboard/products_view',
+  }
+  /*  {
+    title: 'Products',
+    url: '/dashboard/product',
     icon: 'product',
     shortcut: ['p', 'p'],
     isActive: false,
     items: []
-  }
+  }, */
 ];
 
 export interface SaleUser {
