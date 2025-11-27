@@ -35,7 +35,7 @@ const dateToString = (dateValue: Date | string | null): string => {
 };
 
 const boolToText = (boolValue: boolean | null): string => {
-  if (boolValue === true) return 'Sí';
+  if (boolValue === true) return 'Yes';
   if (boolValue === false) return 'No';
   return '';
 };
