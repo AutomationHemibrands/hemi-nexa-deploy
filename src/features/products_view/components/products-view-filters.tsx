@@ -11,15 +11,15 @@ import { useDebouncedQueryState } from '@/hooks/use-debounced-query-state';
 import { useQuery } from '@tanstack/react-query';
 import { FilterSelect } from '@/components/ui/filter-select';
 import { productsViewSearchParams } from '@/features/products_view/searchparams';
-import { getVendors } from '../data/get-vendors';
-import { getBrands } from '../data/get-brands';
-import { getCategories } from '../data/get-categories';
-import { getConsumerUses } from '../data/get-consumer-uses';
-import { getProductCollections } from '../data/get-product-collections';
-import { getRawMaterials } from '../data/get-raw-materials';
-import { getSeasons } from '../data/get-seasons';
-import { getSetCollections } from '../data/get-set-collections';
-import { getStatuses } from '../data/get-statuses';
+import { getVendors } from '../data/categories/get-vendors';
+import { getBrands } from '../data/categories/get-brands';
+import { getCategories } from '../data/categories/get-categories';
+import { getConsumerUses } from '../data/categories/get-consumer-uses';
+import { getProductCollections } from '../data/categories/get-product-collections';
+import { getRawMaterials } from '../data/categories/get-raw-materials';
+import { getSeasons } from '../data/categories/get-seasons';
+import { getSetCollections } from '../data/categories/get-set-collections';
+import { getStatuses } from '../data/categories/get-statuses';
 import { STOCK_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
