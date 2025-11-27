@@ -9,7 +9,7 @@ export const columns: ColumnDef<VendorPort>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<VendorPort, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<VendorPort['id']>()}</div>
   },
@@ -17,7 +17,7 @@ export const columns: ColumnDef<VendorPort>[] = [
     id: 'vendor',
     accessorKey: 'vendor',
     header: ({ column }: { column: Column<VendorPort, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Vendor' />
+      <DataTableColumnHeader column={column} title='Vendor' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<VendorPort['vendor']>()}</div>
   },
@@ -25,7 +25,7 @@ export const columns: ColumnDef<VendorPort>[] = [
     id: 'country',
     accessorKey: 'country',
     header: ({ column }: { column: Column<VendorPort, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Country' />
+      <DataTableColumnHeader column={column} title='Country' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<VendorPort['country']>()}</div>
   },
@@ -33,7 +33,7 @@ export const columns: ColumnDef<VendorPort>[] = [
     id: 'port',
     accessorKey: 'port',
     header: ({ column }: { column: Column<VendorPort, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Port' />
+      <DataTableColumnHeader column={column} title='Port' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<VendorPort['port']>()}</div>
   },
@@ -41,7 +41,7 @@ export const columns: ColumnDef<VendorPort>[] = [
     id: 'main_port',
     accessorKey: 'main_port',
     header: ({ column }: { column: Column<VendorPort, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Main Port' />
+      <DataTableColumnHeader column={column} title='Main Port' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue<VendorPort['main_port']>();

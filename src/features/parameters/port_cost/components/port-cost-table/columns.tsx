@@ -10,7 +10,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<PortCost, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<PortCost['id']>()}</div>
   },
@@ -19,7 +19,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'logistic_cost',
     accessorKey: 'logistic_cost',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Logistic Cost' />
+      <DataTableColumnHeader column={column} title='Logistic Cost' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<PortCost['logistic_cost']>()}</div>
   },
@@ -28,7 +28,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => {
       const v = cell.getValue<PortCost['value']>();
@@ -40,7 +40,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<PortCost['cost_group']>()}</div>
   },
@@ -49,7 +49,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue<PortCost['start_date']>();
@@ -62,7 +62,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<PortCost['end_date']>();
@@ -85,7 +85,7 @@ export const columns: ColumnDef<PortCost>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<PortCost['user']>()}</div>
   },

@@ -10,7 +10,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<TariffParameters['id']>()}</div>
   },
@@ -18,7 +18,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'origin_country',
     accessorKey: 'origin_country',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Origin Country' />
+      <DataTableColumnHeader column={column} title='Origin Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffParameters['origin_country']>() ?? '—'}</div>
@@ -28,7 +28,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'destination_country',
     accessorKey: 'destination_country',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Destination Country' />
+      <DataTableColumnHeader column={column} title='Destination Country' pin />
     ),
     cell: ({ cell }) => (
       <div>
@@ -40,7 +40,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => {
       const v = cell.getValue<TariffParameters['value']>();
@@ -51,7 +51,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffParameters['cost_group']>() ?? '—'}</div>
@@ -61,7 +61,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'duty_dependent',
     accessorKey: 'duty_dependent',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Duty Dependent' />
+      <DataTableColumnHeader column={column} title='Duty Dependent' pin />
     ),
     cell: ({ cell }) => {
       const v = cell.getValue<TariffParameters['duty_dependent']>();
@@ -73,7 +73,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<TariffParameters['start_date']>();
@@ -85,7 +85,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<TariffParameters['end_date']>();
@@ -106,7 +106,7 @@ export const columns: ColumnDef<TariffParameters>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }: { column: Column<TariffParameters, unknown> }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffParameters['user']>() ?? '—'}</div>

@@ -10,7 +10,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['id']>()}</div>
   },
@@ -18,7 +18,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'inland_type',
     accessorKey: 'inland_type',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Inland Type' />
+      <DataTableColumnHeader column={column} title='Inland Type' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<InlandParameter['inland_type']>()}</div>
@@ -28,7 +28,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'port',
     accessorKey: 'port',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Port' />
+      <DataTableColumnHeader column={column} title='Port' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['port']>()}</div>
   },
@@ -36,7 +36,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'country',
     accessorKey: 'country',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Country' />
+      <DataTableColumnHeader column={column} title='Country' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['country']>()}</div>
   },
@@ -44,7 +44,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue<InlandParameter['start_date']>();
@@ -55,7 +55,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<InlandParameter['end_date']>();
@@ -80,7 +80,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'zip_code',
     accessorKey: 'zip_code',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Zip Code' />
+      <DataTableColumnHeader column={column} title='Zip Code' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<InlandParameter['zip_code']>()}</div>
@@ -90,7 +90,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<InlandParameter['value']>()?.toLocaleString()}</div>
@@ -100,7 +100,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<InlandParameter['cost_group']>()}</div>
@@ -110,7 +110,7 @@ export const columns: ColumnDef<InlandParameter>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }: { column: Column<InlandParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<InlandParameter['user']>()}</div>
   },

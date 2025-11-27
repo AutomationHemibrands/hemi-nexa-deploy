@@ -9,7 +9,7 @@ export const columns: ColumnDef<IncotermCostGroup>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<IncotermCostGroup, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<IncotermCostGroup['id']>()}</div>
   },
@@ -17,7 +17,7 @@ export const columns: ColumnDef<IncotermCostGroup>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }: { column: Column<IncotermCostGroup, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<IncotermCostGroup['cost_group']>()}</div>
@@ -27,7 +27,7 @@ export const columns: ColumnDef<IncotermCostGroup>[] = [
     id: 'vendor',
     accessorKey: 'vendor',
     header: ({ column }: { column: Column<IncotermCostGroup, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Vendor' />
+      <DataTableColumnHeader column={column} title='Vendor' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<IncotermCostGroup['vendor']>()}</div>
@@ -37,7 +37,7 @@ export const columns: ColumnDef<IncotermCostGroup>[] = [
     id: 'country',
     accessorKey: 'country',
     header: ({ column }: { column: Column<IncotermCostGroup, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Country' />
+      <DataTableColumnHeader column={column} title='Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<IncotermCostGroup['country']>()}</div>
@@ -47,7 +47,7 @@ export const columns: ColumnDef<IncotermCostGroup>[] = [
     id: 'incoterm',
     accessorKey: 'incoterm',
     header: ({ column }: { column: Column<IncotermCostGroup, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Incoterm' />
+      <DataTableColumnHeader column={column} title='Incoterm' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<IncotermCostGroup['incoterm']>()}</div>

@@ -9,7 +9,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'hts_code',
     accessorKey: 'hts_code',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='HTS Code' />
+      <DataTableColumnHeader column={column} title='HTS Code' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['hts_code']>()}</div>
   },
@@ -17,14 +17,14 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'hts_category',
     accessorKey: 'hts_category',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='HTS Category' />
+      <DataTableColumnHeader column={column} title='HTS Category' pin />
     )
   },
   {
     id: 'min_value',
     accessorKey: 'min_value',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Minimum Value' />
+      <DataTableColumnHeader column={column} title='Minimum Value' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['min_value']>()}</div>
   },
@@ -32,7 +32,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'max_value',
     accessorKey: 'max_value',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Maximum Value' />
+      <DataTableColumnHeader column={column} title='Maximum Value' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['max_value']>()}</div>
   },
@@ -40,7 +40,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'type',
     accessorKey: 'type',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Type' />
+      <DataTableColumnHeader column={column} title='Type' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['type']>()}</div>
   },
@@ -48,7 +48,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'duty',
     accessorKey: 'duty',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Duty' />
+      <DataTableColumnHeader column={column} title='Duty' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['duty']>()}</div>
   },
@@ -56,7 +56,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['cost_group']>()}</div>
   },
@@ -64,7 +64,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'hts_product_subtype',
     accessorKey: 'hts_product_subtype',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='HTS Product Subtype' />
+      <DataTableColumnHeader column={column} title='HTS Product Subtype' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<HTSCode['hts_product_subtype']>()}</div>
@@ -74,7 +74,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'fixed_duty_per_piece',
     accessorKey: 'fixed_duty_per_piece',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Fixed Duty Per Piece' />
+      <DataTableColumnHeader column={column} title='Fixed Duty Per Piece' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<HTSCode['fixed_duty_per_piece']>()}</div>
@@ -84,7 +84,7 @@ export const columns: ColumnDef<HTSCode>[] = [
     id: 'notes',
     accessorKey: 'notes',
     header: ({ column }: { column: Column<HTSCode, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Notes' />
+      <DataTableColumnHeader column={column} title='Notes' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<HTSCode['notes']>()}</div>
   },

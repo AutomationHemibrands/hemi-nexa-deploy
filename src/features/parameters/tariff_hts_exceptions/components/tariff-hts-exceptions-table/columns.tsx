@@ -13,7 +13,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
       column
     }: {
       column: Column<TariffHTSExceptionsTable, unknown>;
-    }) => <DataTableColumnHeader column={column} title='ID' />,
+    }) => <DataTableColumnHeader column={column} title='ID' pin />,
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffHTSExceptionsTable['id']>()}</div>
     )
@@ -22,7 +22,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'hts_code',
     accessorKey: 'hts_code',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='HTS Code' />
+      <DataTableColumnHeader column={column} title='HTS Code' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffHTSExceptionsTable['hts_code']>() ?? '—'}</div>
@@ -32,7 +32,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'origin_country',
     accessorKey: 'origin_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Origin Country' />
+      <DataTableColumnHeader column={column} title='Origin Country' pin />
     ),
     cell: ({ cell }) => (
       <div>
@@ -44,7 +44,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'destination_country',
     accessorKey: 'destination_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Destination Country' />
+      <DataTableColumnHeader column={column} title='Destination Country' pin />
     ),
     cell: ({ cell }) => (
       <div>
@@ -57,7 +57,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'special_tariff_value',
     accessorKey: 'special_tariff_value',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Special Tariff Value' />
+      <DataTableColumnHeader column={column} title='Special Tariff Value' pin />
     ),
     cell: ({ cell }) => {
       const v =
@@ -69,7 +69,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>
@@ -81,7 +81,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<TariffHTSExceptionsTable['start_date']>();
@@ -93,7 +93,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<TariffHTSExceptionsTable['end_date']>();
@@ -114,7 +114,7 @@ export const columns: ColumnDef<TariffHTSExceptionsTable>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<TariffHTSExceptionsTable['user']>() ?? '—'}</div>

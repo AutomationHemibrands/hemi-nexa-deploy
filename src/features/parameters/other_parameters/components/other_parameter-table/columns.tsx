@@ -9,7 +9,7 @@ export const columns: ColumnDef<OtherParameter>[] = [
     id: 'parameter',
     accessorKey: 'parameter',
     header: ({ column }: { column: Column<OtherParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Parameter' />
+      <DataTableColumnHeader column={column} title='Parameter' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OtherParameter['parameter']>()}</div>
@@ -19,7 +19,7 @@ export const columns: ColumnDef<OtherParameter>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }: { column: Column<OtherParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OtherParameter['value']>()}</div>
   },
@@ -27,7 +27,7 @@ export const columns: ColumnDef<OtherParameter>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }: { column: Column<OtherParameter, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OtherParameter['cost_group']>()}</div>

@@ -58,7 +58,7 @@ export const columns: ColumnDef<Product>[] = [
     id: 'name',
     accessorKey: 'name',
     header: ({ column }: { column: Column<Product, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title='Name' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<Product['name']>()}</div>
   },
@@ -66,7 +66,7 @@ export const columns: ColumnDef<Product>[] = [
     id: 'category',
     accessorKey: 'category',
     header: ({ column }: { column: Column<Product, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Category' />
+      <DataTableColumnHeader column={column} title='Category' pin />
     ),
     cell: ({ cell }) => {
       const status = cell.getValue<Product['category']>();

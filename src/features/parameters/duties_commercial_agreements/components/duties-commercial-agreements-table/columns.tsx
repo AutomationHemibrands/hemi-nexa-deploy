@@ -14,7 +14,7 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
       column
     }: {
       column: Column<DutiesCommercialAgreements, unknown>;
-    }) => <DataTableColumnHeader column={column} title='ID' />
+    }) => <DataTableColumnHeader column={column} title='ID' pin />
   },
   {
     id: 'origin_country',
@@ -23,7 +23,7 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
       column
     }: {
       column: Column<DutiesCommercialAgreements, unknown>;
-    }) => <DataTableColumnHeader column={column} title='Origin Country' />,
+    }) => <DataTableColumnHeader column={column} title='Origin Country' pin />,
     cell: ({ cell }) => <span>{cell.getValue() as String}</span>
   },
   {
@@ -33,7 +33,9 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
       column
     }: {
       column: Column<DutiesCommercialAgreements, unknown>;
-    }) => <DataTableColumnHeader column={column} title='Destination Country' />,
+    }) => (
+      <DataTableColumnHeader column={column} title='Destination Country' pin />
+    ),
     cell: ({ cell }) => <span>{cell.getValue() as String}</span>
   },
 
@@ -44,14 +46,14 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
       column
     }: {
       column: Column<DutiesCommercialAgreements, unknown>;
-    }) => <DataTableColumnHeader column={column} title='Raw Material' />,
+    }) => <DataTableColumnHeader column={column} title='Raw Material' pin />,
     cell: ({ cell }) => <span>{cell.getValue() as String}</span>
   },
   {
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue() as string | null;
@@ -64,7 +66,7 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const date = cell.getValue() as string | null;
@@ -76,7 +78,7 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<DutiesCommercialAgreements['end_date']>();
@@ -101,7 +103,7 @@ export const columns: ColumnDef<DutiesCommercialAgreements>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue() as string | null;

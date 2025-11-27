@@ -10,7 +10,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<OceanFreight, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OceanFreight['id']>()}</div>
   },
@@ -18,7 +18,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'origin_port',
     accessorKey: 'origin_port',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Origin Port' />
+      <DataTableColumnHeader column={column} title='Origin Port' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OceanFreight['origin_port']>()}</div>
@@ -28,7 +28,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'origin_country',
     accessorKey: 'origin_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Origin Country' />
+      <DataTableColumnHeader column={column} title='Origin Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OceanFreight['origin_country']>()}</div>
@@ -38,7 +38,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'destination_port',
     accessorKey: 'destination_port',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Destination Port' />
+      <DataTableColumnHeader column={column} title='Destination Port' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OceanFreight['destination_port']>()}</div>
@@ -48,7 +48,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'destination_country',
     accessorKey: 'destination_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Destination Country' />
+      <DataTableColumnHeader column={column} title='Destination Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OceanFreight['destination_country']>()}</div>
@@ -58,7 +58,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'container_type',
     accessorKey: 'container_type',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Container Type' />
+      <DataTableColumnHeader column={column} title='Container Type' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<OceanFreight['container_type']>()}</div>
@@ -68,7 +68,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => {
       const v = cell.getValue<OceanFreight['value']>();
@@ -79,7 +79,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OceanFreight['cost_group']>()}</div>
   },
@@ -87,7 +87,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue<OceanFreight['start_date']>();
@@ -99,7 +99,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<OceanFreight['end_date']>();
@@ -121,7 +121,7 @@ export const columns: ColumnDef<OceanFreight>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OceanFreight['user']>()}</div>
   },

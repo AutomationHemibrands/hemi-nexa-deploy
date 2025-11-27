@@ -10,7 +10,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'id',
     accessorKey: 'id',
     header: ({ column }: { column: Column<GroundFreight, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<GroundFreight['id']>()}</div>
   },
@@ -18,7 +18,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'vendor',
     accessorKey: 'vendor',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Vendor' />
+      <DataTableColumnHeader column={column} title='Vendor' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<GroundFreight['vendor']>()}</div>
   },
@@ -26,7 +26,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'factory_name',
     accessorKey: 'factory_name',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Factory Name' />
+      <DataTableColumnHeader column={column} title='Factory Name' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['factory_name']>()}</div>
@@ -36,7 +36,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'origin_country',
     accessorKey: 'origin_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Origin Country' />
+      <DataTableColumnHeader column={column} title='Origin Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['origin_country']>()}</div>
@@ -46,7 +46,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'destination_country',
     accessorKey: 'destination_country',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Destination Country' />
+      <DataTableColumnHeader column={column} title='Destination Country' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['destination_country']>()}</div>
@@ -56,7 +56,11 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'destination_warehouse',
     accessorKey: 'destination_warehouse',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Destination Warehouse' />
+      <DataTableColumnHeader
+        column={column}
+        title='Destination Warehouse'
+        pin
+      />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['destination_warehouse']>()}</div>
@@ -66,7 +70,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'container_type',
     accessorKey: 'container_type',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Container Type' />
+      <DataTableColumnHeader column={column} title='Container Type' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['container_type']>()}</div>
@@ -76,7 +80,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'cost_detail',
     accessorKey: 'cost_detail',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Detail' />
+      <DataTableColumnHeader column={column} title='Cost Detail' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['cost_detail']>()}</div>
@@ -86,7 +90,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'value',
     accessorKey: 'value',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title='Value' pin />
     ),
     cell: ({ cell }) => {
       const val = cell.getValue<GroundFreight['value']>();
@@ -97,7 +101,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'start_date',
     accessorKey: 'start_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Start Date' />
+      <DataTableColumnHeader column={column} title='Start Date' pin />
     ),
     cell: ({ cell }) => {
       const value = cell.getValue<GroundFreight['start_date']>();
@@ -109,7 +113,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'end_date',
     accessorKey: 'end_date',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='End Date' />
+      <DataTableColumnHeader column={column} title='End Date' pin />
     ),
     cell: ({ cell }) => {
       const raw = cell.getValue<GroundFreight['end_date']>();
@@ -130,7 +134,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'cost_group',
     accessorKey: 'cost_group',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Cost Group' />
+      <DataTableColumnHeader column={column} title='Cost Group' pin />
     ),
     cell: ({ cell }) => (
       <div>{cell.getValue<GroundFreight['cost_group']>()}</div>
@@ -140,7 +144,7 @@ export const columns: ColumnDef<GroundFreight>[] = [
     id: 'user',
     accessorKey: 'user',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User' />
+      <DataTableColumnHeader column={column} title='User' pin />
     ),
     cell: ({ cell }) => <div>{cell.getValue<GroundFreight['user']>()}</div>
   },
