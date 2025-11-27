@@ -49,7 +49,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           className='cursor-pointer'
-          aria-label='Seleccionar todos'
+          aria-label='Select All'
         />
       </div>
     ),
@@ -59,7 +59,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
           className='cursor-pointer'
-          aria-label='Seleccionar fila'
+          aria-label='Select Row'
         />
       </div>
     ),
@@ -70,11 +70,13 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   },
 
   /// === Caracteristicas del Producto === ///
+
+  // ID de ambas tablas para cada producto
   {
     id: 'tech_sku_id',
     accessorKey: 'tech_sku_id',
     header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='ID' />
+      <DataTableColumnHeader column={column} title='ID' pin={false} />
     ),
     enableHiding: false,
     size: 60
@@ -83,14 +85,18 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   // IMAGEN
   {
     accessorKey: 'image_path',
-    header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Image' />
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title='Image' pin />
     ),
     cell: ({ row }) => {
       const imagePath = row.getValue<string>('image_path');
+      const inProcess = row.original.image_in_process;
+
       if (!imagePath) {
         return (
-          <div className='flex h-16 items-center justify-center text-xs text-gray-400'>
+          <div
+            className={`bg-background flex h-16 items-center justify-center text-xs text-gray-400`}
+          >
             No Image
           </div>
         );
@@ -99,16 +105,18 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
       const fullImageUrl = `${BASE_PREFIX}${imagePath}`;
 
       return (
-        <div className='flex items-center justify-center py-1'>
-          <div className='relative h-16 w-16 overflow-hidden rounded-md shadow-sm'>
+        <div
+          className={`bg-background flex items-center justify-center px-6 py-1`}
+        >
+          <div
+            className={`relative h-16 w-16 overflow-hidden rounded-md shadow-sm ${inProcess ? 'border-2 border-yellow-400' : ''} `}
+          >
             <Image
               src={fullImageUrl}
               alt={`Product Image: ${imagePath}`}
               fill
               sizes='64px'
-              priority={false}
               className='object-contain transition-all duration-300 hover:scale-105'
-              unoptimized={false}
             />
           </div>
         </div>
@@ -119,16 +127,25 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   },
   {
     accessorKey: 'hemicode',
-    header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Hemicode' />
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title='Hemicode' pin />
     ),
-    enableHiding: false,
-    size: 100
+    cell: ({ column, row }) => {
+      const isPinned = column.getIsPinned();
+
+      return (
+        <div className={isPinned ? 'bg-background z-[50] p-4' : ''}>
+          {row.getValue('hemicode')}
+        </div>
+      );
+    },
+    size: 100,
+    enableHiding: false
   },
   {
     accessorKey: 'status',
     header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Status' />
+      <DataTableColumnHeader column={column} title='Status' pin={false} />
     ),
     cell: ({ cell }) => {
       const status = cell.getValue<ProductsViewTable['status']>();
@@ -218,7 +235,23 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   },
   {
     accessorKey: 'description',
-    header: 'Description'
+    header: ({ column }) => (
+      <DataTableColumnHeader
+        column={column}
+        title='Description'
+        pin
+        className={column.getIsPinned() ? 'bg-muted z-[60]' : ''}
+      />
+    ),
+    cell: ({ column, row }) => {
+      const isPinned = column.getIsPinned();
+
+      return (
+        <div className={isPinned ? 'bg-background z-[50] p-4' : ''}>
+          {row.getValue('description')}
+        </div>
+      );
+    }
   },
   {
     accessorKey: 'short_description',
@@ -811,7 +844,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   {
     accessorKey: 'hts_code',
     header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
-      <DataTableColumnHeader column={column} title='HTS Code' />
+      <DataTableColumnHeader column={column} title='HTS Code' pin />
     ),
     size: 120
   },

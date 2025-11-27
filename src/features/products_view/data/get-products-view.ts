@@ -156,11 +156,16 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   if (parsedInput.search) {
     conditions.push(
       or(
-        like(productViewTable.hts_code, `%${parsedInput.search}%`),
-        like(productViewTable.hemicode, `%${parsedInput.search}%`),
-        like(productViewTable.vendor, `%${parsedInput.search}%`),
-        like(productViewTable.brand_name, `%${parsedInput.search}%`),
-        like(productViewTable.category, `%${parsedInput.search}%`)
+        like(productViewTable.hts_code, `\%${parsedInput.search}\%`),
+        like(productViewTable.hemicode, `\%${parsedInput.search}\%`),
+
+        like(productViewTable.vendor, `\%${parsedInput.search}\%`),
+        like(productViewTable.brand_name, `\%${parsedInput.search}\%`),
+        like(productViewTable.category, `\%${parsedInput.search}\%`),
+
+        like(productViewTable.factory_mold, `\%${parsedInput.search}\%`),
+        like(productViewTable.factory_name, `\%${parsedInput.search}\%`),
+        like(productViewTable.factory_code, `\%${parsedInput.search}\%`)
       )
     );
   }
