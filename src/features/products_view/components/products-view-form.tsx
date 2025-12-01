@@ -10,7 +10,7 @@ import { ProductTable } from '@/db/schema';
 import { resolveActionResult } from '@/lib/actions/client';
 import { useRouter } from 'next/navigation';
 import { SubmitHandler } from 'react-hook-form';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useZodForm } from '@/hooks/use-zod-form';
 import { useState } from 'react';
@@ -21,6 +21,11 @@ import {
   updateProductSchema
 } from '../actions/update-product-schema';
 import { updateProduct } from '../actions/update-product';
+import { ProductImageGallery } from '@/features/products_view/components/products-image-gallery';
+import {
+  getProductImagesBySkuId,
+  FullImageUrl
+} from '../data/get-product-image-by-id';
 
 type Props = {
   initialData: ProductTable;
@@ -98,6 +103,16 @@ export default function ProductViewForm({
 }: Props) {
   const [isEditMode, setIsEditMode] = useState(false);
 
+  const { data: imageUrls, isLoading: isImagesLoading } = useQuery<
+    FullImageUrl[]
+  >({
+    queryKey: ['productImages', initialData.tech_sku_id],
+    queryFn: () =>
+      getProductImagesBySkuId({ tech_sku_id: initialData.tech_sku_id }),
+    staleTime: Infinity,
+    enabled: initialData.tech_sku_id > 0
+  });
+
   const form = useZodForm({
     schema: updateProductSchema,
     mode: 'all',
@@ -145,13 +160,20 @@ export default function ProductViewForm({
       </CardHeader>
 
       <CardContent>
+        {/* GALERÍA DE IMÁGENES DEL PRODUCTO */}
+        <ProductImageGallery
+          imageUrls={imageUrls}
+          isLoading={isImagesLoading}
+        />
+        <Separator className='mt-6 mb-8' />
+
         {isEditMode ? (
           <Form
             form={form}
             onSubmit={form.handleSubmit(onSubmit)}
             className='space-y-6'
           >
-            {/* ---------------- General ---------------- */}
+            {/* ---------------- General (Edit Mode) ---------------- */}
             <Section title='General'>
               <Grid>
                 <FormInput
@@ -227,8 +249,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Categories ---------------- */}
             <Section title='Categories'>
               <Grid>
                 <FormInput
@@ -275,8 +295,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Colors ---------------- */}
             <Section title='Colors'>
               <Grid>
                 <FormInput
@@ -302,8 +320,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Materials & Process ---------------- */}
             <Section title='Materials & Processes'>
               <Grid>
                 <FormInput
@@ -331,8 +347,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Product Dimensions ---------------- */}
             <Section title='Product Dimensions'>
               <Grid>
                 <FormInput
@@ -368,8 +382,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Packaging Dimensions ---------------- */}
             <Section title='Packaging Dimensions'>
               <Grid>
                 <FormInput
@@ -417,8 +429,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Logistics ---------------- */}
             <Section title='Logistics'>
               <Grid>
                 <FormInput
@@ -478,8 +488,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Pricing ---------------- */}
             <Section title='Pricing'>
               <Grid>
                 <FormInput
@@ -532,8 +540,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Packaging / Polybag / Set ---------------- */}
             <Section title='Packaging / Polybag / Set'>
               <Grid>
                 <FormInput
@@ -605,8 +611,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Other / Confirmed Cartons ---------------- */}
             <Section title='Other / Confirmed Cartons'>
               <Grid>
                 <FormInput
@@ -654,8 +658,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
-            {/* ---------------- Notes & Flags ---------------- */}
             <Section title='Notes & Flags'>
               <Grid>
                 <FormInput
@@ -719,12 +721,7 @@ export default function ProductViewForm({
         ) : (
           // ---------- READONLY VIEW ----------
           <div className='space-y-8'>
-            {/* Gallery placeholder */}
-            {/* <div>
-              <label className="mb-2 block text-sm font-medium">Gallery</label>
-              <div className="grid grid-cols-3 gap-2">(Implement later)</div>
-            </div> */}
-
+            {/* ---------------- General (Read Mode) ---------------- */}
             <Section title='General'>
               <Grid>
                 <ReadField label='Hemicode' value={initialData.hemicode} />
@@ -764,7 +761,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Categories'>
               <Grid>
                 <ReadField
@@ -796,7 +792,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Colors'>
               <Grid>
                 <ReadField
@@ -815,7 +810,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Materials & Processes'>
               <Grid>
                 <ReadField
@@ -832,7 +826,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Product Dimensions'>
               <Grid>
                 <ReadField
@@ -858,7 +851,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Packaging Dimensions'>
               <Grid>
                 <ReadField
@@ -881,7 +873,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Logistics'>
               <Grid>
                 <ReadField
@@ -913,7 +904,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Pricing'>
               <Grid>
                 <ReadField label='FOB' value={initialData.fob} />
@@ -930,7 +920,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Packaging & Sets'>
               <Grid>
                 <ReadField
@@ -980,7 +969,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Other / Confirmed Cartons'>
               <Grid>
                 <ReadField
@@ -1010,7 +998,6 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-
             <Section title='Notes & Flags'>
               <Grid>
                 <ReadField label='Project ID' value={initialData.project_id} />
