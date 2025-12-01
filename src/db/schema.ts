@@ -8,7 +8,10 @@ import {
   unique,
   numeric,
   integer,
-  boolean
+  boolean,
+  doublePrecision,
+  primaryKey,
+  index
 } from 'drizzle-orm/pg-core';
 
 /* PRODUCT VIEW TABLE */
@@ -377,22 +380,49 @@ export const productTable = pgTable('product', {
   )
 });
 
-/* PRODUCTS - FRAN */
-export const productsTable = pgTable(
-  'products_table',
+/* PRODUCT HISTORIC COSTS */
+export const productHistoricCostsTable = pgTable(
+  'product_historic_costs',
   {
-    id: serial('id').primaryKey(),
-    user_id: text('user_id').notNull(),
-    photo_url: text('photo_url').notNull(),
-    name: text('name').notNull(),
-    description: text('description').notNull(),
-    created_at: timestamp('created_at').notNull().defaultNow(),
-    price: real('price').notNull(),
-    category: text('category').notNull(),
-    updated_at: timestamp('updated_at').notNull().defaultNow()
+    tech_sku_id: integer('tech_sku_id')
+      .notNull()
+      .references(() => productTable.tech_sku_id),
+
+    start_date: timestamp('start_date', { withTimezone: false }).notNull(),
+    end_date: timestamp('end_date', { withTimezone: false }).notNull(),
+
+    cost: doublePrecision('cost').notNull(),
+    cost_update_commentary: varchar('cost_update_commentary', {
+      length: 200
+    }).notNull(),
+    import_incoterm: varchar('import_incoterm', { length: 10 }).notNull()
   },
-  (table) => [unique('name_user_idx').on(table.name, table.user_id)]
+  (table) => [
+    primaryKey({
+      columns: [
+        table.tech_sku_id,
+        table.start_date,
+        table.end_date,
+        table.import_incoterm
+      ]
+    })
+  ]
 );
+
+/* PICTURES FOR TECH_SKU_ID */
+export const productPicturesTable = pgTable(
+  'product_pictures',
+  {
+    tech_sku_id: integer('tech_sku_id'),
+    image_path: varchar('image_path', { length: 255 })
+  },
+  (table) => [index('product_pictures_tech_sku_id').on(table.tech_sku_id)]
+);
+
+/* 
+=====================================================================================================================
+=====================================================================================================================
+*/
 
 /* HTS CODES */
 export const htsCodesTable = pgTable('hts_codes', {
@@ -687,10 +717,6 @@ export type NewProductTable = typeof productTable.$inferInsert;
 export type ProductsViewTable = typeof productViewTable.$inferSelect;
 export type NewProductsViewTable = typeof productViewTable.$inferInsert;
 
-// Fran
-export type Product = typeof productsTable.$inferSelect;
-export type NewProduct = typeof productsTable.$inferInsert;
-
 /* PARAMETERS */
 export type HTSCode = typeof htsCodesTable.$inferSelect;
 export type NewHTSCode = typeof htsCodesTable.$inferInsert;
@@ -728,3 +754,22 @@ export type NewDutiesCommercialAgreements =
 
 export type OtherParameter = typeof otherParametersTable.$inferSelect;
 export type NewOtherParameter = typeof otherParametersTable.$inferInsert;
+
+/* PRODUCTS - FRAN */
+export const productsTable = pgTable(
+  'products_table',
+  {
+    id: serial('id').primaryKey(),
+    user_id: text('user_id').notNull(),
+    photo_url: text('photo_url').notNull(),
+    name: text('name').notNull(),
+    description: text('description').notNull(),
+    created_at: timestamp('created_at').notNull().defaultNow(),
+    price: real('price').notNull(),
+    category: text('category').notNull(),
+    updated_at: timestamp('updated_at').notNull().defaultNow()
+  },
+  (table) => [unique('name_user_idx').on(table.name, table.user_id)]
+);
+export type Product = typeof productsTable.$inferSelect;
+export type NewProduct = typeof productsTable.$inferInsert;

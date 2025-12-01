@@ -163,7 +163,7 @@ export default function ProductViewForm({
                   control={form.control}
                   name='status'
                   label='Status'
-                  required
+                  disabled
                 />
                 <FormInput
                   control={form.control}
@@ -882,7 +882,7 @@ export default function ProductViewForm({
             </Section>
             <Separator />
 
-            <Section title='Logística'>
+            <Section title='Logistics'>
               <Grid>
                 <ReadField
                   label='Receiving Carton per Pallet'
@@ -932,7 +932,6 @@ export default function ProductViewForm({
             <Separator />
 
             <Section title='Packaging & Sets'>
-              <Separator />
               <Grid>
                 <ReadField
                   label='Polybag -> Case Length (mm)'
@@ -980,6 +979,7 @@ export default function ProductViewForm({
                 />
               </Grid>
             </Section>
+            <Separator />
 
             <Section title='Other / Confirmed Cartons'>
               <Grid>

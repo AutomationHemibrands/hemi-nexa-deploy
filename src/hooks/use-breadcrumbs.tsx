@@ -44,7 +44,15 @@ export function useBreadcrumbs() {
   const pathname = usePathname();
 
   const breadcrumbs = useMemo(() => {
-    // Check for exact mapping
+    if (pathname.startsWith('/dashboard/products_view/')) {
+      const id = pathname.split('/').pop();
+      return [
+        { title: 'Dashboard', link: '/dashboard' },
+        { title: 'Products', link: '/dashboard/products_view' },
+        { title: id || 'Product', link: pathname }
+      ];
+    }
+
     if (routeMapping[pathname]) {
       return routeMapping[pathname];
     }

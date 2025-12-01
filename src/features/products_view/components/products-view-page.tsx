@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getProductById } from '../data/get-product-by-id';
-import ProductViewForm from './product-view-form';
+import ProductViewForm from './products-view-form';
 import { getCategories } from '../data/categories/get-categories';
 
 type TProductViewPageProps = {
