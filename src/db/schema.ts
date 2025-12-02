@@ -429,7 +429,6 @@ export const productPicturesTable = pgTable(
 /* HTS CODES */
 export const htsCodesTable = pgTable('hts_codes', {
   hts_code: text('hts_code').primaryKey(),
-  user_id: text('user_id'),
   hts_category: text('hts_category'),
   min_value: real('min_value'),
   max_value: real('max_value'),

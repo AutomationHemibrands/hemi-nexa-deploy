@@ -75,6 +75,29 @@ export const addInlandParameter = authActionClient
       }
     });
 
+    //These are the scripts required for product calculations directly related to Inalnd Parameters
+    import('@/lib/db/run-sql-file').then(async ({ runSqlFile }) => {
+      try {
+        await runSqlFile(
+          'src/sql/Truncated Scripts/18_ocean_logistic_per_container_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/19_final_logistic_costs_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/20_final_landed_costs_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/21_kits_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/22_comission_calculations_truncate.sql'
+        );
+      } catch (err) {
+        console.error('SQL execution failed:', err);
+      }
+    });
+
     revalidatePath('/dashboard/parameters/inland_parameters');
 
     return { message: 'Inland parameter updated successfully' };

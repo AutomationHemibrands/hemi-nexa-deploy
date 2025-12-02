@@ -1,12 +1,8 @@
 import { NewHTSCode } from '@/db/schema';
 import { AddHTSCodeSchema } from '../actions/add-hts-code-schema';
 
-export function createHTSCodeData(
-  input: AddHTSCodeSchema,
-  userId: string
-): NewHTSCode {
+export function createHTSCodeData(input: AddHTSCodeSchema): NewHTSCode {
   return {
-    user_id: userId,
     hts_code: input.hts_code,
     hts_category: input.hts_category,
     min_value: input.min_value,
