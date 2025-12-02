@@ -26,6 +26,8 @@ import {
   getProductImagesBySkuId,
   FullImageUrl
 } from '../data/get-product-image-by-id';
+import { Status } from '@/constants/data';
+import { FormCheckbox } from '@/components/forms/form-checkbox';
 
 type Props = {
   initialData: ProductTable;
@@ -42,16 +44,38 @@ type GridProps = {
   children: React.ReactNode;
 };
 
+// Definimos estos valores para convertirlos a "undefined" y no romper la logica de comentarios condicionales
+const incotermFields = ['fob', 'exw', 'cnf', 'ddp', 'cnf_diff'];
+
+const commentaryFields = [
+  'fob_commentary',
+  'exw_commentary',
+  'cnf_commentary',
+  'ddp_commentary',
+  'cnf_diff_commentary'
+];
+
 // Helper para normalizar valores precargados de cada campo de cada producto en el schema
 function normalizeInitialValues(obj: any) {
   const normalized: any = {};
+
   Object.entries(obj ?? {}).forEach(([k, v]) => {
-    if (v === null) {
-      normalized[k] = '';
-    } else {
-      normalized[k] = v;
+    // Incoterms -> undefined cuando son 0 o null
+    if (incotermFields.includes(k)) {
+      normalized[k] = v === 0 || v === null ? undefined : v;
+      return;
     }
+
+    // Commentary -> siempre string (pero vacío si viene 0 o null)
+    if (commentaryFields.includes(k)) {
+      normalized[k] = v == null || v === 0 ? '' : String(v);
+      return;
+    }
+
+    // Resto igual que antes
+    normalized[k] = v === null ? '' : v;
   });
+
   return normalized;
 }
 
@@ -121,6 +145,9 @@ export default function ProductViewForm({
 
   const router = useRouter();
   const canSubmit = !form.formState.isSubmitting && form.formState.isValid;
+
+  // Para el render condicional de commentary en los Incoterms
+  const watchedValues = form.watch(['fob', 'exw', 'cnf', 'ddp', 'cnf_diff']);
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: UpdateProductSchema) =>
@@ -488,7 +515,9 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-            <Section title='Pricing'>
+
+            {/* ---------------- Incoterms ---------------- */}
+            <Section title='Incoterms'>
               <Grid>
                 <FormInput
                   control={form.control}
@@ -496,23 +525,96 @@ export default function ProductViewForm({
                   label='FOB'
                   type='number'
                 />
+                {/* FOB */}
+                {form.watch('fob') && (
+                  <FormInput
+                    control={form.control}
+                    name='fob_commentary'
+                    label='FOB - Commentary'
+                    required
+                  />
+                )}
+
                 <FormInput
                   control={form.control}
                   name='exw'
                   label='EXW'
                   type='number'
                 />
+                {/* EXW */}
+                {form.watch('exw') && (
+                  <FormInput
+                    control={form.control}
+                    name='exw_commentary'
+                    label='EXW - Commentary'
+                    required
+                  />
+                )}
+
+                <FormInput
+                  control={form.control}
+                  name='ddp'
+                  label='DDP'
+                  type='number'
+                />
+                {/* DDP */}
+                {form.watch('ddp') && (
+                  <FormInput
+                    control={form.control}
+                    name='ddp_commentary'
+                    label='DDP - Commentary'
+                    required
+                  />
+                )}
+
                 <FormInput
                   control={form.control}
                   name='cnf'
                   label='CNF'
                   type='number'
                 />
+                {/* CNF */}
+                {form.watch('cnf') && (
+                  <FormInput
+                    control={form.control}
+                    name='cnf_commentary'
+                    label='CNF - Commentary'
+                    required
+                  />
+                )}
+
                 <FormInput
                   control={form.control}
-                  name='ddp'
-                  label='DDP'
+                  name='cnf_diff'
+                  label='CNF Diff'
                   type='number'
+                />
+                {/* CNF DIFF */}
+                {form.watch('cnf_diff') && (
+                  <FormInput
+                    control={form.control}
+                    name='cnf_diff_commentary'
+                    label='CNF Diff - Commentary'
+                    required
+                  />
+                )}
+              </Grid>
+            </Section>
+            <Separator />
+
+            {/* PRICING */}
+            <Section title='Pricing'>
+              <Grid>
+                <FormInput
+                  control={form.control}
+                  name='mrsp'
+                  label='MRSP'
+                  type='number'
+                />
+                <FormCheckbox
+                  control={form.control}
+                  name='pre_price'
+                  label='Pre Price (boolean)'
                 />
                 <FormInput
                   control={form.control}
@@ -520,26 +622,10 @@ export default function ProductViewForm({
                   label='Commission %'
                   type='number'
                 />
-                <FormInput
-                  control={form.control}
-                  name='mrsp'
-                  label='MRSP'
-                  type='number'
-                />
-                <FormInput
-                  control={form.control}
-                  name='cnf_diff'
-                  label='CNF Diff'
-                  type='number'
-                />
-                <FormInput
-                  control={form.control}
-                  name='pre_price'
-                  label='Pre Price'
-                />
               </Grid>
             </Section>
             <Separator />
+
             <Section title='Packaging / Polybag / Set'>
               <Grid>
                 <FormInput
@@ -904,22 +990,29 @@ export default function ProductViewForm({
               </Grid>
             </Section>
             <Separator />
-            <Section title='Pricing'>
+            <Section title='Incoterms'>
               <Grid>
                 <ReadField label='FOB' value={initialData.fob} />
                 <ReadField label='EXW' value={initialData.exw} />
                 <ReadField label='CNF' value={initialData.cnf} />
                 <ReadField label='DDP' value={initialData.ddp} />
+                <ReadField label='CNF Diff' value={initialData.cnf_diff} />
+              </Grid>
+            </Section>
+            <Separator />
+
+            <Section title='Pricing'>
+              <Grid>
                 <ReadField
                   label='Commission %'
                   value={initialData.commission_percentage}
                 />
                 <ReadField label='MRSP' value={initialData.mrsp} />
-                <ReadField label='CNF Diff' value={initialData.cnf_diff} />
                 <ReadField label='Pre Price' value={initialData.pre_price} />
               </Grid>
             </Section>
             <Separator />
+
             <Section title='Packaging & Sets'>
               <Grid>
                 <ReadField

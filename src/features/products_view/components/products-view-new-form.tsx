@@ -19,6 +19,7 @@ import {
 } from '../actions/add-product-schema';
 import { addProduct } from '../actions/add-product';
 import { FormCheckbox } from '@/components/forms/form-checkbox';
+import { Status } from '@/constants/data';
 
 type Props = {
   pageTitle: string;
@@ -89,10 +90,18 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
       receiving_carton_per_pallet: undefined,
       ti: undefined,
       hi: undefined,
+
       fob: undefined,
+      fob_commentary: '',
       exw: undefined,
+      exw_commentary: '',
       cnf: undefined,
+      cnf_commentary: '',
       ddp: undefined,
+      ddp_commentary: '',
+      cnf_diff: undefined,
+      cnf_diff_commentary: '',
+
       product_length_mm: undefined,
       product_width_mm: undefined,
       product_height_mm: undefined,
@@ -110,7 +119,6 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
       stacked_pallets: undefined,
       pre_price: false,
       carton_per_american_pallet: undefined,
-      cnf_diff: undefined,
       loading_type: '',
       hts_product_subtype: '',
       polybag_to_case_length_mm: undefined,
@@ -146,6 +154,15 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
 
   const router = useRouter();
   const canSubmit = !form.formState.isSubmitting && form.formState.isValid;
+
+  // Dropdown de categorias
+  const statusOptions = Object.values(Status).map((s) => ({
+    label: s,
+    value: s
+  }));
+
+  // Para el render condicional de commentary en los Incoterms
+  const watchedValues = form.watch(['fob', 'exw', 'cnf', 'ddp', 'cnf_diff']);
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: AddProductSchema) =>
@@ -188,10 +205,11 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
                 name='hemicode'
                 label='Hemicode'
               />
-              <FormInput
+              <FormSelect
                 control={form.control}
                 name='status'
                 label='Status'
+                options={statusOptions}
                 required
               />
               <FormInput
@@ -504,8 +522,8 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
           </Section>
           <Separator />
 
-          {/* ---------------- Pricing ---------------- */}
-          <Section title='Pricing'>
+          {/* ---------------- Incoterms ---------------- */}
+          <Section title='Incoterms'>
             <Grid>
               <FormInput
                 control={form.control}
@@ -513,46 +531,102 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
                 label='FOB'
                 type='number'
               />
+              {/* FOB */}
+              {form.watch('fob') && (
+                <FormInput
+                  control={form.control}
+                  name='fob_commentary'
+                  label='FOB - Commentary'
+                  required
+                />
+              )}
+
               <FormInput
                 control={form.control}
                 name='exw'
                 label='EXW'
                 type='number'
               />
-              <FormInput
-                control={form.control}
-                name='cnf'
-                label='CNF'
-                type='number'
-              />
+              {/* EXW */}
+              {form.watch('exw') && (
+                <FormInput
+                  control={form.control}
+                  name='exw_commentary'
+                  label='EXW - Commentary'
+                  required
+                />
+              )}
+
               <FormInput
                 control={form.control}
                 name='ddp'
                 label='DDP'
                 type='number'
               />
+              {/* DDP */}
+              {form.watch('ddp') && (
+                <FormInput
+                  control={form.control}
+                  name='ddp_commentary'
+                  label='DDP - Commentary'
+                  required
+                />
+              )}
+
               <FormInput
                 control={form.control}
-                name='commission_percentage'
-                label='Commission %'
+                name='cnf'
+                label='CNF'
                 type='number'
               />
-              <FormInput
-                control={form.control}
-                name='mrsp'
-                label='MRSP'
-                type='number'
-              />
+              {/* CNF */}
+              {form.watch('cnf') && (
+                <FormInput
+                  control={form.control}
+                  name='cnf_commentary'
+                  label='CNF - Commentary'
+                  required
+                />
+              )}
+
               <FormInput
                 control={form.control}
                 name='cnf_diff'
                 label='CNF Diff'
                 type='number'
               />
+              {/* CNF DIFF */}
+              {form.watch('cnf_diff') && (
+                <FormInput
+                  control={form.control}
+                  name='cnf_diff_commentary'
+                  label='CNF Diff - Commentary'
+                  required
+                />
+              )}
+            </Grid>
+          </Section>
+          <Separator />
+
+          {/* PRICING */}
+          <Section title='Pricing'>
+            <Grid>
+              <FormInput
+                control={form.control}
+                name='mrsp'
+                label='MRSP'
+                type='number'
+              />
               <FormCheckbox
                 control={form.control}
                 name='pre_price'
                 label='Pre Price (boolean)'
+              />
+              <FormInput
+                control={form.control}
+                name='commission_percentage'
+                label='Commission %'
+                type='number'
               />
             </Grid>
           </Section>

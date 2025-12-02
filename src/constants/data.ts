@@ -1,8 +1,6 @@
 import { NavItem } from '@/types';
 
-/* Acá definimos todo lo que sean constantes de toda la app en general */
-
-// Prefijo para el data lake de las imágenes
+// Prefijo del data lake de las imágenes para su renderizado
 export const BASE_PREFIX =
   'https://storagehemibrands.blob.core.windows.net/datalake/techfiles/APP/';
 
@@ -14,6 +12,24 @@ export const STOCK_OPTIONS = [
   { id: 'true', label: 'With Stock' },
   { id: 'false', label: 'Without Stock' }
 ];
+
+// Product Status
+export enum Status {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  PROJECT = 'PROJECT',
+  GS = 'GS'
+}
+
+export const COST_MAP = {
+  fob: { incoterm: 'FOB', commentary: 'fob_commentary' },
+  exw: { incoterm: 'EXW', commentary: 'exw_commentary' },
+  cnf: { incoterm: 'CNF', commentary: 'cnf_commentary' },
+  ddp: { incoterm: 'DDP', commentary: 'ddp_commentary' },
+  cnf_diff: { incoterm: 'CNF_DIFF', commentary: 'cnf_diff_commentary' }
+} as const;
+
+export type CostField = keyof typeof COST_MAP;
 
 // The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [

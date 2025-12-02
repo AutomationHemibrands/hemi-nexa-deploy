@@ -41,9 +41,9 @@ export function ProductImageGallery({
   if (isLoading || imageUrls === undefined) {
     return (
       <div className='mx-auto max-w-[500px] p-4 pt-0'>
-        <div className='flex h-64 items-center justify-center rounded-xl border-2 border-dashed bg-gray-50/50 p-6'>
-          <IconLoader className='h-8 w-8 animate-spin text-orange-500' />
-          <p className='ml-3 text-sm text-gray-500'>Cargando imágenes...</p>
+        <div className='flex h-64 items-center justify-center rounded-xl border-2 border-dashed bg-gray-50/80 p-6'>
+          <IconLoader className='h-8 w-8 animate-spin text-orange-600' />
+          <p className='ml-3 text-sm text-white'>Loading images...</p>
         </div>
       </div>
     );
@@ -56,7 +56,7 @@ export function ProductImageGallery({
         <div className='flex h-64 items-center justify-center rounded-xl border border-red-200 bg-red-50/50 p-6'>
           <IconPhotoOff className='h-8 w-8 text-red-500' />
           <p className='ml-3 text-sm text-red-500'>
-            No hay imágenes asociadas a este producto.
+            This product has no images yet.
           </p>
         </div>
       </div>

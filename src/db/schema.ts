@@ -259,11 +259,13 @@ export const productViewTable = pgTable('product_view_table', {
   inventory_today_105: real('inventory_today_105')
 });
 
+/* PRODUCT TABLE REAL */
 export const productTable = pgTable('product', {
   tech_sku_id: serial('tech_sku_id').primaryKey(),
 
   hts_category: varchar('hts_category', { length: 7 }),
-  hemicode: varchar('hemicode', { length: 30 }),
+  hemicode: varchar('hemicode', { length: 30 }).unique(),
+
   status: varchar('status', { length: 20 }).notNull(),
   factory_code: varchar('factory_code', { length: 50 }),
   factory_mold: varchar('factory_mold', { length: 50 }),
