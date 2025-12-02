@@ -20,6 +20,30 @@ export const deleteVendorPort = authActionClient
       throw new ValidationError('Vendor Port was not deleted');
     }
 
+    //These are the scripts that perform product calculations that are directly related to the Vendor Ports.
+    import('@/lib/db/run-sql-file').then(async ({ runSqlFile }) => {
+      try {
+        await runSqlFile('src/sql/Truncated Scripts/2_main_port_truncate.sql');
+        await runSqlFile(
+          'src/sql/Truncated Scripts/18_ocean_logistic_per_container_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/19_final_logistic_costs_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/20_final_landed_costs_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/21_kits_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/22_comission_calculations_truncate.sql'
+        );
+      } catch (err) {
+        console.error('SQL execution failed:', err);
+      }
+    });
+
     revalidatePath('/dashboard/parameters/vendor_ports');
 
     return {

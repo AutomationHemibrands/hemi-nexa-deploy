@@ -65,6 +65,38 @@ export const addDutiesCommercialAgreement = authActionClient
       });
     });
 
+    //These are the scripts that perform product calculations that are directly related to the Commercial Agreements.
+    import('@/lib/db/run-sql-file').then(async ({ runSqlFile }) => {
+      try {
+        await runSqlFile(
+          'src/sql/Truncated Scripts/5_current_commercial_agreements_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/7_duties_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/8_tariff_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/18_ocean_logistic_per_container_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/19_final_logistic_costs_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/20_final_landed_costs_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/21_kits_calculations_truncate.sql'
+        );
+        await runSqlFile(
+          'src/sql/Truncated Scripts/22_comission_calculations_truncate.sql'
+        );
+      } catch (err) {
+        console.error('SQL execution failed:', err);
+      }
+    });
+
     revalidatePath('/dashboard/parameters/duties_commercial_agreements');
 
     return { message: 'Duties Commercial Agreement updated successfully' };
