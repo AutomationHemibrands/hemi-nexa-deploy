@@ -160,10 +160,50 @@ export default function ProductViewForm({
     onError: (error) => toast.error(`Couldn't update the product: ${error}`)
   });
 
+  // --- Validación dinámica de commentary según cambios en Incoterms ---
+  const validateCommentaryChanges = () => {
+    const errors: string[] = [];
+
+    const incotermFields = ['fob', 'exw', 'cnf', 'ddp', 'cnf_diff'] as const;
+    const commentaryFields: Record<(typeof incotermFields)[number], string> = {
+      fob: 'fob_commentary',
+      exw: 'exw_commentary',
+      cnf: 'cnf_commentary',
+      ddp: 'ddp_commentary',
+      cnf_diff: 'cnf_diff_commentary'
+    };
+
+    for (const field of incotermFields) {
+      const newValue = form.getValues(field);
+      const oldValue = initialData[field] ?? undefined;
+      const commentary = form.getValues(commentaryFields[field]);
+
+      const changed =
+        (oldValue ?? undefined) !== (newValue === '' ? undefined : newValue);
+
+      if (changed) {
+        if (!commentary || commentary.trim() === '') {
+          errors.push(
+            `The commentary for ${field.toUpperCase()} is required because its value was modified.`
+          );
+        }
+      }
+    }
+
+    return errors;
+  };
+
+  // Modificado para validar los commentary de incoterms
   const onSubmit: SubmitHandler<UpdateProductSchema> = async (data) => {
-    if (!canSubmit) {
+    const commentaryErrors = validateCommentaryChanges();
+
+    if (commentaryErrors.length > 0) {
+      commentaryErrors.forEach((msg) => toast.error(msg));
       return;
     }
+
+    if (!canSubmit) return;
+
     mutate({ ...data, tech_sku_id: initialData.tech_sku_id });
   };
 
