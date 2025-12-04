@@ -149,7 +149,7 @@ export const addProduct = authActionClient
         await runSqlFile('src/sql/postgress_public/2_products_postgres.sql');
         await runSqlFile('src/sql/postgress_public/3_kits_postgres.sql');
       } catch (err) {
-        console.error('SQL execution failed:', err);
+        throw new Error('SQL execution failed');
       }
     });
 

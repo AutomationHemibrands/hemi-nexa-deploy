@@ -1,11 +1,9 @@
 import { ProductInput } from './product-factory';
 import { REQUIRED_FIELDS } from '@/lib/validations/product-required';
 
-// Helper para validar que una cadena no sea nula, indefinida o una cadena vacía (después de trim).
+// Helper para validar strings requeridos
 function validateRequiredString(value: string | null | undefined): boolean {
-  if (value === null || value === undefined) {
-    return false;
-  }
+  if (value === null || value === undefined) return false;
   return String(value).trim().length > 0;
 }
 
@@ -18,8 +16,14 @@ export function validateProduct(
   const rowDisplay = rowIndex + 2;
   const msg = (m: string) => `[Row ${rowDisplay}] ${m}`;
 
-  // Validación de campos obligatorios
-  for (const field of REQUIRED_FIELDS.ACTIVE) {
+  // 1) Determinar qué campos requeridos usar según el status
+  const productStatus = String(product.status).toUpperCase();
+
+  const requiredFields =
+    REQUIRED_FIELDS[productStatus as keyof typeof REQUIRED_FIELDS] ?? [];
+
+  // 2) Validación de campos obligatorios según el tipo
+  for (const field of requiredFields) {
     const value = product[field as keyof ProductInput];
     const fieldName = field.replace(/_/g, ' ').toUpperCase();
 
@@ -37,5 +41,6 @@ export function validateProduct(
       }
     }
   }
+
   return errors;
 }
