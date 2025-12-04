@@ -9,17 +9,6 @@ function validateRequiredString(value: string | null | undefined): boolean {
   return String(value).trim().length > 0;
 }
 
-// Helper
-/* function validateProductName(name: string | null): boolean {
-  if (!name) return false;
-
-  const lowerCaseName = name.toLowerCase().trim();
-  if (lowerCaseName === 'validacion') {
-    return false;
-  }
-  return true;
-} */
-
 /* --- Función de Validación Principal --- */
 export function validateProduct(
   product: ProductInput,
@@ -28,11 +17,6 @@ export function validateProduct(
   const errors: string[] = [];
   const rowDisplay = rowIndex + 2;
   const msg = (m: string) => `[Fila ${rowDisplay}] ${m}`;
-
-  // Validacion de nombre
-  /* if (product.label && !validateProductName(product.label)) {
-    errors.push(msg("No se puede tener un producto con el nombre 'validacion'"));
-  } */
 
   // Validación de campos obligatorios
   for (const field of REQUIRED_FIELDS.ACTIVE) {

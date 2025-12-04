@@ -3,26 +3,38 @@
 import { authActionClient } from '@/lib/actions/safe-action';
 import { bulkAddActiveProductsSchema } from './bulk-add-active-products-schema';
 import db from '@/db';
-import { productTable } from '@/db/schema';
+import { productTable, productHistoricCostsTable } from '@/db/schema';
 import * as XLSX from 'xlsx';
 import { revalidatePath } from 'next/cache';
-import { createManyProductData, ProductInput } from '../lib/product-factory';
+import { ProductInput } from '../lib/product-factory';
 import { REQUIRED_FIELDS } from '@/lib/validations/product-required';
-import { inArray } from 'drizzle-orm';
+import { inArray, InferInsertModel } from 'drizzle-orm';
 import { validateProduct } from '../lib/product-validations';
+
+const COST_MAP = {
+  fob: { incoterm: 'FOB', commentary: 'fob_commentary' },
+  exw: { incoterm: 'EXW', commentary: 'exw_commentary' },
+  cnf: { incoterm: 'CNF', commentary: 'cnf_commentary' },
+  ddp: { incoterm: 'DDP', commentary: 'ddp_commentary' },
+  cnf_diff: { incoterm: 'CNF_DIFF', commentary: 'cnf_diff_commentary' }
+} as const;
+
+function isPresent(value: unknown): boolean {
+  if (value === null || value === undefined) return false;
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (typeof value === 'number') return !Number.isNaN(value);
+  return true;
+}
 
 export const bulkAddActiveProducts = authActionClient
   .metadata({ actionName: 'bulkAddActiveProducts' })
   .inputSchema(bulkAddActiveProductsSchema)
   .action(async ({ parsedInput }) => {
-    /* --------------------- CARGA DEL ARCHIVO --------------------- */
     const file = Array.isArray(parsedInput.excel)
       ? parsedInput.excel[0]
       : parsedInput.excel;
 
-    if (!file) {
-      throw new Error('No excel file was received.');
-    }
+    if (!file) throw new Error('No excel file was received.');
 
     const arrayBuffer = await file.arrayBuffer();
     const workbook = XLSX.read(arrayBuffer, { type: 'array' });
@@ -33,10 +45,9 @@ export const bulkAddActiveProducts = authActionClient
 
     const rows = XLSX.utils.sheet_to_json<string[]>(worksheet, { header: 1 });
     const headerRow = rows[0].map((h) => String(h).trim());
-
     const requiredColumns = REQUIRED_FIELDS.ACTIVE;
 
-    /* --------------------- VALIDACIÓN DE HEADERS --------------------- */
+    /* --------------------- VALIDACIÓN HEADERS --------------------- */
     const missingColumns = requiredColumns.filter(
       (col) => !headerRow.includes(col)
     );
@@ -51,22 +62,17 @@ export const bulkAddActiveProducts = authActionClient
       };
     }
 
-    /* --------------------- INICIO ACUMULADOR DE ERRORES --------------------- */
+    /* --------------------- VALIDACIONES --------------------- */
     let allErrors: string[] = [];
 
-    /* --------------------- VALIDACIONES DE HEMICODE (EXCEL) --------------------- */
     const hemicodesFromFile = data
-      .map((product) => product.hemicode)
-      .filter(
-        (hemicode): hemicode is string =>
-          typeof hemicode === 'string' && hemicode.trim() !== ''
-      );
+      .map((product) => (product as any).hemicode)
+      .filter((h): h is string => typeof h === 'string' && h.trim() !== '');
 
     if (hemicodesFromFile.length === 0) {
       allErrors.push("Couldn't find any valid hemicodes.");
     }
 
-    // Repetidos dentro del Excel
     const uniqueHemicodes = new Set<string>();
     const duplicateHemicodes: string[] = [];
 
@@ -86,16 +92,11 @@ export const bulkAddActiveProducts = authActionClient
       );
     }
 
-    /* --------------------- VALIDACIÓN HEMICODE (DB) --------------------- */
     if (uniqueHemicodes.size > 0) {
-      const hemicodesToValidate = Array.from(uniqueHemicodes);
-
       const existingProducts = await db
-        .select({
-          hemicode: productTable.hemicode
-        })
+        .select({ hemicode: productTable.hemicode })
         .from(productTable)
-        .where(inArray(productTable.hemicode, hemicodesToValidate));
+        .where(inArray(productTable.hemicode, Array.from(uniqueHemicodes)));
 
       if (existingProducts.length > 0) {
         const existingHemicodes = existingProducts.map((p) => p.hemicode);
@@ -105,15 +106,51 @@ export const bulkAddActiveProducts = authActionClient
       }
     }
 
-    /* --------------------- VALIDACIÓN FILA POR FILA --------------------- */
     data.forEach((product, index) => {
       const rowErrors = validateProduct(product, index);
-      if (rowErrors.length > 0) {
-        allErrors.push(...rowErrors);
+      if (rowErrors.length > 0) allErrors.push(...rowErrors);
+    });
+
+    /* INCOTERMS + STATUS + COMMENTARY */
+    data.forEach((product, index) => {
+      const row = index + 2;
+      const msg = (m: string) => `[Cell ${row}] ${m}`;
+
+      const statusVal = (product as any).status;
+      if (String(statusVal).trim().toUpperCase() !== 'ACTIVE') {
+        allErrors.push(
+          msg(`The field STATUS must be 'ACTIVE'. Received: '${statusVal}'.`)
+        );
+      }
+
+      const incotermValues = [
+        (product as any).fob,
+        (product as any).exw,
+        (product as any).cnf,
+        (product as any).ddp,
+        (product as any).cnf_diff
+      ];
+
+      const hasAtLeastOneIncoterm = incotermValues.some((v) => isPresent(v));
+
+      if (!hasAtLeastOneIncoterm) {
+        allErrors.push(
+          msg(
+            `At least one incoterm (fob, exw, cnf, ddp, cnf_diff) must have a value.`
+          )
+        );
+      }
+
+      const costUpdateCommentary = (product as any).cost_update_commentary;
+      if (hasAtLeastOneIncoterm && !isPresent(costUpdateCommentary)) {
+        allErrors.push(
+          msg(
+            `cost_update_commentary is required when an incoterm is provided.`
+          )
+        );
       }
     });
 
-    /* --------------------- SI HUBO ERRORES -> CORTA SIN INSERTAR --------------------- */
     if (allErrors.length > 0) {
       return {
         success: false,
@@ -122,19 +159,93 @@ export const bulkAddActiveProducts = authActionClient
       };
     }
 
-    /* --------------------- SI TODO OK -> INSERTAR --------------------- */
-    const productsToInsert = createManyProductData(data);
+    /* --------------------- CONSTRUCCIÓN DE INSERTS --------------------- */
+    const now = new Date();
+    const endOfTimes = new Date('2100-01-01T00:00:00.000Z');
 
-    const result = await db
-      .insert(productTable)
-      .values(productsToInsert)
-      .returning();
+    const productsToInsert: Array<InferInsertModel<typeof productTable>> = [];
+
+    const COMMENTARY_KEYS = [
+      'cost_update_commentary',
+      'fob_commentary',
+      'exw_commentary',
+      'cnf_commentary',
+      'ddp_commentary',
+      'cnf_diff_commentary'
+    ];
+
+    for (const product of data) {
+      const cleanProduct: Record<string, any> = { ...(product as any) };
+
+      // Remove incoterms from productTable
+      delete cleanProduct.fob;
+      delete cleanProduct.exw;
+      delete cleanProduct.cnf;
+      delete cleanProduct.ddp;
+      delete cleanProduct.cnf_diff;
+
+      for (const k of COMMENTARY_KEYS) {
+        if (k in cleanProduct) delete cleanProduct[k];
+      }
+
+      productsToInsert.push(
+        cleanProduct as InferInsertModel<typeof productTable>
+      );
+    }
+
+    /* ------------------ TRANSACCIÓN ------------------ */
+    await db.transaction(async (tx) => {
+      /* Insertar productos y obtener tech_sku_id para historic primero */
+      const insertedProducts = await tx
+        .insert(productTable)
+        .values(productsToInsert)
+        .returning();
+
+      const techIdByHemicode = new Map(
+        insertedProducts.map((p) => [p.hemicode, p.tech_sku_id])
+      );
+
+      /* Insert en historic con el tech_sku_id generado */
+      const historicCostsToInsert: Array<
+        InferInsertModel<typeof productHistoricCostsTable>
+      > = [];
+
+      for (const product of data) {
+        const techId = techIdByHemicode.get((product as any).hemicode);
+        if (!techId) continue;
+
+        for (const key of Object.keys(COST_MAP) as Array<
+          keyof typeof COST_MAP
+        >) {
+          const costValue = (product as any)[key];
+          if (isPresent(costValue)) {
+            const { incoterm } = COST_MAP[key];
+
+            historicCostsToInsert.push({
+              tech_sku_id: techId,
+              start_date: now,
+              end_date: endOfTimes,
+              cost: Number(costValue),
+              cost_update_commentary:
+                (product as any).cost_update_commentary ?? 'Sin comentario',
+              import_incoterm: incoterm
+            });
+          }
+        }
+      }
+
+      if (historicCostsToInsert.length > 0) {
+        await tx
+          .insert(productHistoricCostsTable)
+          .values(historicCostsToInsert);
+      }
+    });
 
     revalidatePath('/dashboard/products_view');
 
     return {
       success: true,
-      message: `${result.length} products added successfully!`,
+      message: `${productsToInsert.length} products added successfully!`,
       errors: []
     };
   });
