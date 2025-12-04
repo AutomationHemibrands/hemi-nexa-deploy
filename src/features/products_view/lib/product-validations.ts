@@ -16,7 +16,7 @@ export function validateProduct(
 ): string[] {
   const errors: string[] = [];
   const rowDisplay = rowIndex + 2;
-  const msg = (m: string) => `[Fila ${rowDisplay}] ${m}`;
+  const msg = (m: string) => `[Row ${rowDisplay}] ${m}`;
 
   // Validación de campos obligatorios
   for (const field of REQUIRED_FIELDS.ACTIVE) {
