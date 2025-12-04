@@ -114,7 +114,7 @@ export const bulkAddActiveProducts = authActionClient
     /* INCOTERMS + STATUS + COMMENTARY */
     data.forEach((product, index) => {
       const row = index + 2;
-      const msg = (m: string) => `[Cell ${row}] ${m}`;
+      const msg = (m: string) => `[Row ${row}] ${m}`;
 
       const statusVal = (product as any).status;
       if (String(statusVal).trim().toUpperCase() !== 'ACTIVE') {
@@ -177,13 +177,6 @@ export const bulkAddActiveProducts = authActionClient
     for (const product of data) {
       const cleanProduct: Record<string, any> = { ...(product as any) };
 
-      // Remove incoterms from productTable
-      delete cleanProduct.fob;
-      delete cleanProduct.exw;
-      delete cleanProduct.cnf;
-      delete cleanProduct.ddp;
-      delete cleanProduct.cnf_diff;
-
       for (const k of COMMENTARY_KEYS) {
         if (k in cleanProduct) delete cleanProduct[k];
       }
@@ -195,7 +188,6 @@ export const bulkAddActiveProducts = authActionClient
 
     /* ------------------ TRANSACCIÓN ------------------ */
     await db.transaction(async (tx) => {
-      /* Insertar productos y obtener tech_sku_id para historic primero */
       const insertedProducts = await tx
         .insert(productTable)
         .values(productsToInsert)
@@ -205,7 +197,6 @@ export const bulkAddActiveProducts = authActionClient
         insertedProducts.map((p) => [p.hemicode, p.tech_sku_id])
       );
 
-      /* Insert en historic con el tech_sku_id generado */
       const historicCostsToInsert: Array<
         InferInsertModel<typeof productHistoricCostsTable>
       > = [];
@@ -227,7 +218,7 @@ export const bulkAddActiveProducts = authActionClient
               end_date: endOfTimes,
               cost: Number(costValue),
               cost_update_commentary:
-                (product as any).cost_update_commentary ?? 'Sin comentario',
+                (product as any).cost_update_commentary ?? 'Without Commentary',
               import_incoterm: incoterm
             });
           }
