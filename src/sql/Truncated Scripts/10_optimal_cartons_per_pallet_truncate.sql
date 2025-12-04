@@ -14,18 +14,28 @@ GROUP BY LOWER(factory_mold), case_pack;
 TRUNCATE int.calc_estimated_cpap;
 
 INSERT INTO int.calc_estimated_cpap (tech_sku_id, ti_op1, ti_op2, hi)
-SELECT 
+SELECT
     p.tech_sku_id,
-    FLOOR(48.0 / bd.box_length_in) * FLOOR(40.0 / bd.box_width_in)  AS ti_op1,
-    FLOOR(48.0 / bd.box_width_in)  * FLOOR(40.0 / bd.box_length_in) AS ti_op2,
-    CASE 
-        WHEN FLOOR(84.0 / bd.box_height_in) * bd.box_height_in > 84.0 
-            THEN FLOOR(84.0 / bd.box_height_in)
-        ELSE CEIL(84.0 / bd.box_height_in)
+
+    /* TI Option 1 */
+    FLOOR(48.0 / NULLIF(bd.box_length_in, 0)) 
+        * FLOOR(40.0 / NULLIF(bd.box_width_in, 0))  AS ti_op1,
+
+    /* TI Option 2 */
+    FLOOR(48.0 / NULLIF(bd.box_width_in, 0))  
+        * FLOOR(40.0 / NULLIF(bd.box_length_in, 0)) AS ti_op2,
+
+    /* HI calculation */
+    CASE
+        WHEN FLOOR(84.0 / NULLIF(bd.box_height_in, 0)) * bd.box_height_in > 84.0
+            THEN FLOOR(84.0 / NULLIF(bd.box_height_in, 0))
+        ELSE CEIL(84.0 / NULLIF(bd.box_height_in, 0))
     END AS hi
+
 FROM public.product p
 LEFT JOIN int.calc_box_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
+
 
 TRUNCATE int.estimated_optimal_cpap_dims_restriction;
 

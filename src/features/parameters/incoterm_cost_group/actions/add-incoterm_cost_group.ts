@@ -63,6 +63,8 @@ export const addIncotermCostGroup = authActionClient
         await runSqlFile(
           'src/sql/Truncated Scripts/22_comission_calculations_truncate.sql'
         );
+        await runSqlFile('src/sql/postgress_public/2_products_postgres.sql');
+        await runSqlFile('src/sql/postgress_public/3_kits_postgres.sql');
       } catch (err) {
         console.error('SQL execution failed:', err);
       }

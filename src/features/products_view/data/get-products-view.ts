@@ -20,11 +20,14 @@ import {
   inArray,
   gt
 } from 'drizzle-orm';
+import { runPreprocessingScripts } from '@/lib/db/run-preprocessing';
 
 export async function getProductsView(input: GetProductsViewSchema): Promise<{
   products: ProductsViewTable[];
   totalCount: number;
 }> {
+  //These are the script that form the product view
+  await runPreprocessingScripts();
   const result = getProductsViewSchema.safeParse(input);
   if (!result.success) {
     throw new ValidationError(JSON.stringify(result.error));
