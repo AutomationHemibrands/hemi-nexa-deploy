@@ -1,7 +1,7 @@
-DROP TABLE IF EXISTS public.product_view_table_tmp;
+TRUNCATE public.product_view_table_tmp;
 
--- Crear tabla usando CREATE TABLE AS
-CREATE TABLE public.product_view_table_tmp AS
+-- Insertar PRODUCT VIEW
+INSERT INTO public.product_view_table_tmp
 SELECT
     p.tech_sku_id, p.hemicode, p.status, p.image_in_process, p.factory_code, p.factory_mold, p.item_upc, p.case_upc, 
     p.vendor, p.brand_name, p.origin_country, p.pre_price, p.factory_name, p.description, p.short_description, 
@@ -61,6 +61,7 @@ LEFT JOIN (
     FROM public.product_pictures
     ORDER BY tech_sku_id, image_path ASC
 ) pp ON p.tech_sku_id = pp.tech_sku_id;
+
 
 
 -- Insertar KIT VIEW (UNION ALL)
