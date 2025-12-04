@@ -7,7 +7,7 @@ const isValidExcelFile = (file: File): boolean => {
   return EXCEL_MIME_TYPES.includes(file.type);
 };
 
-export const bulkAddProductsViewSchema = z.object({
+export const bulkAddActiveProductsSchema = z.object({
   excel: z
     .any()
     .optional()
@@ -22,6 +22,6 @@ export const bulkAddProductsViewSchema = z.object({
     )
 });
 
-export type BulkAddProductsViewSchema = z.infer<
-  typeof bulkAddProductsViewSchema
+export type BulkAddActiveProductsSchema = z.infer<
+  typeof bulkAddActiveProductsSchema
 >;
