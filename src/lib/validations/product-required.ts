@@ -20,7 +20,6 @@ export const REQUIRED_FIELDS: Record<ProductStatus, string[]> = {
     'hts_category',
     'loading_type',
     'notes',
-    'hemicode',
     'factory_mold'
   ],
 

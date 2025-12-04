@@ -43,10 +43,22 @@ export const addProduct = authActionClient
       .values(productDataInput)
       .returning({
         id: productTable.tech_sku_id,
-        hemicode: productTable.hemicode
+        hemicode: productTable.hemicode,
+        status: productTable.status
       });
 
     const techSkuId = newProduct.id;
+    let finalHemicode = newProduct.hemicode;
+
+    //If the product is a project without hemicode, assign one by default
+    if (newProduct.status === 'PROJECT' && !finalHemicode) {
+      finalHemicode = `PROJ-${techSkuId}`;
+      await db
+        .update(productTable)
+        .set({ hemicode: finalHemicode })
+        .where(eq(productTable.tech_sku_id, techSkuId));
+    }
+
     const now = new Date();
     const endOfTimes = new Date('2100-01-01T00:00:00.000Z');
 
@@ -71,7 +83,7 @@ export const addProduct = authActionClient
           start_date: now,
           end_date: endOfTimes,
           cost: costValue,
-          cost_update_commentary: commentaryMap[commentary] ?? 'Sin comentario',
+          cost_update_commentary: commentaryMap[commentary] ?? 'No commentary',
           import_incoterm: incoterm
         });
       }
