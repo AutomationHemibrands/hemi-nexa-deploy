@@ -1,25 +1,49 @@
 'use client';
 
 import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
+
 import { cn } from '@/lib/utils';
 import NiceModal from '@ebay/nice-modal-react';
 import { IconFileImport, IconPlus } from '@tabler/icons-react';
 import Link from 'next/link';
-import { ProductsViewBulkAddModal } from './products-view-bulk-add-modal';
+
+// Tus modals
+import { ProductsActiveBulkAddModal } from './products-active-bulk-add-modal';
+/* import { ProductsProjectBulkAddModal } from './products-project-bulk-add-modal';
+import { ProductsGlobalSourcingBulkAddModal } from './products-global-sourcing-bulk-add-modal'; */
 
 export function ProductsViewActions() {
-  const showBulkAddModal = () => {
-    NiceModal.show(ProductsViewBulkAddModal);
-  };
+  const openActive = () => NiceModal.show(ProductsActiveBulkAddModal);
+  /* const openProject = () => NiceModal.show(ProductsProjectBulkAddModal);
+  const openGlobal = () => NiceModal.show(ProductsGlobalSourcingBulkAddModal); */
 
   return (
     <div className='flex gap-2'>
-      <Button
-        className={cn(buttonVariants(), 'text-xs md:text-sm')}
-        onClick={showBulkAddModal}
-      >
-        <IconFileImport className='mr-2 h-4 w-4' /> Bulk Product Add
-      </Button>
+      {/* Dropdown para Bulk Add */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className={cn(buttonVariants(), 'text-xs md:text-sm')}>
+            <IconFileImport className='mr-2 h-4 w-4' /> Bulk Add
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className='w-48'>
+          <DropdownMenuItem onSelect={openActive}>Bulk Active</DropdownMenuItem>
+          <DropdownMenuItem /* onSelect={openProject} */>
+            Bulk Project
+          </DropdownMenuItem>
+          <DropdownMenuItem /* onSelect={openGlobal} */>
+            Bulk Global Sourcing
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Add new product */}
       <Link
         href='/dashboard/products_view/new'
         className={cn(buttonVariants(), 'text-xs md:text-sm')}
