@@ -40,7 +40,9 @@ export function ProductsViewActions() {
           <DropdownMenuItem onSelect={openProject}>
             Bulk Project
           </DropdownMenuItem>
-          <DropdownMenuItem /* onSelect={openGlobal} */>
+          <DropdownMenuItem
+            className='cursor-pointer' /* onSelect={openGlobal} */
+          >
             Bulk Global Sourcing
           </DropdownMenuItem>
         </DropdownMenuContent>
