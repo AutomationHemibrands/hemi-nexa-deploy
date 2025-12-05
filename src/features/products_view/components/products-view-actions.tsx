@@ -30,11 +30,15 @@ export function ProductsViewActions() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className='w-48'>
-          <DropdownMenuItem onSelect={openActive}>Bulk Active</DropdownMenuItem>
-          <DropdownMenuItem onSelect={openProject}>
+          <DropdownMenuItem className='cursor-pointer' onSelect={openActive}>
+            Bulk Active
+          </DropdownMenuItem>
+          <DropdownMenuItem className='cursor-pointer' onSelect={openProject}>
             Bulk Project
           </DropdownMenuItem>
-          <DropdownMenuItem /* onSelect={openGlobal} */>
+          <DropdownMenuItem
+            className='cursor-pointer' /* onSelect={openGlobal} */
+          >
             Bulk Global Sourcing
           </DropdownMenuItem>
         </DropdownMenuContent>

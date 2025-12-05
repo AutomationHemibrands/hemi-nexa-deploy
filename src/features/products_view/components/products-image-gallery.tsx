@@ -42,7 +42,7 @@ export function ProductImageGallery({
     return (
       <div className='mx-auto max-w-[500px] p-4 pt-0'>
         <div className='flex h-64 items-center justify-center rounded-xl border-2 border-dashed bg-gray-50/80 p-6'>
-          <IconLoader className='h-8 w-8 animate-spin text-orange-600' />
+          <IconLoader className='text-primary h-8 w-8 animate-spin' />
           <p className='ml-3 text-sm text-white'>Loading images...</p>
         </div>
       </div>

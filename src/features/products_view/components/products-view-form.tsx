@@ -26,7 +26,6 @@ import {
   getProductImagesBySkuId,
   FullImageUrl
 } from '../data/get-product-image-by-id';
-import { Status } from '@/constants/data';
 import { FormCheckbox } from '@/components/forms/form-checkbox';
 
 type Props = {
@@ -66,13 +65,12 @@ function normalizeInitialValues(obj: any) {
       return;
     }
 
-    // Commentary -> siempre string (pero vacío si viene 0 o null)
+    // Commentary -> siempre string (pero vacío al editar)
     if (commentaryFields.includes(k)) {
-      normalized[k] = v == null || v === 0 ? '' : String(v);
+      normalized[k] = '';
       return;
     }
 
-    // Resto igual que antes
     normalized[k] = v === null ? '' : v;
   });
 
@@ -108,7 +106,7 @@ function ReadField({
 function Section({ title, children }: SectionProps) {
   return (
     <div className='space-y-4'>
-      <h3 className='text-lg font-semibold text-orange-600'>{title}</h3>
+      <h3 className='text-primary text-lg font-semibold'>{title}</h3>
       {children}
     </div>
   );
