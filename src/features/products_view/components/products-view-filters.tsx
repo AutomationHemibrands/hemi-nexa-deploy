@@ -20,7 +20,7 @@ import { getRawMaterials } from '../data/categories/get-raw-materials';
 import { getSeasons } from '../data/categories/get-seasons';
 import { getSetCollections } from '../data/categories/get-set-collections';
 import { getStatuses } from '../data/categories/get-statuses';
-import { STOCK_OPTIONS } from '@/constants/data';
+import { STOCK_OPTIONS, TYPE_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
   const { startTransition } = useTransitionContext();
@@ -256,6 +256,11 @@ export function ProductsViewFilters() {
     if (page !== 1) setPage(1);
   };
 
+  const handleTypeChange = (value: string | null): void => {
+    setType(value);
+    if (page !== 1) setPage(1);
+  };
+
   const handleVendorChange = React.useCallback(
     (values: string[] | undefined) => {
       const vendorString =
@@ -455,6 +460,7 @@ export function ProductsViewFilters() {
 
   const handleResetFilters = (): void => {
     setStock(null);
+    setType(null);
     setVendor(null);
     setBrand(null);
     setPage(1);
@@ -513,6 +519,15 @@ export function ProductsViewFilters() {
           placeholder='Stock'
           isLoading={false}
           className='h-9 w-40 lg:w-25'
+        />
+
+        <FilterSelect
+          value={type}
+          onValueChange={handleTypeChange}
+          options={TYPE_OPTIONS}
+          placeholder='Product Type'
+          isLoading={false}
+          className='h-9 w-40 lg:w-35'
         />
 
         <DataTableFacetedFilter

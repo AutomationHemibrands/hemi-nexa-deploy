@@ -45,6 +45,11 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
     conditions.push(gt(productViewTable.inventory_today, 0));
   }
 
+  // Product or kit
+  if (parsedInput.type) {
+    conditions.push(eq(productViewTable.product_or_kit, parsedInput.type));
+  }
+
   // Vendor
   if (parsedInput.vendor) {
     const vendors = parsedInput.vendor.split(',').filter(Boolean);
