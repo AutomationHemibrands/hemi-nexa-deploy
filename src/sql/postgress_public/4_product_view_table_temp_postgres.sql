@@ -57,9 +57,9 @@ LEFT JOIN public.ia_inventory_availability ia
 LEFT JOIN public.ia_product_average_cost ac 
     ON p.hemicode = ac.hemicode
 LEFT JOIN (
-    SELECT DISTINCT ON (tech_sku_id) tech_sku_id, image_path
+    SELECT tech_sku_id, image_path
     FROM public.product_pictures
-    ORDER BY tech_sku_id, image_path ASC
+    WHERE image_order = 1
 ) pp ON p.tech_sku_id = pp.tech_sku_id;
 
 
@@ -122,7 +122,7 @@ LEFT JOIN public.ia_inventory_availability ia
 LEFT JOIN public.ia_product_average_cost ac 
     ON k.hemicode = ac.hemicode
 LEFT JOIN (
-    SELECT DISTINCT ON (tech_sku_id) tech_sku_id, image_path
+    SELECT tech_sku_id, image_path
     FROM public.product_pictures
-    ORDER BY tech_sku_id, image_path ASC
+    WHERE image_order = 1
 ) pp ON k.tech_sku_id = pp.tech_sku_id;

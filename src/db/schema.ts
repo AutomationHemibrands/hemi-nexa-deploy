@@ -415,10 +415,14 @@ export const productHistoricCostsTable = pgTable(
 export const productPicturesTable = pgTable(
   'product_pictures',
   {
-    tech_sku_id: integer('tech_sku_id'),
-    image_path: varchar('image_path', { length: 255 })
+    tech_sku_id: integer('tech_sku_id').notNull(),
+    image_path: varchar('image_path', { length: 255 }).notNull(),
+    image_order: integer('image_order').notNull()
   },
-  (table) => [index('product_pictures_tech_sku_id').on(table.tech_sku_id)]
+  (table) => ({
+    pk: primaryKey({ columns: [table.tech_sku_id, table.image_order] }),
+    techSkuIdx: index('product_pictures_tech_sku_id_idx').on(table.tech_sku_id)
+  })
 );
 
 /* 
