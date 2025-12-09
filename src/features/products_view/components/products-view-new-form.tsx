@@ -107,9 +107,9 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
       product_height_mm: undefined,
       product_weight_kg: undefined,
       product_volume_ml: undefined,
-      box_length_mm: undefined,
-      box_width_mm: undefined,
-      box_height_mm: undefined,
+      carton_length_mm: undefined,
+      carton_width_mm: undefined,
+      carton_height_mm: undefined,
       pieces_per_polybag: undefined,
       polybag_per_pallet: undefined,
       carton_weight_kg: undefined,
@@ -420,20 +420,20 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
             <Grid>
               <FormInput
                 control={form.control}
-                name='box_length_mm'
-                label='Box Length (mm)'
+                name='carton_length_mm'
+                label='Carton Length (mm)'
                 type='number'
               />
               <FormInput
                 control={form.control}
-                name='box_width_mm'
-                label='Box Width (mm)'
+                name='carton_width_mm'
+                label='Carton Width (mm)'
                 type='number'
               />
               <FormInput
                 control={form.control}
-                name='box_height_mm'
-                label='Box Height (mm)'
+                name='carton_height_mm'
+                label='Carton Height (mm)'
                 type='number'
               />
               <FormInput

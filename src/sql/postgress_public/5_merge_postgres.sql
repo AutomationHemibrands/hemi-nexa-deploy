@@ -64,13 +64,13 @@ WHEN MATCHED AND (
     OR T.set_length_in IS DISTINCT FROM S.set_length_in
     OR T.set_height_in IS DISTINCT FROM S.set_height_in
     OR T.set_width_in IS DISTINCT FROM S.set_width_in
-    OR T.box_length_mm IS DISTINCT FROM S.box_length_mm
-    OR T.box_height_mm IS DISTINCT FROM S.box_height_mm
-    OR T.box_width_mm IS DISTINCT FROM S.box_width_mm
+    OR T.carton_length_mm IS DISTINCT FROM S.carton_length_mm
+    OR T.carton_height_mm IS DISTINCT FROM S.carton_height_mm
+    OR T.carton_width_mm IS DISTINCT FROM S.carton_width_mm
     OR T.carton_weight_kg IS DISTINCT FROM S.carton_weight_kg
-    OR T.box_length_in IS DISTINCT FROM S.box_length_in
-    OR T.box_height_in IS DISTINCT FROM S.box_height_in
-    OR T.box_width_in IS DISTINCT FROM S.box_width_in
+    OR T.carton_length_in IS DISTINCT FROM S.carton_length_in
+    OR T.carton_height_in IS DISTINCT FROM S.carton_height_in
+    OR T.carton_width_in IS DISTINCT FROM S.carton_width_in
     OR T.carton_weight_lb IS DISTINCT FROM S.carton_weight_lb
     OR T.pieces_per_polybag IS DISTINCT FROM S.pieces_per_polybag
     OR T.polybag_per_pallet IS DISTINCT FROM S.polybag_per_pallet
@@ -231,13 +231,13 @@ THEN UPDATE SET
     set_length_in = S.set_length_in,
     set_height_in = S.set_height_in,
     set_width_in = S.set_width_in,
-    box_length_mm = S.box_length_mm,
-    box_height_mm = S.box_height_mm,
-    box_width_mm = S.box_width_mm,
+    carton_length_mm = S.carton_length_mm,
+    carton_height_mm = S.carton_height_mm,
+    carton_width_mm = S.carton_width_mm,
     carton_weight_kg = S.carton_weight_kg,
-    box_length_in = S.box_length_in,
-    box_height_in = S.box_height_in,
-    box_width_in = S.box_width_in,
+    carton_length_in = S.carton_length_in,
+    carton_height_in = S.carton_height_in,
+    carton_width_in = S.carton_width_in,
     carton_weight_lb = S.carton_weight_lb,
     pieces_per_polybag = S.pieces_per_polybag,
     polybag_per_pallet = S.polybag_per_pallet,

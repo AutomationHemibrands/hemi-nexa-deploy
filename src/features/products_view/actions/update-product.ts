@@ -245,7 +245,7 @@ export const updateProduct = authActionClient
           'src/sql/Truncated Scripts/8_tariff_calculations_truncate.sql'
         );
         await runSqlFile(
-          'src/sql/Truncated Scripts/9_box_dims_calculations_truncate.sql'
+          'src/sql/Truncated Scripts/9_carton_dims_calculations_truncate.sql'
         );
         await runSqlFile(
           'src/sql/Truncated Scripts/10_optimal_cartons_per_pallet_truncate.sql'

@@ -451,20 +451,20 @@ export default function ProductViewForm({
               <Grid>
                 <FormInput
                   control={form.control}
-                  name='box_length_mm'
-                  label='Box Length (mm)'
+                  name='carton_length_mm'
+                  label='Carton Length (mm)'
                   type='number'
                 />
                 <FormInput
                   control={form.control}
-                  name='box_width_mm'
-                  label='Box Width (mm)'
+                  name='carton_width_mm'
+                  label='Carton Width (mm)'
                   type='number'
                 />
                 <FormInput
                   control={form.control}
-                  name='box_height_mm'
-                  label='Box Height (mm)'
+                  name='carton_height_mm'
+                  label='Carton Height (mm)'
                   type='number'
                 />
                 <FormInput
@@ -979,15 +979,15 @@ export default function ProductViewForm({
               <Grid>
                 <ReadField
                   label='Box Length (mm)'
-                  value={initialData.box_length_mm}
+                  value={initialData.carton_length_mm}
                 />
                 <ReadField
                   label='Box Width (mm)'
-                  value={initialData.box_width_mm}
+                  value={initialData.carton_width_mm}
                 />
                 <ReadField
                   label='Box Height (mm)'
-                  value={initialData.box_height_mm}
+                  value={initialData.carton_height_mm}
                 />
                 <ReadField
                   label='Pieces per Unit'

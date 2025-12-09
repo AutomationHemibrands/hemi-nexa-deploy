@@ -85,14 +85,14 @@ export const productViewTable = pgTable('product_view_table', {
   set_height_in: real('set_height_in'),
   set_width_in: real('set_width_in'),
 
-  box_length_mm: real('box_length_mm'),
-  box_height_mm: real('box_height_mm'),
-  box_width_mm: real('box_width_mm'),
+  carton_length_mm: real('carton_length_mm'),
+  carton_height_mm: real('carton_height_mm'),
+  carton_width_mm: real('carton_width_mm'),
   carton_weight_kg: real('carton_weight_kg'),
 
-  box_length_in: real('box_length_in'),
-  box_height_in: real('box_height_in'),
-  box_width_in: real('box_width_in'),
+  carton_length_in: real('carton_length_in'),
+  carton_height_in: real('carton_height_in'),
+  carton_width_in: real('carton_width_in'),
   carton_weight_lb: real('carton_weight_lb'),
 
   pieces_per_polybag: integer('pieces_per_polybag'),
@@ -315,9 +315,9 @@ export const productTable = pgTable('product', {
   product_weight_kg: real('product_weight_kg'),
   product_volume_ml: real('product_volume_ml'),
 
-  box_length_mm: real('box_length_mm'),
-  box_width_mm: real('box_width_mm'),
-  box_height_mm: real('box_height_mm'),
+  carton_length_mm: real('carton_length_mm'),
+  carton_width_mm: real('carton_width_mm'),
+  carton_height_mm: real('carton_height_mm'),
 
   pieces_per_polybag: integer('pieces_per_polybag'),
   polybag_per_pallet: integer('polybag_per_pallet'),

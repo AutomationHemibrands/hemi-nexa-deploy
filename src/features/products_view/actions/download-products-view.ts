@@ -345,41 +345,41 @@ const COLUMN_CONFIGS: Record<
     format: (_, row) => numberToFixed2(row.set_width_in)
   },
 
-  // Dimensiones de la Box/Cartón
-  box_length_mm: {
-    id: 'box_length_mm',
-    header: 'Box Length (mm)',
-    format: (_, row) => numberToFixed2(row.box_length_mm)
+  // Dimensiones de la carton/Cartón
+  carton_length_mm: {
+    id: 'carton_length_mm',
+    header: 'Carton Length (mm)',
+    format: (_, row) => numberToFixed2(row.carton_length_mm)
   },
-  box_height_mm: {
-    id: 'box_height_mm',
-    header: 'Box Height (mm)',
-    format: (_, row) => numberToFixed2(row.box_height_mm)
+  carton_height_mm: {
+    id: 'carton_height_mm',
+    header: 'Carton Height (mm)',
+    format: (_, row) => numberToFixed2(row.carton_height_mm)
   },
-  box_width_mm: {
-    id: 'box_width_mm',
-    header: 'Box Width (mm)',
-    format: (_, row) => numberToFixed2(row.box_width_mm)
+  carton_width_mm: {
+    id: 'carton_width_mm',
+    header: 'Carton Width (mm)',
+    format: (_, row) => numberToFixed2(row.carton_width_mm)
   },
   carton_weight_kg: {
     id: 'carton_weight_kg',
     header: 'Carton Weight (kg)',
     format: (_, row) => numberToFixed2(row.carton_weight_kg)
   },
-  box_length_in: {
-    id: 'box_length_in',
-    header: 'Box Length (in)',
-    format: (_, row) => numberToFixed2(row.box_length_in)
+  carton_length_in: {
+    id: 'carton_length_in',
+    header: 'carton Length (in)',
+    format: (_, row) => numberToFixed2(row.carton_length_in)
   },
-  box_height_in: {
-    id: 'box_height_in',
-    header: 'Box Height (in)',
-    format: (_, row) => numberToFixed2(row.box_height_in)
+  carton_height_in: {
+    id: 'carton_height_in',
+    header: 'carton Height (in)',
+    format: (_, row) => numberToFixed2(row.carton_height_in)
   },
-  box_width_in: {
-    id: 'box_width_in',
-    header: 'Box Width (in)',
-    format: (_, row) => numberToFixed2(row.box_width_in)
+  carton_width_in: {
+    id: 'carton_width_in',
+    header: 'carton Width (in)',
+    format: (_, row) => numberToFixed2(row.carton_width_in)
   },
   carton_weight_lb: {
     id: 'carton_weight_lb',
@@ -492,7 +492,7 @@ const COLUMN_CONFIGS: Record<
   // CBM/CFT y Logística
   case_cbm: {
     id: 'case_cbm',
-    header: 'CBM Box',
+    header: 'CBM carton',
     format: (_, row) => numberToFixed2(row.case_cbm)
   },
   cbm_const: {
@@ -502,7 +502,7 @@ const COLUMN_CONFIGS: Record<
   },
   case_cft: {
     id: 'case_cft',
-    header: 'CFT Box',
+    header: 'CFT carton',
     format: (_, row) => numberToFixed2(row.case_cft)
   },
   loading_type: {

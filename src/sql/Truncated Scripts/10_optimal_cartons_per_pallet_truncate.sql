@@ -18,22 +18,22 @@ SELECT
     p.tech_sku_id,
 
     /* TI Option 1 */
-    FLOOR(48.0 / NULLIF(bd.box_length_in, 0)) 
-        * FLOOR(40.0 / NULLIF(bd.box_width_in, 0))  AS ti_op1,
+    FLOOR(48.0 / NULLIF(bd.carton_length_in, 0)) 
+        * FLOOR(40.0 / NULLIF(bd.carton_width_in, 0))  AS ti_op1,
 
     /* TI Option 2 */
-    FLOOR(48.0 / NULLIF(bd.box_width_in, 0))  
-        * FLOOR(40.0 / NULLIF(bd.box_length_in, 0)) AS ti_op2,
+    FLOOR(48.0 / NULLIF(bd.carton_width_in, 0))  
+        * FLOOR(40.0 / NULLIF(bd.carton_length_in, 0)) AS ti_op2,
 
     /* HI calculation */
     CASE
-        WHEN FLOOR(84.0 / NULLIF(bd.box_height_in, 0)) * bd.box_height_in > 84.0
-            THEN FLOOR(84.0 / NULLIF(bd.box_height_in, 0))
-        ELSE CEIL(84.0 / NULLIF(bd.box_height_in, 0))
+        WHEN FLOOR(84.0 / NULLIF(bd.carton_height_in, 0)) * bd.carton_height_in > 84.0
+            THEN FLOOR(84.0 / NULLIF(bd.carton_height_in, 0))
+        ELSE CEIL(84.0 / NULLIF(bd.carton_height_in, 0))
     END AS hi
 
 FROM public.product p
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 
@@ -63,7 +63,7 @@ SELECT
         ELSE op.optimal_carton_per_pallet
     END AS optimal_carton_per_pallet
 FROM public.product p
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id 
 LEFT JOIN int.estimated_optimal_cpap_dims_restriction op
   ON op.tech_sku_id = p.tech_sku_id;

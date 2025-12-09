@@ -72,9 +72,9 @@ export const updateProductSchema = z
     product_weight_kg: z.coerce.number().optional().nullable(),
     product_volume_ml: z.coerce.number().optional().nullable(),
 
-    box_length_mm: z.coerce.number().optional().nullable(),
-    box_width_mm: z.coerce.number().optional().nullable(),
-    box_height_mm: z.coerce.number().optional().nullable(),
+    carton_length_mm: z.coerce.number().optional().nullable(),
+    carton_width_mm: z.coerce.number().optional().nullable(),
+    carton_height_mm: z.coerce.number().optional().nullable(),
 
     pieces_per_polybag: z.coerce.number().optional().nullable(),
     polybag_per_pallet: z.coerce.number().optional().nullable(),

@@ -43,7 +43,11 @@ export const REQUIRED_FIELDS: Record<ProductStatus, string[]> = {
     'loading_type',
     'notes',
     'hemicode',
-    'factory_mold'
+    'factory_mold',
+    'carton_length_mm',
+    'carton_height_mm',
+    'carton_width_mm',
+    'carton_weight_kg'
   ],
 
   INACTIVE: [

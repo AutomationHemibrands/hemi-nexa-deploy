@@ -71,13 +71,13 @@ SELECT
     ROUND((p.set_height_mm / 25.4)::numeric, 2),
     ROUND((p.set_width_mm / 25.4)::numeric, 2),
 
-    p.box_length_mm,
-    p.box_height_mm,
-    p.box_width_mm,
+    p.carton_length_mm,
+    p.carton_height_mm,
+    p.carton_width_mm,
     ROUND(p.carton_weight_kg::numeric, 2),
-    ROUND(bd.box_length_in::numeric, 2),
-    ROUND(bd.box_height_in::numeric, 2),
-    ROUND(bd.box_width_in::numeric, 2),
+    ROUND(bd.carton_length_in::numeric, 2),
+    ROUND(bd.carton_height_in::numeric, 2),
+    ROUND(bd.carton_width_in::numeric, 2),
     ROUND(bd.carton_weight_lb::numeric, 2),
 
     p.pieces_per_polybag,
@@ -194,7 +194,7 @@ SELECT
 FROM public.product p
 CROSS JOIN int.maximum_weight_in_container mw
 LEFT JOIN int.current_product_costs    cpc ON cpc.tech_sku_id = p.tech_sku_id
-INNER JOIN int.calc_box_dims          bd  ON bd.tech_sku_id = p.tech_sku_id
+INNER JOIN int.calc_carton_dims          bd  ON bd.tech_sku_id = p.tech_sku_id
 INNER JOIN int.product_hts            p_hts ON p_hts.tech_sku_id = p.tech_sku_id
 INNER JOIN int.calc_duties            td  ON td.tech_sku_id = p.tech_sku_id
 INNER JOIN int.calc_tariff            tarf ON tarf.tech_sku_id = p.tech_sku_id

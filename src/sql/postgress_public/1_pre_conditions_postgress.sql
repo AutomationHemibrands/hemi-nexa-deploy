@@ -572,15 +572,15 @@ LEFT JOIN dev.incoterm_cost_group tic
  AND UPPER(tic.cost_group)   = 'TARIFF';
 
 
-DROP TABLE IF EXISTS int.calc_box_dims;
+DROP TABLE IF EXISTS int.calc_carton_dims;
 SELECT
     p.tech_sku_id,
-    p.box_length_mm / 25.4 AS box_length_in,
-    p.box_height_mm / 25.4 AS box_height_in,
-    p.box_width_mm  / 25.4 AS box_width_in,
+    p.carton_length_mm / 25.4 AS carton_length_in,
+    p.carton_height_mm / 25.4 AS carton_height_in,
+    p.carton_width_mm  / 25.4 AS carton_width_in,
     p.carton_weight_kg * 2.204 AS carton_weight_lb,
-    ((p.box_height_mm / 1000) * (p.box_length_mm / 1000) * (p.box_width_mm / 1000)) + p.cbm_const AS case_cbm
-INTO int.calc_box_dims
+    ((p.carton_height_mm / 1000) * (p.carton_length_mm / 1000) * (p.carton_width_mm / 1000)) + p.cbm_const AS case_cbm
+INTO int.calc_carton_dims
 FROM dev.product p;
 
 DROP TABLE IF EXISTS int.common_cpap;
@@ -598,16 +598,16 @@ GROUP BY LOWER(factory_mold), case_pack;
 DROP TABLE IF EXISTS int.calc_estimated_cpap;
 SELECT 
     p.tech_sku_id,
-    FLOOR(48.0 / bd.box_length_in) * FLOOR(40.0 / bd.box_width_in)  AS ti_op1,
-    FLOOR(48.0 / bd.box_width_in)  * FLOOR(40.0 / bd.box_length_in) AS ti_op2,
+    FLOOR(48.0 / bd.carton_length_in) * FLOOR(40.0 / bd.carton_width_in)  AS ti_op1,
+    FLOOR(48.0 / bd.carton_width_in)  * FLOOR(40.0 / bd.carton_length_in) AS ti_op2,
     CASE 
-        WHEN FLOOR(84.0 / bd.box_height_in) * bd.box_height_in > 84.0 
-            THEN FLOOR(84.0 / bd.box_height_in)
-        ELSE CEIL(84.0 / bd.box_height_in) 
+        WHEN FLOOR(84.0 / bd.carton_height_in) * bd.carton_height_in > 84.0 
+            THEN FLOOR(84.0 / bd.carton_height_in)
+        ELSE CEIL(84.0 / bd.carton_height_in) 
     END AS hi
 INTO int.calc_estimated_cpap
 FROM dev.product p
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 DROP TABLE IF EXISTS int.estimated_optimal_cpap_dims_restriction;
@@ -635,7 +635,7 @@ SELECT
         ELSE op.optimal_carton_per_pallet
     END AS optimal_carton_per_pallet
 FROM dev.product p
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id 
 LEFT JOIN int.estimated_optimal_cpap_dims_restriction op
   ON op.tech_sku_id = p.tech_sku_id;
@@ -712,7 +712,7 @@ INTO int.calc_40hc
 FROM dev.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_40hc_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 -- calc_45hc
@@ -786,7 +786,7 @@ INTO int.calc_45hc
 FROM dev.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_45hc_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 -- calc_40std
@@ -860,7 +860,7 @@ INTO int.calc_40std
 FROM dev.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_40std_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 -- calc_20std
@@ -934,7 +934,7 @@ INTO int.calc_20std
 FROM dev.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_20std_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 -- calc_53ft
@@ -1008,7 +1008,7 @@ INTO int.calc_53ft
 FROM dev.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_53ft_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;
 
 -- vigent_ground_freights_parameters

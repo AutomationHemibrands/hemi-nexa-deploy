@@ -55,9 +55,9 @@ export const productBaseSchema = z.object({
   product_weight_kg: z.number().optional(),
   product_volume_ml: z.number().optional(),
 
-  box_length_mm: z.number().optional(),
-  box_width_mm: z.number().optional(),
-  box_height_mm: z.number().optional(),
+  carton_length_mm: z.number().optional(),
+  carton_width_mm: z.number().optional(),
+  carton_height_mm: z.number().optional(),
 
   pieces_per_polybag: z.number().optional(),
   polybag_per_pallet: z.number().optional(),

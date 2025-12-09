@@ -13,8 +13,8 @@ INSERT INTO int.kit_view (
     set_length_mm, set_height_mm, set_width_mm, set_weight_kg,
     set_weight_lb, set_length_in, set_height_in, set_width_in,
 
-    box_length_mm, box_height_mm, box_width_mm,
-    carton_weight_kg, box_length_in, box_height_in, box_width_in, carton_weight_lb,
+    carton_length_mm, carton_height_mm, carton_width_mm,
+    carton_weight_kg, carton_length_in, carton_height_in, carton_width_in, carton_weight_lb,
 
     pieces_per_polybag, polybag_per_pallet, polybag_pallet_type,
     polybag_product_pallets_per_40hc, polybag_product_pallets_per_45hc, 
@@ -123,13 +123,13 @@ SELECT
     ROUND((k.set_height_mm/25.4)::numeric, 2),
     ROUND((k.set_width_mm/25.4)::numeric, 2),
 
-    k.box_length_mm,
-    k.box_height_mm,
-    k.box_width_mm,
+    k.carton_length_mm,
+    k.carton_height_mm,
+    k.carton_width_mm,
     ROUND((k.carton_weight_kg)::numeric,2),
-    ROUND((bd_k.box_length_in)::numeric,2),
-    ROUND((bd_k.box_height_in)::numeric,2),
-    ROUND((bd_k.box_width_in)::numeric,2),
+    ROUND((bd_k.carton_length_in)::numeric,2),
+    ROUND((bd_k.carton_height_in)::numeric,2),
+    ROUND((bd_k.carton_width_in)::numeric,2),
     ROUND((bd_k.carton_weight_lb)::numeric,2),
 
     k.pieces_per_polybag,
@@ -232,7 +232,7 @@ SELECT
     kac.kit_cost_53ft
 FROM public.product k
 CROSS JOIN int.maximum_weight_in_container mw
-LEFT JOIN int.calc_box_dims bd_k ON bd_k.tech_sku_id = k.tech_sku_id
+LEFT JOIN int.calc_carton_dims bd_k ON bd_k.tech_sku_id = k.tech_sku_id
 LEFT JOIN int.product_hts p_hts ON p_hts.tech_sku_id = k.tech_sku_id
 LEFT JOIN int.common_cpap cpap_k ON LOWER(k.factory_mold) = LOWER(cpap_k.mold_key) AND k.case_pack = cpap_k.case_pack
 LEFT JOIN int.estimated_optimal_cpap est_k ON est_k.tech_sku_id = k.tech_sku_id

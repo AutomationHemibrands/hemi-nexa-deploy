@@ -92,5 +92,5 @@ SELECT
 FROM public.product p
 CROSS JOIN int.maximum_weight_in_container mw
 CROSS JOIN int.max_capacity_40hc_cbm cap
-LEFT JOIN int.calc_box_dims bd
+LEFT JOIN int.calc_carton_dims bd
   ON bd.tech_sku_id = p.tech_sku_id;

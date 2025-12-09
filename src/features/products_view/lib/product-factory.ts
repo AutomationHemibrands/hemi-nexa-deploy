@@ -68,9 +68,9 @@ export interface ProductInput {
   product_volume_ml?: number; // real
 
   // Dimensiones y Peso de la Caja
-  box_length_mm?: number; // real
-  box_width_mm?: number; // real
-  box_height_mm?: number; // real
+  carton_length_mm?: number; // real
+  carton_width_mm?: number; // real
+  carton_height_mm?: number; // real
   carton_weight_kg?: number; // real
 
   // Dimensiones del Pallet del Vendedor
@@ -217,9 +217,9 @@ export function createProductData(
     product_height_mm: input.product_height_mm,
     product_weight_kg: input.product_weight_kg,
     product_volume_ml: input.product_volume_ml,
-    box_length_mm: input.box_length_mm,
-    box_width_mm: input.box_width_mm,
-    box_height_mm: input.box_height_mm,
+    carton_length_mm: input.carton_length_mm,
+    carton_width_mm: input.carton_width_mm,
+    carton_height_mm: input.carton_height_mm,
     carton_weight_kg: input.carton_weight_kg,
     vendor_pallet_lenght: input.vendor_pallet_lenght,
     vendor_pallet_width: input.vendor_pallet_width,

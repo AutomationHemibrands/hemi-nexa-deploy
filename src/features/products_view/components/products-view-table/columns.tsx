@@ -567,24 +567,24 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
 
   /// === Dimensiones del Empaque (Caja/Cartón) === ///
   {
-    accessorKey: 'box_length_mm',
-    header: 'Box L (mm)',
+    accessorKey: 'carton_length_mm',
+    header: 'Carton L (mm)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>
     )
   },
   {
-    accessorKey: 'box_height_mm',
-    header: 'Box H (mm)',
+    accessorKey: 'carton_height_mm',
+    header: 'Carton H (mm)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>
     )
   },
   {
-    accessorKey: 'box_width_mm',
-    header: 'Box W (mm)',
+    accessorKey: 'carton_width_mm',
+    header: 'Carton W (mm)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>
@@ -599,24 +599,24 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'box_length_in',
-    header: 'Box L (in)',
+    accessorKey: 'carton_length_in',
+    header: 'Carton L (in)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>
     )
   },
   {
-    accessorKey: 'box_height_in',
-    header: 'Box H (in)',
+    accessorKey: 'carton_height_in',
+    header: 'Carton H (in)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>
     )
   },
   {
-    accessorKey: 'box_width_in',
-    header: 'Box W (in)',
+    accessorKey: 'carton_width_in',
+    header: 'Carton W (in)',
     size: 100,
     cell: ({ cell }) => (
       <div className='text-right'>{cell.getValue<number>()?.toFixed(2)}</div>

@@ -13,6 +13,12 @@ export const STOCK_OPTIONS = [
   { id: 'false', label: 'Without Stock' }
 ];
 
+export const TYPE_OPTIONS = [
+  { id: 'KIT', label: 'KIT' },
+  { id: 'PRODUCT', label: 'PRODUCT' },
+  { id: 'PRODUCT_KIT_SELLABLE', label: 'PRODUCT KIT SELLABLE' }
+];
+
 // Product Status
 export enum Status {
   ACTIVE = 'ACTIVE',

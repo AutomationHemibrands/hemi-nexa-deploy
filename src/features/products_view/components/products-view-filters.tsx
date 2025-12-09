@@ -51,6 +51,14 @@ export function ProductsViewFilters() {
     })
   );
 
+  const [type, setType] = useQueryState(
+    'type',
+    productsViewSearchParams.type.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
   const [vendor, setVendor] = useQueryState(
     'vendor',
     productsViewSearchParams.vendor.withOptions({
@@ -504,7 +512,7 @@ export function ProductsViewFilters() {
           options={STOCK_OPTIONS}
           placeholder='Stock'
           isLoading={false}
-          className='h-9 w-40 lg:w-48'
+          className='h-9 w-40 lg:w-25'
         />
 
         <DataTableFacetedFilter
