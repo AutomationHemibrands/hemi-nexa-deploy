@@ -135,6 +135,33 @@ export const navItems: NavItem[] = [
         shortcut: ['', '']
       }
     ]
+  },
+  {
+    title: 'Bulk Edit',
+    url: '/dashboard/edit',
+    icon: 'list',
+    shortcut: ['', ''],
+    isActive: false,
+    items: [
+      {
+        title: 'Atributes',
+        url: '/dashboard/edit/atributes',
+        icon: 'receipt',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Hemicode',
+        url: '/dashboard/edit/hemicode',
+        icon: 'barcode',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Status',
+        url: '/dashboard/edit/status',
+        icon: 'globe',
+        shortcut: ['', '']
+      }
+    ]
   }
   /*  {
     title: 'Products',

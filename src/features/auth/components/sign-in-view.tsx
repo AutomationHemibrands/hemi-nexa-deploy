@@ -12,7 +12,7 @@ export default function SignInViewPage() {
           className='absolute inset-0'
           style={{
             background:
-              'linear-gradient(135deg, var(--color-primary) 0%, #1e1e1e 80%)'
+              'linear-gradient(135deg, var(--color-orange-700) 0%, #1e1e1e 80%)'
           }}
         />
 
