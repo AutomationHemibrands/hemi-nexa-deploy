@@ -127,6 +127,11 @@ export interface ProductInput {
   project_id?: string; // varchar(20)
 }
 
+export interface BulkHemicodeUpdateInput {
+  old_hemicode: string;
+  new_hemicode: string;
+}
+
 // Función central de la fábrica: transforma el input de Zod/Formulario a la estructura de Drizzle.
 export function createProductData(
   input: ProductInput,
