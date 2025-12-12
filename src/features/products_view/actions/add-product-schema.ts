@@ -168,6 +168,8 @@ export const addProductSchema = z
         break;
       case 'INACTIVE':
         required = REQUIRED_FIELDS.INACTIVE;
+      case 'GS':
+        required = REQUIRED_FIELDS.GS;
         break;
     }
 

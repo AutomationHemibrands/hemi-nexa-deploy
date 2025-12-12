@@ -7,6 +7,7 @@ import { productTable, productHistoricCostsTable } from '@/db/schema';
 import { revalidatePath } from 'next/cache';
 import { eq } from 'drizzle-orm';
 import { COST_MAP } from '@/constants/data';
+import { getVendorPrefix } from '../data/get-vendor-prefix';
 
 export const addProduct = authActionClient
   .metadata({ actionName: 'createProduct' })
@@ -44,7 +45,8 @@ export const addProduct = authActionClient
       .returning({
         id: productTable.tech_sku_id,
         hemicode: productTable.hemicode,
-        status: productTable.status
+        status: productTable.status,
+        vendor: productTable.vendor
       });
 
     const techSkuId = newProduct.id;
@@ -53,6 +55,21 @@ export const addProduct = authActionClient
     //If the product is a project without hemicode, assign one by default
     if (newProduct.status === 'PROJECT' && !finalHemicode) {
       finalHemicode = `PROJ-${techSkuId}`;
+      await db
+        .update(productTable)
+        .set({ hemicode: finalHemicode })
+        .where(eq(productTable.tech_sku_id, techSkuId));
+    }
+
+    if (newProduct.status === 'GS' && !finalHemicode) {
+      let vendorPrefix = await getVendorPrefix(newProduct.vendor);
+
+      if (!vendorPrefix) {
+        vendorPrefix = 'AUX';
+      }
+
+      finalHemicode = `GS-${vendorPrefix}-${techSkuId}`;
+
       await db
         .update(productTable)
         .set({ hemicode: finalHemicode })

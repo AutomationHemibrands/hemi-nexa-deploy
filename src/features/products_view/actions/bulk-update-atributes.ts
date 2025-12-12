@@ -233,7 +233,8 @@ export const bulkUpdateAtributes = authActionClient
       // Mínimo un Incoterm con valor para ACTIVE/PROJECT (Validación de Valor)
       const isProductActiveOrProject =
         currentStatus.toUpperCase() === 'ACTIVE' ||
-        currentStatus.toUpperCase() === 'PROJECT';
+        currentStatus.toUpperCase() === 'PROJECT' ||
+        currentStatus.toUpperCase() === 'GS';
 
       if (isUpdatingAnyIncoterm && isProductActiveOrProject) {
         const hasValueInFile = incotermColumnsInFile.some((key) => {

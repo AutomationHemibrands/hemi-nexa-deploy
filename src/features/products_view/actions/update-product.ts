@@ -96,7 +96,7 @@ export const updateProduct = authActionClient
       | undefined;
     if (
       status &&
-      (status === 'ACTIVE' || status === 'PROJECT') &&
+      (status === 'ACTIVE' || status === 'PROJECT' || status === 'GS') &&
       costsAfterCount === 0
     ) {
       throw new Error(

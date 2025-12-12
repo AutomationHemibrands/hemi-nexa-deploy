@@ -14,12 +14,13 @@ import Link from 'next/link';
 import { ProductsActiveBulkAddModal } from './products-active-bulk-add-modal';
 import { ProductsInactiveBulkAddModal } from './products-inactive-bulk-add-modal';
 import { ProductsProjectBulkAddModal } from './products-project-bulk-add-modal';
-/* import { ProductsGlobalSourcingBulkAddModal } from './products-global-sourcing-bulk-add-modal'; */
+import { ProductsGSBulkAddModal } from './products-gs-bulk-add-modal';
 
 export function ProductsViewActions() {
   const openActive = () => NiceModal.show(ProductsActiveBulkAddModal);
   const openProject = () => NiceModal.show(ProductsProjectBulkAddModal);
   const openInactive = () => NiceModal.show(ProductsInactiveBulkAddModal);
+  const openGS = () => NiceModal.show(ProductsGSBulkAddModal);
 
   /* const openGlobal = () => NiceModal.show(ProductsGlobalSourcingBulkAddModal); */
 
@@ -40,9 +41,7 @@ export function ProductsViewActions() {
           <DropdownMenuItem onSelect={openProject}>
             Bulk Project
           </DropdownMenuItem>
-          <DropdownMenuItem
-            className='cursor-pointer' /* onSelect={openGlobal} */
-          >
+          <DropdownMenuItem className='cursor-pointer' onSelect={openGS}>
             Bulk Global Sourcing
           </DropdownMenuItem>
         </DropdownMenuContent>

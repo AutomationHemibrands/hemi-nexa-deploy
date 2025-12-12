@@ -144,6 +144,9 @@ export const updateProductSchema = z
       case 'INACTIVE':
         required = REQUIRED_FIELDS.INACTIVE;
         break;
+      case 'GS':
+        required = REQUIRED_FIELDS.GS;
+        break;
     }
 
     required.forEach((field) => {
