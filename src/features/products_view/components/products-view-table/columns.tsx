@@ -149,22 +149,41 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
   },
   {
     accessorKey: 'status',
-    header: ({ column }: { column: Column<ProductsViewTable, unknown> }) => (
+    header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Status' pin={false} />
     ),
-    cell: ({ cell }) => {
-      const status = cell.getValue<ProductsViewTable['status']>();
-      let variant: 'default' | 'secondary' | 'destructive' | 'outline' =
-        'secondary';
+    cell: ({ row }) => {
+      const status = row.getValue<ProductsViewTable['status']>('status');
+      const inventoryToday = row.original.inventory_today ?? 0;
+
+      let variant:
+        | 'default'
+        | 'project'
+        | 'sourcing'
+        | 'destructive'
+        | 'warning'
+        | 'outline' = 'outline';
 
       if (status === 'ACTIVE') {
         variant = 'default';
       } else if (status === 'PROJECT') {
-        variant = 'outline';
-      } else if (status === 'Discontinued' || status === 'INACTIVE') {
+        variant = 'project';
+      } else if (status === 'GS') {
+        variant = 'sourcing';
+      } else if (status === 'INACTIVE') {
         variant = 'destructive';
-      }
 
+        // Discontinued
+        if (inventoryToday > 0) {
+          return (
+            <div className='flex flex-col gap-1'>
+              <Badge variant='warning' className='capitalize'>
+                DISCONTINUED
+              </Badge>
+            </div>
+          );
+        }
+      }
       return (
         <Badge variant={variant} className='capitalize'>
           {status}

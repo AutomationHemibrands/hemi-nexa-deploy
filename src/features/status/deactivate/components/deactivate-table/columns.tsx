@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-header';
 import { ProductTable } from '@/db/schema';
-import { Column, ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@tanstack/react-table';
 
 export const columns: ColumnDef<ProductTable>[] = [
   {
@@ -47,19 +47,27 @@ export const columns: ColumnDef<ProductTable>[] = [
   },
   {
     accessorKey: 'status',
-    header: ({ column }: { column: Column<ProductTable, unknown> }) => (
+    header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Status' pin={false} />
     ),
-    cell: ({ cell }) => {
-      const status = cell.getValue<ProductTable['status']>();
-      let variant: 'default' | 'secondary' | 'destructive' | 'outline' =
-        'secondary';
+    cell: ({ row }) => {
+      const status = row.getValue<ProductTable['status']>('status');
+
+      let variant:
+        | 'default'
+        | 'project'
+        | 'sourcing'
+        | 'destructive'
+        | 'warning'
+        | 'outline' = 'outline';
 
       if (status === 'ACTIVE') {
         variant = 'default';
       } else if (status === 'PROJECT') {
-        variant = 'outline';
-      } else if (status === 'Discontinued' || status === 'INACTIVE') {
+        variant = 'project';
+      } else if (status === 'GS') {
+        variant = 'sourcing';
+      } else if (status === 'INACTIVE') {
         variant = 'destructive';
       }
 

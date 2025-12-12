@@ -9,14 +9,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'border-transparent bg-green-700 text-primary-foreground [a&]:hover:bg-primary/90',
-        secondary:
-          'border-transparent bg-primary text-secondary-foreground [a&]:hover:bg-secondary/90',
-        destructive:
-          'border-transparent bg-red-700 text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-red-700',
+        default: 'border-transparent bg-green-800 text-primary-foreground',
+        project: 'border-transparent bg-green-600 text-primary-foreground',
+        sourcing: 'border-transparent bg-green-400 text-primary-foreground',
+        destructive: 'border-transparent bg-red-700 text-white dark:bg-red-700',
+        warning: 'border-transparent bg-orange-500 text-white',
         outline:
-          'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground'
+          'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
+        secondary:
+          'border-transparent bg-primary text-secondary-foreground [a&]:hover:bg-secondary/90'
       }
     },
     defaultVariants: {
