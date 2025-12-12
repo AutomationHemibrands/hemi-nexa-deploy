@@ -92,9 +92,9 @@ export const updateProductSchema = z
     loading_type: z.string().optional().nullable(),
     hts_product_subtype: z.string().optional().nullable(),
 
-    polybag_to_case_length_mm: z.coerce.number().optional().nullable(),
-    polybag_to_case_width_mm: z.coerce.number().optional().nullable(),
-    polybag_to_case_height_mm: z.coerce.number().optional().nullable(),
+    polybag_to_carton_length_mm: z.coerce.number().optional().nullable(),
+    polybag_to_carton_width_mm: z.coerce.number().optional().nullable(),
+    polybag_to_carton_height_mm: z.coerce.number().optional().nullable(),
 
     polybag_product_pallets_per_40hc: z.coerce.number().optional().nullable(),
     polybag_length_mm: z.coerce.number().optional().nullable(),

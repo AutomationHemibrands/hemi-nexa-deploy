@@ -668,20 +668,20 @@ export default function ProductViewForm({
               <Grid>
                 <FormInput
                   control={form.control}
-                  name='polybag_to_case_length_mm'
-                  label='Polybag -> Case Length (mm)'
+                  name='polybag_to_carton_length_mm'
+                  label='Polybag -> Carton Length (mm)'
                   type='number'
                 />
                 <FormInput
                   control={form.control}
-                  name='polybag_to_case_width_mm'
-                  label='Polybag -> Case Width (mm)'
+                  name='polybag_to_carton_width_mm'
+                  label='Polybag -> Carton Width (mm)'
                   type='number'
                 />
                 <FormInput
                   control={form.control}
-                  name='polybag_to_case_height_mm'
-                  label='Polybag -> Case Height (mm)'
+                  name='polybag_to_carton_height_mm'
+                  label='Polybag -> Carton Height (mm)'
                   type='number'
                 />
                 <FormInput
@@ -978,15 +978,15 @@ export default function ProductViewForm({
             <Section title='Packaging Dimensions'>
               <Grid>
                 <ReadField
-                  label='Box Length (mm)'
+                  label='Carton Length (mm)'
                   value={initialData.carton_length_mm}
                 />
                 <ReadField
-                  label='Box Width (mm)'
+                  label='Carton Width (mm)'
                   value={initialData.carton_width_mm}
                 />
                 <ReadField
-                  label='Box Height (mm)'
+                  label='Carton Height (mm)'
                   value={initialData.carton_height_mm}
                 />
                 <ReadField
@@ -1055,15 +1055,15 @@ export default function ProductViewForm({
               <Grid>
                 <ReadField
                   label='Polybag -> Case Length (mm)'
-                  value={initialData.polybag_to_case_length_mm}
+                  value={initialData.polybag_to_carton_length_mm}
                 />
                 <ReadField
                   label='Polybag -> Case Width (mm)'
-                  value={initialData.polybag_to_case_width_mm}
+                  value={initialData.polybag_to_carton_width_mm}
                 />
                 <ReadField
                   label='Polybag -> Case Height (mm)'
-                  value={initialData.polybag_to_case_height_mm}
+                  value={initialData.polybag_to_carton_height_mm}
                 />
                 <ReadField
                   label='Polybag pallets per 40hc'

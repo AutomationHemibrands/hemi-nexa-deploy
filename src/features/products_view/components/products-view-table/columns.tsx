@@ -748,7 +748,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
 
   /// === Dimensiones Polybag a Caja (Métrico/Imperial) === ///
   {
-    accessorKey: 'polybag_to_case_length_mm',
+    accessorKey: 'polybag_to_carton_length_mm',
     header: 'P/C L (mm)',
     size: 110,
     cell: ({ cell }) => (
@@ -756,7 +756,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'polybag_to_case_width_mm',
+    accessorKey: 'polybag_to_carton_width_mm',
     header: 'P/C W (mm)',
     size: 110,
     cell: ({ cell }) => (
@@ -764,7 +764,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'polybag_to_case_height_mm',
+    accessorKey: 'polybag_to_carton_height_mm',
     header: 'P/C H (mm)',
     size: 110,
     cell: ({ cell }) => (
@@ -772,7 +772,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'polybag_to_case_length_in',
+    accessorKey: 'polybag_to_carton_length_in',
     header: 'P/C L (in)',
     size: 110,
     cell: ({ cell }) => (
@@ -780,7 +780,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'polybag_to_case_width_in',
+    accessorKey: 'polybag_to_carton_width_in',
     header: 'P/C W (in)',
     size: 110,
     cell: ({ cell }) => (
@@ -788,7 +788,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
     )
   },
   {
-    accessorKey: 'polybag_to_case_height_in',
+    accessorKey: 'polybag_to_carton_height_in',
     header: 'P/C H (in)',
     size: 110,
     cell: ({ cell }) => (

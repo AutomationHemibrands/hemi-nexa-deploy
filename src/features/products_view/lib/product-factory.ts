@@ -89,9 +89,9 @@ export interface ProductInput {
   hts_product_subtype?: string; // varchar(200)
 
   // Dimensiones de Polybag a Caja
-  polybag_to_case_length_mm?: number; // real
-  polybag_to_case_width_mm?: number; // real
-  polybag_to_case_height_mm?: number; // real
+  polybag_to_carton_length_mm?: number; // real
+  polybag_to_carton_width_mm?: number; // real
+  polybag_to_carton_height_mm?: number; // real
 
   // Pallets de Polybag por Contenedor
   polybag_product_pallets_per_40hc?: number; // integer
@@ -229,9 +229,9 @@ export function createProductData(
     vendor_pallet_lenght: input.vendor_pallet_lenght,
     vendor_pallet_width: input.vendor_pallet_width,
     vendor_pallet_height: input.vendor_pallet_height,
-    polybag_to_case_length_mm: input.polybag_to_case_length_mm,
-    polybag_to_case_width_mm: input.polybag_to_case_width_mm,
-    polybag_to_case_height_mm: input.polybag_to_case_height_mm,
+    polybag_to_carton_length_mm: input.polybag_to_carton_length_mm,
+    polybag_to_carton_width_mm: input.polybag_to_carton_width_mm,
+    polybag_to_carton_height_mm: input.polybag_to_carton_height_mm,
     polybag_length_mm: input.polybag_length_mm,
     polybag_width_mm: input.polybag_width_mm,
     polybag_height_mm: input.polybag_height_mm,

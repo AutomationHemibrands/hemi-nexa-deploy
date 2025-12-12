@@ -96,12 +96,12 @@ SELECT
     ROUND((p.polybag_width_mm / 25.4)::numeric, 2),
     ROUND((p.polybag_height_mm / 25.4)::numeric, 2),
 
-    p.polybag_to_case_length_mm,
-    p.polybag_to_case_width_mm,
-    p.polybag_to_case_height_mm,
-    ROUND((p.polybag_to_case_length_mm / 25.4)::numeric, 2),
-    ROUND((p.polybag_to_case_width_mm / 25.4)::numeric, 2),
-    ROUND((p.polybag_to_case_height_mm / 25.4)::numeric, 2),
+    p.polybag_to_carton_length_mm,
+    p.polybag_to_carton_width_mm,
+    p.polybag_to_carton_height_mm,
+    ROUND((p.polybag_to_carton_length_mm / 25.4)::numeric, 2),
+    ROUND((p.polybag_to_carton_width_mm / 25.4)::numeric, 2),
+    ROUND((p.polybag_to_carton_height_mm / 25.4)::numeric, 2),
 
     ROUND(bd.case_cbm::numeric, 4),
     p.cbm_const,

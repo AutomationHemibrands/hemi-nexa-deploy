@@ -86,12 +86,12 @@ WHEN MATCHED AND (
     OR T.polybag_length_in IS DISTINCT FROM S.polybag_length_in
     OR T.polybag_width_in IS DISTINCT FROM S.polybag_width_in
     OR T.polybag_height_in IS DISTINCT FROM S.polybag_height_in
-    OR T.polybag_to_case_length_mm IS DISTINCT FROM S.polybag_to_case_length_mm
-    OR T.polybag_to_case_width_mm IS DISTINCT FROM S.polybag_to_case_width_mm
-    OR T.polybag_to_case_height_mm IS DISTINCT FROM S.polybag_to_case_height_mm
-    OR T.polybag_to_case_length_in IS DISTINCT FROM S.polybag_to_case_length_in
-    OR T.polybag_to_case_width_in IS DISTINCT FROM S.polybag_to_case_width_in
-    OR T.polybag_to_case_height_in IS DISTINCT FROM S.polybag_to_case_height_in
+    OR T.polybag_to_carton_length_mm IS DISTINCT FROM S.polybag_to_carton_length_mm
+    OR T.polybag_to_carton_width_mm IS DISTINCT FROM S.polybag_to_carton_width_mm
+    OR T.polybag_to_carton_height_mm IS DISTINCT FROM S.polybag_to_carton_height_mm
+    OR T.polybag_to_carton_length_in IS DISTINCT FROM S.polybag_to_carton_length_in
+    OR T.polybag_to_carton_width_in IS DISTINCT FROM S.polybag_to_carton_width_in
+    OR T.polybag_to_carton_height_in IS DISTINCT FROM S.polybag_to_carton_height_in
     OR T.case_cbm IS DISTINCT FROM S.case_cbm
     OR T.cbm_const IS DISTINCT FROM S.cbm_const
     OR T.case_cft IS DISTINCT FROM S.case_cft
@@ -253,12 +253,12 @@ THEN UPDATE SET
     polybag_length_in = S.polybag_length_in,
     polybag_width_in = S.polybag_width_in,
     polybag_height_in = S.polybag_height_in,
-    polybag_to_case_length_mm = S.polybag_to_case_length_mm,
-    polybag_to_case_width_mm = S.polybag_to_case_width_mm,
-    polybag_to_case_height_mm = S.polybag_to_case_height_mm,
-    polybag_to_case_length_in = S.polybag_to_case_length_in,
-    polybag_to_case_width_in = S.polybag_to_case_width_in,
-    polybag_to_case_height_in = S.polybag_to_case_height_in,
+    polybag_to_carton_length_mm = S.polybag_to_carton_length_mm,
+    polybag_to_carton_width_mm = S.polybag_to_carton_width_mm,
+    polybag_to_carton_height_mm = S.polybag_to_carton_height_mm,
+    polybag_to_carton_length_in = S.polybag_to_carton_length_in,
+    polybag_to_carton_width_in = S.polybag_to_carton_width_in,
+    polybag_to_carton_height_in = S.polybag_to_carton_height_in,
     case_cbm = S.case_cbm,
     cbm_const = S.cbm_const,
     case_cft = S.case_cft,

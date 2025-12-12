@@ -121,9 +121,9 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
       carton_per_american_pallet: undefined,
       loading_type: '',
       hts_product_subtype: '',
-      polybag_to_case_length_mm: undefined,
-      polybag_to_case_width_mm: undefined,
-      polybag_to_case_height_mm: undefined,
+      polybag_to_carton_length_mm: undefined,
+      polybag_to_carton_width_mm: undefined,
+      polybag_to_carton_height_mm: undefined,
       polybag_product_pallets_per_40hc: undefined,
       polybag_length_mm: undefined,
       polybag_width_mm: undefined,
@@ -637,19 +637,19 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
             <Grid>
               <FormInput
                 control={form.control}
-                name='polybag_to_case_length_mm'
+                name='polybag_to_carton_length_mm'
                 label='Polybag -> Case Length (mm)'
                 type='number'
               />
               <FormInput
                 control={form.control}
-                name='polybag_to_case_width_mm'
+                name='polybag_to_carton_width_mm'
                 label='Polybag -> Case Width (mm)'
                 type='number'
               />
               <FormInput
                 control={form.control}
-                name='polybag_to_case_height_mm'
+                name='polybag_to_carton_height_mm'
                 label='Polybag -> Case Height (mm)'
                 type='number'
               />

@@ -458,35 +458,35 @@ const COLUMN_CONFIGS: Record<
     header: 'Polybag Height (in)',
     format: (_, row) => numberToFixed2(row.polybag_height_in)
   },
-  polybag_to_case_length_mm: {
-    id: 'polybag_to_case_length_mm',
-    header: 'Pokybag to Case Length (mm)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_length_mm)
+  polybag_to_carton_length_mm: {
+    id: 'polybag_to_carton_length_mm',
+    header: 'Pokybag to Carton Length (mm)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_length_mm)
   },
-  polybag_to_case_width_mm: {
-    id: 'polybag_to_case_width_mm',
-    header: 'Polybag to Case width (mm)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_width_mm)
+  polybag_to_carton_width_mm: {
+    id: 'polybag_to_carton_width_mm',
+    header: 'Polybag to Carton width (mm)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_width_mm)
   },
-  polybag_to_case_height_mm: {
-    id: 'polybag_to_case_height_mm',
-    header: 'Polybag to case height (mm)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_height_mm)
+  polybag_to_carton_height_mm: {
+    id: 'polybag_to_carton_height_mm',
+    header: 'Polybag to Carton height (mm)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_height_mm)
   },
-  polybag_to_case_length_in: {
-    id: 'polybag_to_case_length_in',
-    header: 'Polybag to case length (in)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_length_in)
+  polybag_to_carton_length_in: {
+    id: 'polybag_to_carton_length_in',
+    header: 'Polybag to Carton length (in)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_length_in)
   },
-  polybag_to_case_width_in: {
-    id: 'polybag_to_case_width_in',
-    header: 'Polybag to case width (in)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_width_in)
+  polybag_to_carton_width_in: {
+    id: 'polybag_to_carton_width_in',
+    header: 'Polybag to Carton width (in)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_width_in)
   },
-  polybag_to_case_height_in: {
-    id: 'polybag_to_case_height_in',
-    header: 'Polybag to case height (in)',
-    format: (_, row) => numberToFixed2(row.polybag_to_case_height_in)
+  polybag_to_carton_height_in: {
+    id: 'polybag_to_carton_height_in',
+    header: 'Polybag to Carton height (in)',
+    format: (_, row) => numberToFixed2(row.polybag_to_carton_height_in)
   },
 
   // CBM/CFT y Logística

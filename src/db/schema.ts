@@ -116,13 +116,13 @@ export const productViewTable = pgTable('product_view_table', {
   polybag_width_in: real('polybag_width_in'),
   polybag_height_in: real('polybag_height_in'),
 
-  polybag_to_case_length_mm: real('polybag_to_case_length_mm'),
-  polybag_to_case_width_mm: real('polybag_to_case_width_mm'),
-  polybag_to_case_height_mm: real('polybag_to_case_height_mm'),
+  polybag_to_carton_length_mm: real('polybag_to_carton_length_mm'),
+  polybag_to_carton_width_mm: real('polybag_to_carton_width_mm'),
+  polybag_to_carton_height_mm: real('polybag_to_carton_height_mm'),
 
-  polybag_to_case_length_in: real('polybag_to_case_length_in'),
-  polybag_to_case_width_in: real('polybag_to_case_width_in'),
-  polybag_to_case_height_in: real('polybag_to_case_height_in'),
+  polybag_to_carton_length_in: real('polybag_to_carton_length_in'),
+  polybag_to_carton_width_in: real('polybag_to_carton_width_in'),
+  polybag_to_carton_height_in: real('polybag_to_carton_height_in'),
 
   case_cbm: real('case_cbm'),
   cbm_const: real('cbm_const'),
@@ -336,9 +336,9 @@ export const productTable = pgTable('product', {
   loading_type: varchar('loading_type', { length: 30 }),
   hts_product_subtype: varchar('hts_product_subtype', { length: 200 }),
 
-  polybag_to_case_length_mm: real('polybag_to_case_length_mm'),
-  polybag_to_case_width_mm: real('polybag_to_case_width_mm'),
-  polybag_to_case_height_mm: real('polybag_to_case_height_mm'),
+  polybag_to_carton_length_mm: real('polybag_to_carton_length_mm'),
+  polybag_to_carton_width_mm: real('polybag_to_carton_width_mm'),
+  polybag_to_carton_height_mm: real('polybag_to_carton_height_mm'),
 
   polybag_product_pallets_per_40hc: integer('polybag_product_pallets_per_40hc'),
   polybag_length_mm: real('polybag_length_mm'),

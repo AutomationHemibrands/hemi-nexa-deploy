@@ -23,8 +23,8 @@ INSERT INTO int.kit_view (
     polybag_length_mm, polybag_width_mm, polybag_height_mm,
     polybag_length_in, polybag_width_in, polybag_height_in,
 
-    polybag_to_case_length_mm, polybag_to_case_width_mm, polybag_to_case_height_mm,
-    polybag_to_case_length_in, polybag_to_case_width_in, polybag_to_case_height_in,
+    polybag_to_carton_length_mm, polybag_to_carton_width_mm, polybag_to_carton_height_mm,
+    polybag_to_carton_length_in, polybag_to_carton_width_in, polybag_to_carton_height_in,
 
     case_cbm, cbm_const, case_cft, loading_type, stacked_pallets, receiving_carton_per_pallet,
     hts_code, hts_duty, hts_type, hts_product_subtype,
@@ -148,12 +148,12 @@ SELECT
     ROUND((k.polybag_width_mm/25.4)::numeric,2),
     ROUND((k.polybag_height_mm/25.4)::numeric,2),
 
-    k.polybag_to_case_length_mm,
-    k.polybag_to_case_width_mm,
-    k.polybag_to_case_height_mm,
-    ROUND((k.polybag_to_case_length_mm/25.4)::numeric,2),
-    ROUND((k.polybag_to_case_width_mm/25.4)::numeric,2),
-    ROUND((k.polybag_to_case_height_mm/25.4)::numeric,2),
+    k.polybag_to_carton_length_mm,
+    k.polybag_to_carton_width_mm,
+    k.polybag_to_carton_height_mm,
+    ROUND((k.polybag_to_carton_length_mm/25.4)::numeric,2),
+    ROUND((k.polybag_to_carton_width_mm/25.4)::numeric,2),
+    ROUND((k.polybag_to_carton_height_mm/25.4)::numeric,2),
 
     ROUND((bd_k.case_cbm)::numeric,4),
     k.cbm_const,

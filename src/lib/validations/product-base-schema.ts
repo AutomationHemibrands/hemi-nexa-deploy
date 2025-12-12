@@ -76,9 +76,9 @@ export const productBaseSchema = z.object({
   loading_type: z.string().optional(),
   hts_product_subtype: z.string().optional(),
 
-  polybag_to_case_length_mm: z.number().optional(),
-  polybag_to_case_width_mm: z.number().optional(),
-  polybag_to_case_height_mm: z.number().optional(),
+  polybag_to_carton_length_mm: z.number().optional(),
+  polybag_to_carton_width_mm: z.number().optional(),
+  polybag_to_carton_height_mm: z.number().optional(),
 
   polybag_product_pallets_per_40hc: z.number().optional(),
   polybag_length_mm: z.number().optional(),
