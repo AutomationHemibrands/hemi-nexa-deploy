@@ -103,7 +103,10 @@ export const BulkDeactivationModal =
               <DialogFooter>
                 <div className='flex w-full flex-row items-center justify-between'>
                   <Button variant='link'>
-                    <a target='_blank' href=''>
+                    <a
+                      target='_blank'
+                      href='https://hemibrands.sharepoint.com/:x:/s/Analytics-Apps/IQAUDxeA5ngTR5oKykOJx3r0AbL4G0L35SP5jt1bM9QwIIQ?e=qGc7yx'
+                    >
                       See template
                     </a>
                   </Button>

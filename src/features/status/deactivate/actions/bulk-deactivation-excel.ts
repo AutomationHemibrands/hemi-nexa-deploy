@@ -5,7 +5,7 @@ import { bulkDeactivationExcelSchema } from './bulk-deactivation-excel-schema';
 import db from '@/db';
 import { productTable } from '@/db/schema';
 import * as XLSX from 'xlsx';
-import { inArray } from 'drizzle-orm';
+import { inArray, and, eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 
 export const bulkDeactivationExcel = authActionClient
@@ -35,7 +35,7 @@ export const bulkDeactivationExcel = authActionClient
     const headerRow = rows[0].map((h) => String(h).trim());
 
     // Solo importa hemicode + status
-    const requiredColumns = ['hemicode', 'status'];
+    const requiredColumns = ['hemicode'];
 
     const missing = requiredColumns.filter((col) => !headerRow.includes(col));
     if (missing.length > 0) {
@@ -57,23 +57,13 @@ export const bulkDeactivationExcel = authActionClient
       const rowIndex = i + 2; // Excel rows start at 2
 
       const hemicode = String(row.hemicode || '').trim();
-      const status = String(row.status || '')
-        .trim()
-        .toUpperCase();
 
       // Hemicode vacío
       if (!hemicode) {
         errors.push(`[Row ${rowIndex}] hemicode cannot be empty.`);
+        continue;
       }
-
       hemicodes.push(hemicode);
-
-      // Status no puede ser INACTIVE
-      if (status === 'INACTIVE') {
-        errors.push(
-          `[Row ${rowIndex}] status cannot be 'INACTIVE'. It must be a valid current status (e.g., ACTIVE, PROJECT, etc.).`
-        );
-      }
     }
 
     const duplicates = hemicodes.filter((h, i) => hemicodes.indexOf(h) !== i);
@@ -114,6 +104,28 @@ export const bulkDeactivationExcel = authActionClient
         success: false,
         message: 'Some hemicodes do not exist in the database.',
         errors: [`Hemicodes not found in DB: ${missingInDb.join(', ')}`]
+      };
+    }
+
+    const inactiveProducts = await db
+      .select({ hemicode: productTable.hemicode })
+      .from(productTable)
+      .where(
+        and(
+          inArray(productTable.hemicode, hemicodes),
+          eq(productTable.status, 'INACTIVE')
+        )
+      );
+
+    if (inactiveProducts.length > 0) {
+      const inactiveHemicodes = inactiveProducts.map((p) => p.hemicode);
+
+      return {
+        success: false,
+        message: 'Some products are already inactive.',
+        errors: [
+          `The following hemicodes are already INACTIVE: ${inactiveHemicodes.join(', ')}`
+        ]
       };
     }
 
