@@ -1,4 +1,4 @@
-export type ProductStatus = 'PROJECT' | 'ACTIVE' | 'INACTIVE';
+export type ProductStatus = 'PROJECT' | 'ACTIVE' | 'INACTIVE' | 'GS';
 
 export const REQUIRED_FIELDS: Record<ProductStatus, string[]> = {
   PROJECT: [
@@ -64,5 +64,26 @@ export const REQUIRED_FIELDS: Record<ProductStatus, string[]> = {
     'case_pack',
     'loading_type',
     'hemicode'
+  ],
+  GS: [
+    'origin_country',
+    'vendor',
+    'factory_name',
+    'brand_name',
+    'super_category',
+    'category',
+    'sub_category',
+    'consumer_use',
+    'season',
+    'raw_material',
+    'finishing',
+    'packing',
+    'description',
+    'pieces_per_unit',
+    'case_pack',
+    'hts_category',
+    'loading_type',
+    'notes',
+    'factory_mold'
   ]
 };
