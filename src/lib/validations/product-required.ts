@@ -65,6 +65,7 @@ export const REQUIRED_FIELDS: Record<ProductStatus, string[]> = {
     'loading_type',
     'hemicode'
   ],
+
   GS: [
     'origin_country',
     'vendor',

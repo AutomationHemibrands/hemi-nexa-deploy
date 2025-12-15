@@ -9,7 +9,6 @@ import {
 import { ValidationError } from '@/lib/errors';
 import {
   eq,
-  like,
   and,
   or,
   asc,
@@ -17,7 +16,8 @@ import {
   SQL,
   count,
   inArray,
-  ne
+  ne,
+  ilike
 } from 'drizzle-orm';
 import { runPreprocessingScripts } from '@/lib/db/run-preprocessing';
 
@@ -52,7 +52,7 @@ export async function getProductsToDeactivate(
 
   // Hemicode search
   if (parsedInput.hemicode) {
-    conditions.push(like(productTable.hemicode, `%${parsedInput.hemicode}%`));
+    conditions.push(ilike(productTable.hemicode, `%${parsedInput.hemicode}%`));
   }
 
   // IDs seleccionados (excel selección)

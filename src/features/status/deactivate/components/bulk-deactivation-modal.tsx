@@ -105,7 +105,7 @@ export const BulkDeactivationModal =
                   <Button variant='link'>
                     <a
                       target='_blank'
-                      href='https://hemibrands.sharepoint.com/:x:/s/Analytics-Apps/IQAUDxeA5ngTR5oKykOJx3r0AbL4G0L35SP5jt1bM9QwIIQ?e=qGc7yx'
+                      href='https://hemibrands.sharepoint.com/:x:/s/Analytics-Apps/IQAUDxeA5ngTR5oKykOJx3r0AeNZ3nvmmS4EkpbVZFKjOeE?e=VXfWgR'
                     >
                       See template
                     </a>

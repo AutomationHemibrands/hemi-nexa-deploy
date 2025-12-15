@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import Link from 'next/link';
 import PageContainer from '@/components/layout/page-container';
+import { Icons } from '@/components/icons';
 
 export default function ParametersPage() {
   return (
@@ -32,7 +33,7 @@ export default function ParametersPage() {
           <Card className='group cursor-pointer transition-shadow duration-300 hover:shadow-lg'>
             <CardHeader className='flex flex-row items-center gap-4'>
               <div className='bg-muted group-hover:bg-primary/10 rounded-full p-3 transition-colors'>
-                {/* <Icons.zap className="text-muted-foreground group-hover:text-primary h-6 w-6" /> */}
+                <Icons.check className='text-muted-foreground group-hover:text-primary h-6 w-6' />
               </div>
               <div>
                 <CardTitle className='text-lg font-semibold'>
@@ -56,7 +57,7 @@ export default function ParametersPage() {
           <Card className='group cursor-pointer transition-shadow duration-300 hover:shadow-lg'>
             <CardHeader className='flex flex-row items-center gap-4'>
               <div className='bg-muted group-hover:bg-primary/10 rounded-full p-3 transition-colors'>
-                {/* <Icons.zap className="text-muted-foreground group-hover:text-primary h-6 w-6" /> */}
+                <Icons.trash className='text-muted-foreground group-hover:text-primary h-6 w-6' />
               </div>
               <div>
                 <CardTitle className='text-lg font-semibold'>
