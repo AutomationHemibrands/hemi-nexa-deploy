@@ -233,10 +233,18 @@ export function ProductsViewFilters() {
   }, [setCollections]);
 
   const statusOptions = React.useMemo(() => {
-    return statuses.map((s) => ({
+    const base = statuses.map((s) => ({
       value: s.id,
       label: s.label
     }));
+
+    return [
+      ...base,
+      {
+        value: 'DISCONTINUED',
+        label: 'DISCONTINUED'
+      }
+    ];
   }, [statuses]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {

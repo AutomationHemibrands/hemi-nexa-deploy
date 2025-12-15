@@ -153,10 +153,37 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   // Status
   if (parsedInput.status) {
     const statuses = parsedInput.status.split(',').filter(Boolean);
-    if (statuses.length > 0) {
-      conditions.push(
-        or(...statuses.map((v) => eq(productViewTable.status, v.trim())))
+    const statusConditions: SQL[] = [];
+    const hasDiscontinued = statuses.includes('DISCONTINUED');
+    const realStatuses = statuses.filter((s) => s !== 'DISCONTINUED');
+
+    // Status reales (ACTIVE, INACTIVE, GS, PROJECT)
+    if (realStatuses.length > 0) {
+      const realStatusWhere = or(
+        ...realStatuses.map((s) => eq(productViewTable.status, s))
       );
+
+      if (realStatusWhere) {
+        statusConditions.push(realStatusWhere);
+      }
+    }
+
+    // DISCONTINUED..
+    if (hasDiscontinued) {
+      const discontinuedWhere = and(
+        eq(productViewTable.status, 'INACTIVE'),
+        gt(productViewTable.inventory_today, 0)
+      );
+
+      if (discontinuedWhere) {
+        statusConditions.push(discontinuedWhere);
+      }
+    }
+
+    const statusWhere = or(...statusConditions);
+
+    if (statusWhere) {
+      conditions.push(statusWhere);
     }
   }
 
