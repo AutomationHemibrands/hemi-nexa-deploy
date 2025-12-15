@@ -14,5 +14,14 @@ SELECT
     p.carton_height_mm / 25.4 AS carton_height_in,
     p.carton_width_mm  / 25.4 AS carton_width_in,
     p.carton_weight_kg * 2.204 AS carton_weight_lb,
-    ((p.carton_height_mm / 1000) * (p.carton_length_mm / 1000) * (p.carton_width_mm / 1000)) + p.cbm_const AS case_cbm
+    CASE
+        WHEN p.cbm IS NOT NULL THEN p.cbm
+        ELSE
+            (
+                (p.carton_height_mm / 1000)
+              * (p.carton_length_mm / 1000)
+              * (p.carton_width_mm  / 1000)
+              + p.cbm_const
+            )
+    END AS case_cbm
 FROM public.product p;

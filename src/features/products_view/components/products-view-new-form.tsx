@@ -135,6 +135,7 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
       polybag_product_pallets_per_53ft: undefined,
       polybag_pallet_type: '',
       mrsp: undefined,
+      cbm: undefined,
       cbm_const: 0,
       product_or_kit: 'PRODUCT',
       confirmed_carton_per_40hc: undefined,
@@ -460,6 +461,12 @@ export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
                 control={form.control}
                 name='polybag_per_pallet'
                 label='Polybag per Pallet'
+                type='number'
+              />
+              <FormInput
+                control={form.control}
+                name='cbm'
+                label='CBM'
                 type='number'
               />
             </Grid>

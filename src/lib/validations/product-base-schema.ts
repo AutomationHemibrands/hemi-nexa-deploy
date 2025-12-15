@@ -95,6 +95,7 @@ export const productBaseSchema = z.object({
   polybag_pallet_type: z.string().optional(),
 
   mrsp: z.number().optional(),
+  cbm: z.number().optional(),
   cbm_const: z.number().optional(),
   product_or_kit: z.string().optional(),
 

@@ -58,6 +58,7 @@ export const addProductSchema = z
       .int()
       .positive({ message: 'Must be a positive integer.' }),
     cbm_const: coerceNumber.default(0),
+    cbm: optionalNumber,
     product_or_kit: z.string().default('PRODUCT'),
     image_in_process: z.boolean().default(false),
 

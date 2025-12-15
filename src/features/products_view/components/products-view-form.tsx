@@ -528,6 +528,12 @@ export default function ProductViewForm({
                 />
                 <FormInput
                   control={form.control}
+                  name='cbm'
+                  label='CBM'
+                  type='number'
+                />
+                <FormInput
+                  control={form.control}
                   name='vendor_pallet_lenght'
                   label='Vendor Pallet Length'
                   type='number'
@@ -994,6 +1000,7 @@ export default function ProductViewForm({
                   value={initialData.pieces_per_unit}
                 />
                 <ReadField label='Case Pack' value={initialData.case_pack} />
+                <ReadField label='CBM' value={initialData.cbm} />
               </Grid>
             </Section>
             <Separator />

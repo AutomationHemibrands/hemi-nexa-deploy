@@ -112,6 +112,7 @@ export const updateProductSchema = z
 
     mrsp: z.coerce.number().optional().nullable(),
     cbm_const: z.coerce.number(),
+    cbm: z.coerce.number().optional().nullable(),
     product_or_kit: z.string(),
 
     confirmed_carton_per_40hc: z.coerce.number().optional().nullable(),

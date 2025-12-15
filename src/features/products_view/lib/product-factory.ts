@@ -81,7 +81,8 @@ export interface ProductInput {
   // Precios y Costos
   commission_percentage?: number; // real
   pre_price?: boolean; // boolean
-  cnf_diff?: number; // real
+  cnf_diff?: number;
+  cbm?: number; // real
   cbm_const: number; // real - NotNull (default: 0)
 
   // Logística y Confirmación de Contenedores
@@ -213,6 +214,7 @@ export function createProductData(
     ddp: input.ddp,
     cnf_diff: input.cnf_diff,
     mrsp: input.mrsp,
+    cbm: input.cbm,
     cbm_const: input.cbm_const || 0,
     commission_percentage: input.commission_percentage,
 

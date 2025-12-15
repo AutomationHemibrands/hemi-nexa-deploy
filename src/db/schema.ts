@@ -355,6 +355,7 @@ export const productTable = pgTable('product', {
   polybag_pallet_type: varchar('polybag_pallet_type', { length: 10 }),
 
   mrsp: real('mrsp'),
+  cbm: real('cbm'),
   cbm_const: real('cbm_const').notNull().default(0),
   product_or_kit: varchar('product_or_kit', { length: 30 })
     .notNull()
