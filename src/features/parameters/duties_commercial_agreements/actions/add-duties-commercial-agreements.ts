@@ -4,10 +4,10 @@ import { authActionClient } from '@/lib/actions/safe-action';
 import { addDutiesCommercialAgreementSchema } from './add-duties-commercial-agreements-schema';
 import db from '@/db';
 import { dutiesCommercialAgreementsTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
-import { END_OF_TIME } from '@/constants/data'; // '2100-01-01T00:00:00.000Z'
+import { END_OF_TIME } from '@/constants/data';
 
 export const addDutiesCommercialAgreement = authActionClient
   .metadata({ actionName: 'addDutiesCommercialAgreement' })
@@ -22,11 +22,47 @@ export const addDutiesCommercialAgreement = authActionClient
     }
 
     const today = new Date();
-    const yesterday = new Date();
+
+    const todayStart = new Date(today);
+    todayStart.setHours(0, 0, 0, 0);
+
+    const todayEnd = new Date(today);
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
-      const existing = await tx
+      const alreadyCreatedToday = await tx
+        .select({ id: dutiesCommercialAgreementsTable.id })
+        .from(dutiesCommercialAgreementsTable)
+        .where(
+          and(
+            eq(dutiesCommercialAgreementsTable.origin_country, origin_country),
+            eq(
+              dutiesCommercialAgreementsTable.destination_country,
+              destination_country
+            ),
+            eq(dutiesCommercialAgreementsTable.raw_material, raw_material),
+            gte(
+              dutiesCommercialAgreementsTable.start_date,
+              todayStart.toISOString()
+            ),
+            lte(
+              dutiesCommercialAgreementsTable.start_date,
+              todayEnd.toISOString()
+            )
+          )
+        )
+        .limit(1);
+
+      if (alreadyCreatedToday.length > 0) {
+        throw new ValidationError(
+          'A commercial agreement with the same parameters was already created today. Please edit the existing record instead.'
+        );
+      }
+
+      const existingActive = await tx
         .select()
         .from(dutiesCommercialAgreementsTable)
         .where(
@@ -42,7 +78,7 @@ export const addDutiesCommercialAgreement = authActionClient
         )
         .limit(1);
 
-      const activeRecord = existing[0];
+      const activeRecord = existingActive[0];
 
       if (activeRecord) {
         await tx
@@ -60,12 +96,12 @@ export const addDutiesCommercialAgreement = authActionClient
         raw_material,
         cost_group,
         start_date: today.toISOString(),
-        end_date: '2100-01-01T00:00:00Z',
+        end_date: END_OF_TIME,
         user: userEmail
       });
     });
 
-    //These are the scripts that perform product calculations that are directly related to the Commercial Agreements.
+    // These are the scripts required for product calculations directly related to Tariffs
     import('@/lib/db/run-sql-file').then(async ({ runSqlFile }) => {
       try {
         await runSqlFile(

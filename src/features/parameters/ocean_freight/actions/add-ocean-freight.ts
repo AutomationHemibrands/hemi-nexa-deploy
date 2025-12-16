@@ -4,7 +4,7 @@ import { authActionClient } from '@/lib/actions/safe-action';
 import { addOceanFreightSchema } from './add-ocean-freight-schema';
 import db from '@/db';
 import { oceanFreightTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
@@ -28,10 +28,39 @@ export const addOceanFreight = authActionClient
     }
 
     const today = new Date();
-    const yesterday = new Date();
+
+    const todayStart = new Date(today);
+    todayStart.setHours(0, 0, 0, 0);
+
+    const todayEnd = new Date(today);
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
+      const alreadyCreatedToday = await tx
+        .select({ id: oceanFreightTable.id })
+        .from(oceanFreightTable)
+        .where(
+          and(
+            eq(oceanFreightTable.origin_port, origin_port),
+            eq(oceanFreightTable.origin_country, origin_country),
+            eq(oceanFreightTable.destination_port, destination_port),
+            eq(oceanFreightTable.destination_country, destination_country),
+            eq(oceanFreightTable.container_type, container_type),
+            gte(oceanFreightTable.start_date, todayStart.toISOString()),
+            lte(oceanFreightTable.start_date, todayEnd.toISOString())
+          )
+        )
+        .limit(1);
+
+      if (alreadyCreatedToday.length > 0) {
+        throw new ValidationError(
+          'An ocean freight with the same parameters was already created today. Please edit the existing record instead.'
+        );
+      }
+
       const existing = await tx
         .select()
         .from(oceanFreightTable)

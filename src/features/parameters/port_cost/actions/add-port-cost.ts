@@ -4,7 +4,7 @@ import { authActionClient } from '@/lib/actions/safe-action';
 import { addPortCostSchema } from './add-port-cost-schema';
 import db from '@/db';
 import { portCostTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
@@ -20,10 +20,35 @@ export const addPortCost = authActionClient
     }
 
     const today = new Date();
-    const yesterday = new Date();
+
+    const todayStart = new Date(today);
+    todayStart.setHours(0, 0, 0, 0);
+
+    const todayEnd = new Date(today);
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
+      const alreadyCreatedToday = await tx
+        .select({ id: portCostTable.id })
+        .from(portCostTable)
+        .where(
+          and(
+            eq(portCostTable.logistic_cost, logistic_cost),
+            gte(portCostTable.start_date, todayStart.toISOString()),
+            lte(portCostTable.start_date, todayEnd.toISOString())
+          )
+        )
+        .limit(1);
+
+      if (alreadyCreatedToday.length > 0) {
+        throw new ValidationError(
+          'A port cost with the same parameters was already created today. Please edit the existing record instead.'
+        );
+      }
+
       const existing = await tx
         .select()
         .from(portCostTable)

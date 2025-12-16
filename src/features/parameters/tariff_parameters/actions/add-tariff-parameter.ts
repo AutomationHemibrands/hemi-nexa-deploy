@@ -4,7 +4,7 @@ import { authActionClient } from '@/lib/actions/safe-action';
 import { addTariffParametersSchema } from './add-tariff-parameter-schema';
 import db from '@/db';
 import { tariffParametersTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
@@ -24,10 +24,36 @@ export const addTariffParameters = authActionClient
     if (!userEmail) throw new ValidationError('User not authenticated');
 
     const today = new Date();
-    const yesterday = new Date();
+
+    const todayStart = new Date(today);
+    todayStart.setHours(0, 0, 0, 0);
+
+    const todayEnd = new Date(today);
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
+      const alreadyCreatedToday = await tx
+        .select({ id: tariffParametersTable.id })
+        .from(tariffParametersTable)
+        .where(
+          and(
+            eq(tariffParametersTable.origin_country, origin_country),
+            eq(tariffParametersTable.destination_country, destination_country),
+            gte(tariffParametersTable.start_date, todayStart.toISOString()),
+            lte(tariffParametersTable.start_date, todayEnd.toISOString())
+          )
+        )
+        .limit(1);
+
+      if (alreadyCreatedToday.length > 0) {
+        throw new ValidationError(
+          'A tariff parameter with the same parameters was already created today. Please edit the existing record instead.'
+        );
+      }
+
       const existing = await tx
         .select()
         .from(tariffParametersTable)

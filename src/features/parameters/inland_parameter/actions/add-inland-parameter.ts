@@ -4,7 +4,7 @@ import { authActionClient } from '@/lib/actions/safe-action';
 import { addInlandParameterSchema } from './add-inland-parameter-schema';
 import db from '@/db';
 import { inlandParametersTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 import { ValidationError } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
@@ -21,10 +21,37 @@ export const addInlandParameter = authActionClient
     }
 
     const today = new Date();
-    const yesterday = new Date();
+
+    const todayStart = new Date(today);
+    todayStart.setHours(0, 0, 0, 0);
+
+    const todayEnd = new Date(today);
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
 
     await db.transaction(async (tx) => {
+      const alreadyCreatedToday = await tx
+        .select({ id: inlandParametersTable.id })
+        .from(inlandParametersTable)
+        .where(
+          and(
+            eq(inlandParametersTable.inland_type, inland_type),
+            eq(inlandParametersTable.port, port),
+            eq(inlandParametersTable.country, country),
+            gte(inlandParametersTable.start_date, todayStart.toISOString()),
+            lte(inlandParametersTable.start_date, todayEnd.toISOString())
+          )
+        )
+        .limit(1);
+
+      if (alreadyCreatedToday.length > 0) {
+        throw new ValidationError(
+          'An inland parameter with the same parameters was already created today. Please edit the existing record instead.'
+        );
+      }
+
       const existing = await tx
         .select()
         .from(inlandParametersTable)

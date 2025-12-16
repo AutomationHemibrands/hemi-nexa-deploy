@@ -28,7 +28,7 @@ export default async function Page(props: pageProps) {
   return (
     <PageContainer scrollable={false}>
       <div className='flex flex-1 flex-col space-y-4'>
-        <div className='flex items-start justify-between'>
+        <div className='flex items-center justify-between'>
           <Heading
             title='Duties Commercial Agreements'
             description='Manage Duties Commercial Agreements'
