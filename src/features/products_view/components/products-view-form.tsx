@@ -14,7 +14,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useZodForm } from '@/hooks/use-zod-form';
 import { useState } from 'react';
-import { IconEdit } from '@tabler/icons-react';
+import { IconCopy, IconEdit } from '@tabler/icons-react';
 import { Separator } from '@/components/ui/separator';
 import {
   UpdateProductSchema,
@@ -118,6 +118,20 @@ function Grid({ children }: GridProps) {
   );
 }
 
+// Fun para duplicar productos
+function prepareDataForDuplication(data: ProductTable) {
+  const { tech_sku_id, ...rest } = data;
+  const baseValues = normalizeInitialValues(rest);
+
+  const duplicatedData = {
+    ...baseValues,
+    hemicode: `COPY OF ${data.hemicode}`,
+    status: 'ACTIVE'
+  };
+
+  return encodeURIComponent(JSON.stringify(duplicatedData));
+}
+
 export default function ProductViewForm({
   initialData,
   pageTitle,
@@ -191,6 +205,13 @@ export default function ProductViewForm({
     return errors;
   };
 
+  // Fun para duplicar un producto
+  const handleDuplicate = () => {
+    const duplicatedData = prepareDataForDuplication(initialData);
+    // Redirigimos a create con los datos del prod a duplicar
+    router.push(`/dashboard/products_view/new?duplicateData=${duplicatedData}`);
+  };
+
   // Modificado para validar los commentary de incoterms
   const onSubmit: SubmitHandler<UpdateProductSchema> = async (data) => {
     const commentaryErrors = validateCommentaryChanges();
@@ -212,15 +233,25 @@ export default function ProductViewForm({
           <CardTitle className='text-left text-2xl font-bold'>
             {pageTitle}: {initialData.hemicode}
           </CardTitle>
-          {!isEditMode && (
+
+          <div className='flex flex-row gap-2'>
             <Button
               variant='outline'
-              onClick={() => setIsEditMode(true)}
+              onClick={handleDuplicate}
               className='gap-2'
             >
-              <IconEdit className='h-4 w-4' /> Edit
+              <IconCopy className='h-4 w-4' /> Duplicate
             </Button>
-          )}
+            {!isEditMode && (
+              <Button
+                variant='outline'
+                onClick={() => setIsEditMode(true)}
+                className='gap-2'
+              >
+                <IconEdit className='h-4 w-4' /> Edit
+              </Button>
+            )}
+          </div>
         </div>
       </CardHeader>
 
