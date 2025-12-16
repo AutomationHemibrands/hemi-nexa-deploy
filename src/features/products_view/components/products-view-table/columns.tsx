@@ -178,7 +178,7 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
           return (
             <div className='flex flex-col gap-1'>
               <Badge variant='warning' className='capitalize'>
-                DISCONTINUED
+                DISCONTINUED IN WH
               </Badge>
             </div>
           );

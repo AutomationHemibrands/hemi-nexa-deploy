@@ -154,8 +154,8 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   if (parsedInput.status) {
     const statuses = parsedInput.status.split(',').filter(Boolean);
     const statusConditions: SQL[] = [];
-    const hasDiscontinued = statuses.includes('DISCONTINUED');
-    const realStatuses = statuses.filter((s) => s !== 'DISCONTINUED');
+    const hasDiscontinued = statuses.includes('DISCONTINUED IN WH');
+    const realStatuses = statuses.filter((s) => s !== 'DISCONTINUED IN WH');
 
     // Status reales (ACTIVE, INACTIVE, GS, PROJECT)
     if (realStatuses.length > 0) {

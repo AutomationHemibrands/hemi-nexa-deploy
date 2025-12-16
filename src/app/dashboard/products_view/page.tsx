@@ -27,23 +27,25 @@ export default async function Page(props: pageProps) {
 
   return (
     <PageContainer scrollable={false}>
-      <div className='flex flex-1 flex-col space-y-4'>
-        <div className='flex items-center justify-between'>
+      <div className='flex flex-1 flex-col gap-6'>
+        <div className='flex items-start justify-between'>
           <Heading title='Products' description='Manage products' />
           <ProductsViewActions />
         </div>
 
         <Separator />
 
-        <Suspense fallback={<div className='h-9' />}>
-          <ProductsViewFilters />
-        </Suspense>
+        <div className='flex flex-col gap-4'>
+          <Suspense fallback={<div className='h-9' />}>
+            <ProductsViewFilters />
+          </Suspense>
+        </div>
 
-        {/* <Separator className='my-6' /> */}
-
-        <Suspense key={key} fallback={<ProductListSkeleton />}>
-          <ProductsViewListPage />
-        </Suspense>
+        <div className='min-h-0 flex-1 overflow-hidden'>
+          <Suspense key={key} fallback={<ProductListSkeleton />}>
+            <ProductsViewListPage />
+          </Suspense>
+        </div>
       </div>
     </PageContainer>
   );

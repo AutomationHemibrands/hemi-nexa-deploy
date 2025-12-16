@@ -241,8 +241,8 @@ export function ProductsViewFilters() {
     return [
       ...base,
       {
-        value: 'DISCONTINUED',
-        label: 'DISCONTINUED'
+        value: 'DISCONTINUED IN WH',
+        label: 'DISCONTINUED IN WH'
       }
     ];
   }, [statuses]);

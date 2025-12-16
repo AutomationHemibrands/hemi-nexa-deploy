@@ -24,11 +24,12 @@ export function DataTable<TData>({
   tableActions
 }: DataTableProps<TData>) {
   return (
-    <div className='relative flex flex-1 flex-col space-y-4'>
-      <div className='absolute -top-[3rem] right-0 z-10 flex items-center gap-2'>
+    <div className='relative flex h-full flex-1 flex-col space-y-4'>
+      <div className='flex items-center justify-end gap-2'>
         {tableActions}
         <DataTableViewOptions table={table} />
       </div>
+
       <div className='relative flex flex-1'>
         <div className='absolute inset-0 overflow-x-auto overflow-y-auto rounded-lg border'>
           <table
@@ -97,6 +98,7 @@ export function DataTable<TData>({
           </table>
         </div>
       </div>
+
       <div className='flex flex-col gap-2.5'>
         <DataTablePagination table={table} totalItems={totalItems} />
       </div>

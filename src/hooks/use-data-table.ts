@@ -28,9 +28,10 @@ import {
   useQueryStates
 } from 'nuqs';
 import * as React from 'react';
-
+import { COLUMN_GROUPS } from '@/constants/column-groups';
 import { useDebouncedCallback } from '@/hooks/use-debounced-callback';
 
+const DEFAULT_VISIBLE_GROUP_KEY = 'default';
 const PAGE_KEY = 'page';
 const PER_PAGE_KEY = 'perPage';
 const SORT_BY_KEY = 'sortBy';
@@ -103,8 +104,33 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>(
     initialState?.rowSelection ?? {}
   );
+
+  function buildInitialColumnVisibility(
+    initial?: VisibilityState
+  ): VisibilityState {
+    if (initial) return initial;
+
+    const visibility: VisibilityState = {};
+    const defaultVisibleColumns =
+      COLUMN_GROUPS[DEFAULT_VISIBLE_GROUP_KEY]?.columns || [];
+
+    Object.values(COLUMN_GROUPS).forEach((group) => {
+      group.columns.forEach((columnId) => {
+        visibility[columnId] = false;
+      });
+    });
+
+    defaultVisibleColumns.forEach((columnId) => {
+      visibility[columnId] = true;
+    });
+
+    return visibility;
+  }
+
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>(initialState?.columnVisibility ?? {});
+    React.useState<VisibilityState>(() =>
+      buildInitialColumnVisibility(initialState?.columnVisibility)
+    );
 
   const [page, setPage] = useQueryState(
     PAGE_KEY,

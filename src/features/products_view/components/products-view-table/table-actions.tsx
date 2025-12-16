@@ -18,6 +18,7 @@ import { productsViewSearchParams } from '../../searchparams';
 import { downloadFromBase64 } from '@/lib/base64';
 import { DownloadProductsViewSchema } from '../../actions/download-products-view-schema';
 import { downloadProducts } from '../../actions/download-products-view';
+import { ColumnGroupsDropdown } from './column-groups-dropdown';
 
 interface ProductsViewTableActionsProps {
   table: Table<ProductsViewTable>;
@@ -101,37 +102,45 @@ export function ProductsViewTableActions({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant='outline'
-          size='sm'
-          className='h-8'
-          disabled={isPending}
-        >
-          {isPending ? (
-            <Loader2 className='animate-spin' />
-          ) : (
-            <MoreHorizontal />
+    <div className='flex items-center gap-2'>
+      <ColumnGroupsDropdown table={table} />
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant='outline'
+            size='sm'
+            className='h-8'
+            disabled={isPending}
+          >
+            {isPending ? (
+              <Loader2 className='animate-spin' />
+            ) : (
+              <MoreHorizontal />
+            )}
+            Actions
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent align='end'>
+          {hasSelection && (
+            <DropdownMenuItem
+              onClick={() => handleDownload(selectedProductsIds)}
+              disabled={isPending}
+            >
+              <Download className='mr-2 h-4 w-4' />
+              Download selected ({selectedProductsIds.length})
+            </DropdownMenuItem>
           )}
-          Actions
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align='end'>
-        {hasSelection && (
           <DropdownMenuItem
-            onClick={() => handleDownload(selectedProductsIds)}
+            onClick={() => handleDownload()}
             disabled={isPending}
           >
             <Download className='mr-2 h-4 w-4' />
-            Download selected ({selectedProductsIds.length})
+            Download all ({totalItems})
           </DropdownMenuItem>
-        )}
-        <DropdownMenuItem onClick={() => handleDownload()} disabled={isPending}>
-          <Download className='mr-2 h-4 w-4' />
-          Download all ({totalItems})
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }
