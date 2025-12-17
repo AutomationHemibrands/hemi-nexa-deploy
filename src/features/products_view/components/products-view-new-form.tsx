@@ -20,11 +20,11 @@ import {
 import { addProduct } from '../actions/add-product';
 import { FormCheckbox } from '@/components/forms/form-checkbox';
 import { Status } from '@/constants/data';
+import { useEffect } from 'react';
 
 type Props = {
   pageTitle: string;
   categories: { value: string; label: string }[];
-  initialData?: Partial<AddProductSchema>;
 };
 
 type SectionProps = {
@@ -51,12 +51,8 @@ function Grid({ children }: GridProps) {
   );
 }
 
-export default function ProductsViewNewForm({
-  categories,
-  pageTitle,
-  initialData = {}
-}: Props) {
-  // Definimos los valores por defecto "limpios" para un nuevo producto
+export default function ProductsViewNewForm({ categories, pageTitle }: Props) {
+  // Contemplamos la duplicación
   const cleanDefaultValues: Partial<AddProductSchema> = {
     hemicode: '',
     hts_category: '',
@@ -155,17 +151,36 @@ export default function ProductsViewNewForm({
     polybag_product_pallets_per_20std: undefined
   };
 
-  // Fusionamos los valores por defecto con los datos iniciales de la duplicación.
-  const mergedDefaultValues = {
-    ...cleanDefaultValues, // Base para garantizar que todos los campos tienen un valor
-    ...initialData // Sobrescribe la base con los datos del producto duplicado
-  } as AddProductSchema;
-
   const form = useZodForm({
     schema: addProductSchema,
     mode: 'all',
-    defaultValues: mergedDefaultValues
+    defaultValues: cleanDefaultValues as AddProductSchema
   });
+
+  // Recuperamos los datos del sessionStorage si es para duplicados
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      const storedData = sessionStorage.getItem('duplicatedProductData');
+
+      if (storedData) {
+        try {
+          const data = JSON.parse(storedData);
+
+          // Limpiamos desp de recuperar
+          sessionStorage.removeItem('duplicatedProductData');
+          form.reset(data as any, {
+            keepDefaultValues: false,
+            keepDirty: false,
+            keepIsValid: true
+          });
+          toast.success('Product data successfully pre-filled from duplicate.');
+        } catch (e) {
+          console.error('Failed to parse stored product data:', e);
+          toast.error('Could not load duplicated product data.');
+        }
+      }
+    }
+  }, [form]);
 
   const router = useRouter();
   const canSubmit = !form.formState.isSubmitting && form.formState.isValid;
@@ -197,7 +212,6 @@ export default function ProductsViewNewForm({
     mutate(data);
   };
 
-  // Se reutiliza la estructura de secciones del formulario de actualización
   return (
     <Card className='mx-auto w-full'>
       <CardHeader>

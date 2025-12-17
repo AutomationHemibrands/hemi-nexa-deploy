@@ -7,23 +7,12 @@ export const metadata = {
   title: 'Dashboard: New Product'
 };
 
-type SearchParams = {
-  duplicateData?: string;
-};
-
-export default async function Page({
-  searchParams
-}: {
-  searchParams?: Promise<SearchParams>;
-}) {
-  const params = await searchParams;
-  const duplicateData = params?.duplicateData;
-
+export default async function Page() {
   return (
     <PageContainer scrollable>
       <div className='flex-1 space-y-4'>
         <Suspense fallback={<ProductNewSkeleton />}>
-          <ProductViewNewPage duplicateData={duplicateData} />
+          <ProductViewNewPage />
         </Suspense>
       </div>
     </PageContainer>

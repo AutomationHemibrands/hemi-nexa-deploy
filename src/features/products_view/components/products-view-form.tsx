@@ -77,6 +77,45 @@ function normalizeInitialValues(obj: any) {
   return normalized;
 }
 
+// Helper para Normalizar y limpiar el formulario de CREACIÓN
+function prepareDataForSessionStorage(data: ProductTable) {
+  // Desestructuramos los campos que no queremos duplicar
+  const { tech_sku_id, ...rest } = data;
+
+  // null/0 se tratan como undefined/vacío.
+  const normalized: any = {};
+  Object.entries(rest ?? {}).forEach(([k, v]) => {
+    // Los comentarios deben estar vacíos en el nuevo producto.
+    if (commentaryFields.includes(k)) {
+      normalized[k] = '';
+      return;
+    }
+
+    // Si es null o string vacío, lo hacemos undefined (ideal para campos opcionales)
+    if (v === null || v === '' || (typeof v === 'string' && v.trim() === '')) {
+      normalized[k] = undefined;
+      return;
+    }
+
+    // Si es un valor numérico y es 0, también lo hacemos undefined para el duplicado
+    if (typeof v === 'number' && v === 0) {
+      normalized[k] = undefined;
+      return;
+    }
+
+    // Mantener el resto (strings, booleanos, números > 0)
+    normalized[k] = v;
+  });
+
+  // Sobrescribimos
+  const duplicatedData = {
+    ...normalized,
+    hemicode: `COPY OF ${data.hemicode}`,
+    status: 'ACTIVE'
+  };
+  return JSON.stringify(duplicatedData);
+}
+
 // Converter de bool a Yes / No
 function showValue(value: any) {
   if (value === null || value === undefined || value === '') return '-';
@@ -116,20 +155,6 @@ function Grid({ children }: GridProps) {
   return (
     <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>{children}</div>
   );
-}
-
-// Fun para duplicar productos
-function prepareDataForDuplication(data: ProductTable) {
-  const { tech_sku_id, ...rest } = data;
-  const baseValues = normalizeInitialValues(rest);
-
-  const duplicatedData = {
-    ...baseValues,
-    hemicode: `COPY OF ${data.hemicode}`,
-    status: 'ACTIVE'
-  };
-
-  return encodeURIComponent(JSON.stringify(duplicatedData));
 }
 
 export default function ProductViewForm({
@@ -172,7 +197,7 @@ export default function ProductViewForm({
     onError: (error) => toast.error(`Couldn't update the product: ${error}`)
   });
 
-  // --- Validación dinámica de commentary según cambios en Incoterms ---
+  // Validación dinámica de commentary según cambios en Incoterms
   const validateCommentaryChanges = () => {
     const errors: string[] = [];
 
@@ -205,11 +230,25 @@ export default function ProductViewForm({
     return errors;
   };
 
-  // Fun para duplicar un producto
+  // Fun duplicación de productos en sessionStorage
   const handleDuplicate = () => {
-    const duplicatedData = prepareDataForDuplication(initialData);
-    // Redirigimos a create con los datos del prod a duplicar
-    router.push(`/dashboard/products_view/new?duplicateData=${duplicatedData}`);
+    if (typeof window === 'undefined' || !window.sessionStorage) {
+      toast.error('Session storage is not available.');
+      return;
+    }
+
+    const serializedData = prepareDataForSessionStorage(initialData);
+
+    try {
+      sessionStorage.setItem('duplicatedProductData', serializedData);
+      toast.info('Product data duplicated. Redirecting to creation page...');
+      router.push(`/dashboard/products_view/new`);
+    } catch (e) {
+      toast.error(
+        'Error storing data for duplication. Data might be too large for browser storage.'
+      );
+      console.error(e);
+    }
   };
 
   // Modificado para validar los commentary de incoterms
