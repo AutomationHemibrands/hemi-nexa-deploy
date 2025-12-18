@@ -27,7 +27,7 @@ export async function getProductsToDeactivate(
   products: ProductTable[];
   totalCount: number;
 }> {
-  await runPreprocessingScripts();
+  await runPreprocessingScripts('FIRST');
   const result = getProductsToDeactivateSchema.safeParse(input);
   if (!result.success) {
     throw new ValidationError(JSON.stringify(result.error));

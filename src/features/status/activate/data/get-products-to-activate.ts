@@ -16,7 +16,7 @@ export async function getProductsToActivate(
   products: ProductTable[];
   totalCount: number;
 }> {
-  await runPreprocessingScripts();
+  await runPreprocessingScripts('FIRST');
   const result = getProductsToActivateSchema.safeParse(input);
   if (!result.success) {
     throw new ValidationError(JSON.stringify(result.error));
