@@ -8,7 +8,7 @@ import {
 } from './get-product-image-by-id-schema';
 import { ValidationError } from '@/lib/errors';
 import { eq, asc } from 'drizzle-orm';
-import { generateReadOnlySasUrl } from '@/lib/azure-storage';
+import { generateReadOnlySasUrl } from '@/lib//azure/azure-storage';
 
 export type FullImageUrl = string;
 

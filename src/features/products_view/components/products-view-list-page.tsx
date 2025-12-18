@@ -2,7 +2,7 @@ import { productsViewSearchParamsCache } from '@/features/products_view/searchpa
 import { ProductsViewTableComponent } from './products-view-table/index';
 import { columns } from './products-view-table/columns';
 import { getProductsView } from '../data/get-products-view';
-import { generateReadOnlySasUrl } from '@/lib/azure-storage';
+import { generateReadOnlySasUrl } from '@/lib/azure/azure-storage';
 
 type ProductsViewListPage = {};
 

@@ -12,6 +12,17 @@ import {
   IconLoader,
   IconPhotoOff
 } from '@tabler/icons-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { uploadProductImages } from '../actions/upload-product-images';
@@ -148,12 +159,33 @@ export function ProductImageManager({
                 className='object-contain'
                 unoptimized={items[activeIndex].isNew} // Necesario para blobs locales
               />
-              <button
-                onClick={() => removeItem(activeIndex)}
-                className='absolute top-2 right-2 z-20 rounded-full bg-red-500 p-1.5 text-white shadow-lg transition-colors hover:bg-red-600'
-              >
-                <IconX size={18} />
-              </button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <button className='absolute top-2 right-2 z-20 cursor-pointer rounded-full bg-red-500 p-1.5 text-white shadow-lg transition-colors hover:bg-red-600'>
+                    <IconX size={18} />
+                  </button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will remove the image from the selection.
+                      {items[activeIndex]?.isNew
+                        ? ' The local upload will be cancelled.'
+                        : ' The image will be finally deleted from the database once you save changes.'}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => removeItem(activeIndex)}
+                      className='bg-red-500 hover:bg-red-600'
+                    >
+                      Remove
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
 
               {items.length > 1 && (
                 <>
