@@ -13,7 +13,7 @@ import { SubmitHandler } from 'react-hook-form';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useZodForm } from '@/hooks/use-zod-form';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IconCopy, IconEdit } from '@tabler/icons-react';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -21,12 +21,12 @@ import {
   updateProductSchema
 } from '../actions/update-product-schema';
 import { updateProduct } from '../actions/update-product';
-import { ProductImageGallery } from '@/features/products_view/components/products-image-gallery';
 import {
   getProductImagesBySkuId,
   FullImageUrl
 } from '../data/get-product-image-by-id';
 import { FormCheckbox } from '@/components/forms/form-checkbox';
+import { ProductImageManager } from './product-image-manager';
 
 type Props = {
   initialData: ProductTable;
@@ -68,6 +68,12 @@ function normalizeInitialValues(obj: any) {
     // Commentary -> siempre string (pero vacío al editar)
     if (commentaryFields.includes(k)) {
       normalized[k] = '';
+      return;
+    }
+
+    // Para bools
+    if (k === 'pre_price' || k === 'image_in_process') {
+      normalized[k] = !!v; // Convierte null/undefined/0 en false, y 1 en true
       return;
     }
 
@@ -296,10 +302,16 @@ export default function ProductViewForm({
 
       <CardContent>
         {/* GALERÍA DE IMÁGENES DEL PRODUCTO */}
-        <ProductImageGallery
-          imageUrls={imageUrls}
+        <ProductImageManager
+          initialImageUrls={imageUrls}
           isLoading={isImagesLoading}
+          productInfo={{
+            techSkuId: initialData.tech_sku_id,
+            vendor: initialData.vendor!,
+            hemicode: initialData.hemicode!
+          }}
         />
+
         <Separator className='mt-6 mb-8' />
 
         {isEditMode ? (

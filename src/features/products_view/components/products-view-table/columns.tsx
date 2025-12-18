@@ -9,7 +9,6 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 import { CellAction } from './cell-action';
 import { format } from 'date-fns';
 import Image from 'next/image';
-import { BASE_PREFIX } from '@/constants/data';
 
 // Formateo de date para los inventory a dias
 function formatDateLabel(daysToAdd: number = 0) {
@@ -89,21 +88,17 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
       <DataTableColumnHeader column={column} title='Image' pin />
     ),
     cell: ({ column, row }) => {
-      const imagePath = row.getValue<string>('image_path');
+      const fullImageUrl = row.getValue<string>('image_path');
       const inProcess = row.original.image_in_process;
       const isPinned = column.getIsPinned();
 
-      if (!imagePath) {
+      if (!fullImageUrl) {
         return (
-          <div
-            className={`bg-background flex h-16 items-center justify-center text-xs text-gray-400`}
-          >
+          <div className='bg-background flex h-16 items-center justify-center text-xs text-gray-400'>
             No Image
           </div>
         );
       }
-
-      const fullImageUrl = `${BASE_PREFIX}${imagePath}`;
 
       return (
         <div
@@ -114,14 +109,19 @@ export const columns: ColumnDef<ProductsViewTable>[] = [
           }
         >
           <div
-            className={`relative h-16 w-16 overflow-hidden rounded-md shadow-sm ${inProcess ? 'border-2 border-yellow-400' : ''} `}
+            className={`relative h-16 w-16 overflow-hidden rounded-md shadow-sm ${inProcess ? 'border-2 border-yellow-400' : ''}`}
           >
             <Image
               src={fullImageUrl}
-              alt={`Product Image: ${imagePath}`}
+              alt='Product Image'
               fill
               sizes='64px'
               className='object-contain transition-all duration-300 hover:scale-105'
+              // Fallback por si el token expiró o la imagen no existe
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = 'https://placehold.co/64x64?text=X';
+              }}
             />
           </div>
         </div>

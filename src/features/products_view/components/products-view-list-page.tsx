@@ -2,6 +2,7 @@ import { productsViewSearchParamsCache } from '@/features/products_view/searchpa
 import { ProductsViewTableComponent } from './products-view-table/index';
 import { columns } from './products-view-table/columns';
 import { getProductsView } from '../data/get-products-view';
+import { generateReadOnlySasUrl } from '@/lib/azure/azure-storage';
 
 type ProductsViewListPage = {};
 
@@ -47,11 +48,27 @@ export default async function ProductsViewListPage({}: ProductsViewListPage) {
 
   const data = await getProductsView(filters);
   const totalProducts = data.totalCount;
-  const productsView = data.products;
+
+  // Formateamos las img_path de los productos antes de pasarlos para la view en tabla
+  const productsWithSignedUrls = await Promise.all(
+    data.products.map(async (product) => {
+      if (!product.image_path) return product;
+
+      let cleanPath = product.image_path.split('?')[0];
+
+      // Aplicamos la misma corrección que en el Get
+      if (cleanPath.startsWith('SKU_images')) {
+        cleanPath = `techfiles/APP/${cleanPath}`;
+      }
+
+      const signedUrl = await generateReadOnlySasUrl(cleanPath);
+      return { ...product, image_path: signedUrl };
+    })
+  );
 
   return (
     <ProductsViewTableComponent
-      data={productsView}
+      data={productsWithSignedUrls}
       totalItems={totalProducts}
       columns={columns}
     />
