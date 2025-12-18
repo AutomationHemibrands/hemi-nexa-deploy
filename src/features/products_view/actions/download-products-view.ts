@@ -937,6 +937,8 @@ export const downloadProducts = authActionClient
       sortDirection,
 
       stock,
+      type,
+      image,
       vendor,
       brand_name,
       consumer_use,
@@ -948,10 +950,10 @@ export const downloadProducts = authActionClient
     } = parsedInput;
 
     // 1. Obtener datos filtrados usando TODOS los filtros disponibles
+    console.log(image);
     const { products } = await getProductsView({
       page: 1,
       limit: 10000,
-
       // filtros simples
       search,
       category,
@@ -959,10 +961,11 @@ export const downloadProducts = authActionClient
       sortDirection,
       ids,
       columns,
-
       // filtros adicionales
       stock,
       vendor,
+      type,
+      image,
       brand_name,
       consumer_use,
       product_collection,

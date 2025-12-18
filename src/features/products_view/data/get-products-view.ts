@@ -39,9 +39,9 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
 
   const conditions = [];
   const imageMode =
-    parsedInput.image === undefined
-      ? null
-      : (parsedInput.image as 'FIRST' | 'SECOND' | 'THIRD');
+    parsedInput.image && parsedInput.image !== ''
+      ? (parsedInput.image as 'FIRST' | 'SECOND' | 'THIRD')
+      : null;
 
   await runPreprocessingScripts(imageMode);
   // Stock > 0

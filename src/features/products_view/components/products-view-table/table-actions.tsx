@@ -36,6 +36,8 @@ export function ProductsViewTableActions({
     sortBy,
     sortDirection,
     stock,
+    image,
+    type,
     vendor,
     brand_name,
     consumer_use,
@@ -90,6 +92,8 @@ export function ProductsViewTableActions({
       sortDirection: sortDirection || undefined,
 
       stock: stock || undefined,
+      image: image || undefined,
+      type: type || undefined,
       vendor: vendor || undefined,
       brand_name: brand_name || undefined,
       consumer_use: consumer_use || undefined,
