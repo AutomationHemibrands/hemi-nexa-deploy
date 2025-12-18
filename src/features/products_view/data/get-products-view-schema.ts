@@ -10,6 +10,7 @@ export const getProductsViewSchema = z.object({
   columns: z.array(z.string()).optional(),
 
   stock: z.union([z.boolean(), z.string()]).optional(),
+  image: z.string().optional(),
   type: z.string().optional(),
   vendor: z.string().optional(),
   brand_name: z.string().optional(),

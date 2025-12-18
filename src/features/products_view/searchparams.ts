@@ -11,6 +11,7 @@ export const productsViewSearchParams = {
   perPage: parseAsInteger.withDefault(10),
   name: parseAsString,
   stock: parseAsString,
+  image: parseAsString,
   type: parseAsString,
   vendor: parseAsString,
   brand_name: parseAsString,

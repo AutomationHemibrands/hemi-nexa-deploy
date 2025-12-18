@@ -27,7 +27,6 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   totalCount: number;
 }> {
   //These are the script that form the product view
-  await runPreprocessingScripts();
   const result = getProductsViewSchema.safeParse(input);
   if (!result.success) {
     throw new ValidationError(JSON.stringify(result.error));
@@ -39,7 +38,12 @@ export async function getProductsView(input: GetProductsViewSchema): Promise<{
   const offset = (page - 1) * limit;
 
   const conditions = [];
+  const imageMode =
+    parsedInput.image === undefined
+      ? null
+      : (parsedInput.image as 'FIRST' | 'SECOND' | 'THIRD');
 
+  await runPreprocessingScripts(imageMode);
   // Stock > 0
   if (parsedInput.stock === true || parsedInput.stock === 'true') {
     conditions.push(gt(productViewTable.inventory_today, 0));

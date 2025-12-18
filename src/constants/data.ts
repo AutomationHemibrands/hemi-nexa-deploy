@@ -19,6 +19,12 @@ export const TYPE_OPTIONS = [
   { id: 'PRODUCT_KIT_SELLABLE', label: 'PRODUCT KIT SELLABLE' }
 ];
 
+export const IMAGE_OPTIONS = [
+  { id: 'FIRST', label: 'First' },
+  { id: 'SECOND', label: 'Second' },
+  { id: 'THIRD', label: 'Third' }
+];
+
 // Product Status
 export enum Status {
   ACTIVE = 'ACTIVE',

@@ -20,7 +20,7 @@ import { getRawMaterials } from '../data/categories/get-raw-materials';
 import { getSeasons } from '../data/categories/get-seasons';
 import { getSetCollections } from '../data/categories/get-set-collections';
 import { getStatuses } from '../data/categories/get-statuses';
-import { STOCK_OPTIONS, TYPE_OPTIONS } from '@/constants/data';
+import { STOCK_OPTIONS, TYPE_OPTIONS, IMAGE_OPTIONS } from '@/constants/data';
 
 export function ProductsViewFilters() {
   const { startTransition } = useTransitionContext();
@@ -46,6 +46,14 @@ export function ProductsViewFilters() {
   const [stock, setStock] = useQueryState(
     'stock',
     productsViewSearchParams.stock.withOptions({
+      startTransition,
+      shallow: false
+    })
+  );
+
+  const [image, setImage] = useQueryState(
+    'image',
+    productsViewSearchParams.image.withOptions({
       startTransition,
       shallow: false
     })
@@ -264,6 +272,11 @@ export function ProductsViewFilters() {
     if (page !== 1) setPage(1);
   };
 
+  const handleImageChange = (value: string | null): void => {
+    setImage(value);
+    if (page !== 1) setPage(1);
+  };
+
   const handleTypeChange = (value: string | null): void => {
     setType(value);
     if (page !== 1) setPage(1);
@@ -468,6 +481,7 @@ export function ProductsViewFilters() {
 
   const handleResetFilters = (): void => {
     setStock(null);
+    setImage(null);
     setType(null);
     setVendor(null);
     setBrand(null);
@@ -494,6 +508,7 @@ export function ProductsViewFilters() {
     name !== null ||
     category !== null ||
     stock !== null ||
+    image !== null ||
     vendor !== null ||
     brand !== null ||
     consumerUse !== null ||
@@ -525,6 +540,15 @@ export function ProductsViewFilters() {
           onValueChange={handleStockChange}
           options={STOCK_OPTIONS}
           placeholder='Stock'
+          isLoading={false}
+          className='h-9 w-40 lg:w-25'
+        />
+
+        <FilterSelect
+          value={image}
+          onValueChange={handleImageChange}
+          options={IMAGE_OPTIONS}
+          placeholder='Image'
           isLoading={false}
           className='h-9 w-40 lg:w-25'
         />
