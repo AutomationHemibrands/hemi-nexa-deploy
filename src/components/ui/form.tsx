@@ -17,15 +17,15 @@ import {
 import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
 
-const Form = ({
+const Form = <TFormValues extends FieldValues>({
   children,
   onSubmit,
   form,
   className
 }: {
   children: React.ReactNode;
-  onSubmit: (data: any) => void;
-  form: UseFormReturn<any, any, undefined>;
+  onSubmit: (e?: React.BaseSyntheticEvent) => void;
+  form: UseFormReturn<TFormValues>;
   className?: string;
 }) => {
   return (
