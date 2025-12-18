@@ -1,6 +1,43 @@
 import { NavItem } from '@/types';
 
-//Info: The following data is used for the sidebar navigation and Cmd K bar.
+// Prefijo del data lake de las imágenes para su renderizado
+export const BASE_PREFIX =
+  'https://storagehemibrands.blob.core.windows.net/datalake/techfiles/APP/';
+
+// Fecha limite y distinción de parametros activos
+export const END_OF_TIME = '2100-01-01T00:00:00Z';
+
+// Categorias - Stock
+export const STOCK_OPTIONS = [
+  { id: 'true', label: 'With Stock' },
+  { id: 'false', label: 'Without Stock' }
+];
+
+export const TYPE_OPTIONS = [
+  { id: 'KIT', label: 'KIT' },
+  { id: 'PRODUCT', label: 'PRODUCT' },
+  { id: 'PRODUCT_KIT_SELLABLE', label: 'PRODUCT KIT SELLABLE' }
+];
+
+// Product Status
+export enum Status {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  PROJECT = 'PROJECT',
+  GS = 'GS'
+}
+
+export const COST_MAP = {
+  fob: { incoterm: 'FOB', commentary: 'fob_commentary' },
+  exw: { incoterm: 'EXW', commentary: 'exw_commentary' },
+  cnf: { incoterm: 'CNF', commentary: 'cnf_commentary' },
+  ddp: { incoterm: 'DDP', commentary: 'ddp_commentary' },
+  cnf_diff: { incoterm: 'CNF_DIFF', commentary: 'cnf_diff_commentary' }
+} as const;
+
+export type CostField = keyof typeof COST_MAP;
+
+// The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [
   {
     title: 'Dashboard',
@@ -8,31 +45,132 @@ export const navItems: NavItem[] = [
     icon: 'dashboard',
     isActive: false,
     shortcut: ['d', 'd'],
-    items: [] // Empty array as there are no child items for Dashboard
+    items: []
   },
   {
-    title: 'Product',
+    title: 'Products',
+    url: '/dashboard/products_view',
+    icon: 'product',
+    shortcut: ['p', 'p'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Parameters',
+    url: '/dashboard/parameters',
+    icon: 'userPen',
+    shortcut: ['p', 'p'],
+    isActive: false,
+    items: [
+      {
+        title: 'All Parameters',
+        url: '/dashboard/parameters',
+        icon: 'settings',
+        shortcut: ['', '']
+      },
+      {
+        title: 'HTS Codes',
+        url: '/dashboard/parameters/HTS',
+        icon: 'barcode',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Inland Parameters',
+        url: '/dashboard/parameters/inland_parameter',
+        icon: 'truck',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Ocean Freight',
+        url: '/dashboard/parameters/ocean_freight',
+        icon: 'ship',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Ground Freight',
+        url: '/dashboard/parameters/ground_freight',
+        icon: 'road',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Port Cost',
+        url: '/dashboard/parameters/port_cost',
+        icon: 'anchor',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Tariff Parameters',
+        url: '/dashboard/parameters/tariff_parameters',
+        icon: 'receipt',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Vendor Ports',
+        url: '/dashboard/parameters/vendor_ports',
+        icon: 'building',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Tariff HTS Exceptions',
+        url: '/dashboard/parameters/tariff_hts_exceptions',
+        icon: 'fileWarning',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Incoterm Cost Group ',
+        url: '/dashboard/parameters/incoterm_cost_group',
+        icon: 'globe',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Duties Commercial Agreements ',
+        url: '/dashboard/parameters/duties_commercial_agreements',
+        icon: 'scale',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Other Parameters',
+        url: '/dashboard/parameters/other_parameters',
+        icon: 'list',
+        shortcut: ['', '']
+      }
+    ]
+  },
+  {
+    title: 'Bulk Edit',
+    url: '/dashboard/edit',
+    icon: 'list',
+    shortcut: ['', ''],
+    isActive: false,
+    items: [
+      {
+        title: 'Atributes',
+        url: '/dashboard/edit/atributes',
+        icon: 'receipt',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Hemicode',
+        url: '/dashboard/edit/hemicode',
+        icon: 'barcode',
+        shortcut: ['', '']
+      },
+      {
+        title: 'Status',
+        url: '/dashboard/edit/status',
+        icon: 'globe',
+        shortcut: ['', '']
+      }
+    ]
+  }
+  /*  {
+    title: 'Products',
     url: '/dashboard/product',
     icon: 'product',
     shortcut: ['p', 'p'],
     isActive: false,
-    items: [] // No child items
-  },
-  {
-    title: 'Account',
-    url: '#', // Placeholder as there is no direct link for the parent
-    icon: 'billing',
-    isActive: true,
-
-    items: [
-      {
-        title: 'Profile',
-        url: '/dashboard/profile',
-        icon: 'userPen',
-        shortcut: ['m', 'm']
-      }
-    ]
-  }
+    items: []
+  }, */
 ];
 
 export interface SaleUser {

@@ -61,16 +61,16 @@ body {
 
 .theme-amber,
 .theme-amber-scaled {
-  --primary: var(--color-amber-600);
+  --primary: var(--color-orange-700);
   --primary-foreground: var(--color-amber-50);
 
   @variant dark {
-    --primary: var(--color-amber-500);
+    --primary: var(--color-orange-700);
     --primary-foreground: var(--color-amber-50);
   }
 }
 
-.theme-nexo,
+/* .theme-nexo,
 .theme-nexo-scaled {
   --font-sans: var(--font-instrument);
   --primary: oklch(from #f77aae l c h);
@@ -96,7 +96,7 @@ body {
     --sidebar-border: oklch(from #2c302e calc(l + 0.08) c h);
     --sidebar-ring: oklch(from #f77aae l c h);
   }
-}
+} */
 
 .theme-mono,
 .theme-mono-scaled {

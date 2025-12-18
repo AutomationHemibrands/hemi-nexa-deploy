@@ -92,10 +92,10 @@ export const ProductBulkAddModal = NiceModal.create<ProductBulkAddModalProps>(
                 onClick={modal.handleClose}
                 disabled={isPending}
               >
-                Cancelar
+                Cancel
               </Button>
               <Button type='submit' disabled={!canSubmit || isPending}>
-                {isPending ? 'Agregando...' : 'Agregar Productos'}
+                {isPending ? 'Adding...' : 'Add Products'}
               </Button>
             </DialogFooter>
           </Form>

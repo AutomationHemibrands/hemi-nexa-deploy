@@ -22,7 +22,7 @@ export const deleteProduct = authActionClient
       )
       .returning();
 
-    if (result.length === 0) {
+    if (result.length == 0) {
       throw new ValidationError('Product was not deleted');
     }
 

@@ -60,7 +60,9 @@ function FormInput<
               min={min}
               max={max}
               disabled={disabled}
-              {...field}
+              // FIX: Nunca dejar que un input controlado reciba undefined
+              value={field.value ?? ''}
+              // RHF sigue manejando los valores reales (undefined / número)
               onChange={(e) => {
                 if (type === 'number') {
                   const value = e.target.value;
@@ -69,8 +71,12 @@ function FormInput<
                   field.onChange(e.target.value);
                 }
               }}
+              onBlur={field.onBlur}
+              name={field.name}
+              ref={field.ref}
             />
           </FormControl>
+
           {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>

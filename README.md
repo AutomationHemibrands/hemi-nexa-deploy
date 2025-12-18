@@ -1,115 +1,105 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/9113740/201498864-2a900c64-d88f-4ed4-b5cf-770bcb57e1f5.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/9113740/201498152-b171abb8-9225-487a-821c-6ff49ee48579.png">
-</picture>
 
-<div align="center"><strong>Next.js Admin Dashboard Starter Template With Shadcn-ui</strong></div>
-<div align="center">Built with the Next.js 15 App Router</div>
-<br />
-<div align="center">
-<a href="https://dub.sh/shadcn-dashboard">View Demo</a>
-<span>
-</div>
+### Template Next.js
 
-## Overview
+##### ➡️ Pasos para setear el template:
 
-This is a starter template using the following stack:
+1. `git clone https://github.com/urbs-data/next-template.git`
+2. `pnpm install` para instalar dependencias (adentro del proyecto)
+3. Crear un `.env` local clonando el de `.env.example.txt` y agregando la URI que te proveerá el lider del equipo
+4. Elimina la carpeta de drizzle y ejecuta los siguientes comandos:
+- `npx drizzle-kit generate`
+- Luego `npx drizzle-kit migrate` 
+- (Si falla migrate, ejecuta `npx drizzle-kit push`) 
+- Fundamental la conexion a la VPN de la DB si es que se requiere
+6. `pnpm dev` para levantar el dev y usar el template
+7. Posee registro con la librería Clerk, por lo que debes crearte una cuenta, activarla para obtener las key para el `.env` y asi acceder al dashboard de personalización de la autenticación de tu app.
+8. Se recomienda crear las nuevas secciones siguiendo de ejemplo el `/products` que ya posee todas las funcionalidades implementadas. Además, el sidenav se puede editar para agregar los links a las nuevas rutas (este está en `/constants/data.ts`).
 
-- Framework - [Next.js 15](https://nextjs.org/13)
-- Language - [TypeScript](https://www.typescriptlang.org)
-- Auth - [Clerk](https://go.clerk.com/ILdYhn7)
-- Error tracking - [<picture><img alt="Sentry" src="public/assets/sentry.svg">
-        </picture>](https://sentry.io/for/nextjs/?utm_source=github&utm_medium=paid-community&utm_campaign=general-fy26q2-nextjs&utm_content=github-banner-project-tryfree)
-- Styling - [Tailwind CSS v4](https://tailwindcss.com)
-- Components - [Shadcn-ui](https://ui.shadcn.com)
-- Schema Validations - [Zod](https://zod.dev)
-- State Management - [Zustand](https://zustand-demo.pmnd.rs)
-- Search params state manager - [Nuqs](https://nuqs.47ng.com/)
-- Tables - [Tanstack Data Tables](https://ui.shadcn.com/docs/components/data-table) • [Dice table](https://www.diceui.com/docs/components/data-table)
-- Forms - [React Hook Form](https://ui.shadcn.com/docs/components/form)
-- Command+k interface - [kbar](https://kbar.vercel.app/)
-- Linting - [ESLint](https://eslint.org)
-- Pre-commit Hooks - [Husky](https://typicode.github.io/husky/)
-- Formatting - [Prettier](https://prettier.io)
 
-_If you are looking for a Tanstack start dashboard template, here is the [repo](https://git.new/tanstack-start-dashboard)._
+---
 
-## Pages
 
-| Pages                                                                                 | Specifications                                                                                                                                                                                                                                                          |
-| :------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Signup / Signin](https://go.clerk.com/ILdYhn7)      | Authentication with **Clerk** provides secure authentication and user management with multiple sign-in options including passwordless authentication, social logins, and enterprise SSO - all designed to enhance security while delivering a seamless user experience. |
-| [Dashboard (Overview)](https://shadcn-dashboard.kiranism.dev/dashboard)    | Cards with Recharts graphs for analytics. Parallel routes in the overview sections feature independent loading, error handling, and isolated component rendering. |
-| [Product](https://shadcn-dashboard.kiranism.dev/dashboard/product)         | Tanstack tables with server side searching, filter, pagination by Nuqs which is a Type-safe search params state manager in nextjs                                                                                                                                       |
-| [Product/new](https://shadcn-dashboard.kiranism.dev/dashboard/product/new) | A Product Form with shadcn form (react-hook-form + zod).                                                                                                                                                                                                                |
-| [Profile](https://shadcn-dashboard.kiranism.dev/dashboard/profile)         | Clerk's full-featured account management UI that allows users to manage their profile and security settings                                                                                                                                                             |
-| [Kanban Board](https://shadcn-dashboard.kiranism.dev/dashboard/kanban)     | A Drag n Drop task management board with dnd-kit and zustand to persist state locally.                                                                                                                                                                                  |
-| [Not Found](https://shadcn-dashboard.kiranism.dev/dashboard/notfound)      | Not Found Page Added in the root level                                                                                                                                                                                                                                  |
-| [Global Error](https://sentry.io/for/nextjs/?utm_source=github&utm_medium=paid-community&utm_campaign=general-fy26q2-nextjs&utm_content=github-banner-project-tryfree)           | A centralized error page that captures and displays errors across the application. Integrated with **Sentry** to log errors, provide detailed reports, and enable replay functionality for better debugging. |
+##### ➡️ Guia de replicamiento de secciones para el template
 
-## Feature based organization
+1. Creamos la nueva ruta de la seccion a crear en /app -> para products, por ejemplo:
+- /dashboard/product/page.tsx -> Tenemos headers, opciones (como add prod) y la view de productos (<ProductListPage />).
+- Dentro de la <ProductListPage /> llamamos <ProductTable>, que a su vez llama a <DataTable table={table} totalItems={totalItems} />;
+- <DataTable table={table} totalItems={totalItems} /> es GENERICO, por lo que renderizará aquello que le pasemos como parametro
+- Cada componente mencionado implementa el uso de server actions. Cada action asociada se encontrará en la carpeta de /features/product/actions.
+- Tomando esto de ejemplo, hacemos lo mismo para nuestra nueva seccion
 
-```plaintext
-src/
-├── app/ # Next.js App Router directory
-│ ├── (auth)/ # Auth route group
-│ │ ├── (signin)/
-│ ├── (dashboard)/ # Dashboard route group
-│ │ ├── layout.tsx
-│ │ ├── loading.tsx
-│ │ └── page.tsx
-│ └── api/ # API routes
-│
-├── components/ # Shared components
-│ ├── ui/ # UI components (buttons, inputs, etc.)
-│ └── layout/ # Layout components (header, sidebar, etc.)
-│
-├── features/ # Feature-based modules
-│ ├── feature/
-│ │ ├── components/ # Feature-specific components
-│ │ ├── actions/ # Server actions
-│ │ ├── schemas/ # Form validation schemas
-│ │ └── utils/ # Feature-specific utilities
-│ │
-├── lib/ # Core utilities and configurations
-│ ├── auth/ # Auth configuration
-│ ├── db/ # Database utilities
-│ └── utils/ # Shared utilities
-│
-├── hooks/ # Custom hooks
-│ └── use-debounce.ts
-│
-├── stores/ # Zustand stores
-│ └── dashboard-store.ts
-│
-└── types/ # TypeScript types
-└── index.ts
-```
 
-## Getting Started
+2. Creamos la carpeta de /features de la seccion que estamos creando 
+- Replicamos las carpetas /actions, /components, /data y /components/tables (si la hay)
 
-> [!NOTE]  
-> We are using **Next 15** with **React 19**, follow these steps:
 
-Clone the repo:
+3. Desde la raíz de la ruta del componente nuevo, atravesar components hasta llegar a la data-table:
 
-```
-git clone https://github.com/Kiranism/next-shadcn-dashboard-starter.git
-```
+import { DataTable } from '@/components/ui/table/data-table';
 
-- `pnpm install` ( we have legacy-peer-deps=true added in the .npmrc)
-- Create a `.env.local` file by copying the example environment file:
-  `cp env.example.txt .env.local`
-- Add the required environment variables to the `.env.local` file.
-- `pnpm run dev`
+export function ProductTable<TData, TValue>({
+  data,
+  totalItems,
+  columns
+}: ProductTableParams<TData, TValue>) { ... }
 
-##### Environment Configuration Setup
+- Copiar la carpeta dedicada a las tablas por completo (features/products/product-tables por ejemplo) y pegar en la misma locacion de la nueva ruta a crear 
+- Y desde acá, empezar a replicar y adaptar cada funcionalidad subiendo niveles cada vez que se resuelve algo 
 
-To configure the environment for this project, refer to the `env.example.txt` file. This file contains the necessary environment variables required for authentication and error tracking.
 
-You should now be able to access the application at http://localhost:3000.
+4. Replicar y adaptar funcionalidades 
+- En nuestro caso, primero actualizamos el delete de las row action (/product-tables), despues GET de /data para los items, despues las funcionalidades HTTP en /actions, etc
 
-> [!WARNING]
-> After cloning or forking the repository, be cautious when pulling or syncing with the latest changes, as this may result in breaking conflicts.
 
-Cheers! 🥂
+5. Ademas de replicar la action, replicar el SCHEMA para CADA archivo replicado (delete, get, delete-schema, get-schema)
+- ADEMAS, tener ya declarado en /costants los tipos y schemas del nuevo tipo de dato que es la base de la ruta a crear 
+
+
+6. ACTUALIZAR EN LA RAIZ de la ruta la table nueva
+- En el punto 5 adaptamos cada funcionalidad o tipo de dato a la ruta nueva. La /table tambien debe actualizarse.
+- Por ejemplo, revisar las product-table y la hts-table y verás como cada una tiene su nombre: <ProductTable /> -> <HTSTable />
+
+
+7. Ahora, con todos los componentes, funcionalidades y tipos nuevos creados y sin errores, correr: npx drizzle-kit generate 
+-> Obtendremos una salida como:
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'C:\Users\valen\Desktop\Hemisphere\next-template\drizzle.config.ts'
+2 tables
+hts_codes 11 columns 0 indexes 0 fks
+products_table 9 columns 1 indexes 0 fks
+[✓] Your SQL migration file ➜ drizzle\0002_complex_warbird.sql 🚀
+
+8. Por ultimo, corremos: - npx drizzle-kit migrate 
+- Obteniendo: 
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'C:\Users\valen\Desktop\Hemisphere\next-template\drizzle.config.ts'
+
+
+9. Iniciamos la app y veremos como ya esta renderizada nuestra nueva seccion! 
+
+
+10. Consideraciones:
+
+- NO ES LO MISMO ProductListViewPage (TABLA) que ProductViewPage (PAGINA PRODUCTO)
+
+- Las actions tienen todas schemas -> Suele tener GET All, GETbyID, DEL y UpdateByID
+
+- Se recomienda empezar a replicar los componentes desde la raiz e ir adaptando los archivos que importa hasta llegar al final de la ruta 
+
+
+---
+
+
+##### ➡️ Guia de replicamiento de filtrado y parametros
+
+1. Page.tsx principal -> 
+- Ajustar los searchParamas al componente a editar / crear
+- Llamar a <ComponentFilters> y crearlo
+
+2. searchparams.ts ->  cambiar nombre de la fun, serialize y sus 2 var que exporta
+InlandParameterFilters, inlandParameterSearchParamsCache y serializeInlandParameterParams
+
+3. ejemplo-list-page.tsx -> copiar y pegar parametros y adaptar con la params de la entidad
+4. get-component -> adaptar a la tabla de la entidad y sus atributos
+5. Acomodar schema del get para que tome columns, id, etc.
