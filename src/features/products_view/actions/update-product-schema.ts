@@ -86,7 +86,7 @@ export const updateProductSchema = z
     commission_percentage: z.coerce.number().optional().nullable(),
     stacked_pallets: z.coerce.number().optional().nullable(),
 
-    pre_price: z.boolean().optional().nullable(),
+    pre_price: z.preprocess((val) => !!val, z.boolean()),
     carton_per_american_pallet: z.coerce.number().optional().nullable(),
 
     loading_type: z.string().optional().nullable(),
