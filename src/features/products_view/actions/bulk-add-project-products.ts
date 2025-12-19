@@ -10,6 +10,7 @@ import { ProductInput } from '../lib/product-factory';
 import { REQUIRED_FIELDS } from '@/lib/validations/product-required';
 import { inArray, InferInsertModel, eq } from 'drizzle-orm';
 import { validateProduct } from '../lib/product-validations';
+import { getVendorPrefix } from '../data/get-vendor-prefix';
 
 const COST_MAP = {
   fob: { incoterm: 'FOB', commentary: 'fob_commentary' },
@@ -194,23 +195,26 @@ export const bulkAddProjectProducts = authActionClient
       // Mapeo por índice -> siempre confiable porque el insert mantiene orden
       const techIdsByIndex = inserted.map((p) => p.tech_sku_id);
 
-      /* ------ Asignar hemicode PROJ-{tech_sku_id} si venía vacío ------ */
+      /* ------ Asignar hemicode PROJ-<VPFIX>-{tech_sku_id} si venía vacío ------ */
       for (let i = 0; i < inserted.length; i++) {
         const original = data[i];
         const insertedRow = inserted[i];
-
         const originalHemicode = (original as any).hemicode?.trim();
-
         if (!originalHemicode) {
-          const newHemicode = `PROJ-${insertedRow.tech_sku_id}`;
-
+          if (original.status !== 'PROJECT') {
+            continue;
+          }
+          let vendorPrefix = await getVendorPrefix(original.vendor);
+          if (!vendorPrefix) {
+            vendorPrefix = 'AUX';
+          }
+          const newHemicode = `PROJ-${vendorPrefix}-${insertedRow.tech_sku_id}`;
           await tx
             .update(productTable)
             .set({ hemicode: newHemicode })
             .where(eq(productTable.tech_sku_id, insertedRow.tech_sku_id));
         }
       }
-
       /* ------ Insert Historic Costs ------ */
       const historicCostsToInsert: Array<
         InferInsertModel<typeof productHistoricCostsTable>
@@ -239,14 +243,12 @@ export const bulkAddProjectProducts = authActionClient
           }
         }
       }
-
       if (historicCostsToInsert.length > 0) {
         await tx
           .insert(productHistoricCostsTable)
           .values(historicCostsToInsert);
       }
     });
-
     // These are the scripts that perform product calculations that are directly related to the Product Table.
     import('@/lib/db/run-sql-file').then(async ({ runSqlFile }) => {
       try {
