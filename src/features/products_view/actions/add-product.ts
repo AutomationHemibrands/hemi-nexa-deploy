@@ -54,7 +54,11 @@ export const addProduct = authActionClient
 
     //If the product is a project without hemicode, assign one by default
     if (newProduct.status === 'PROJECT' && !finalHemicode) {
-      finalHemicode = `PROJ-${techSkuId}`;
+      let vendorPrefix = await getVendorPrefix(newProduct.vendor);
+      if (!vendorPrefix) {
+        vendorPrefix = 'AUX';
+      }
+      finalHemicode = `PROJ-${vendorPrefix}-${techSkuId}`;
       await db
         .update(productTable)
         .set({ hemicode: finalHemicode })
